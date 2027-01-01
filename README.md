@@ -628,22 +628,315 @@
 
 ## DB 스키마
 
-<!-- ERD 이미지 또는 테이블 정의 -->
-
 ### 테이블 목록
 
 | 테이블명 | 설명 |
 |---|---|
-| | |
-| | |
+| users | 계정, 희망 직무 |
+| phone_verifications | 문자 인증번호 |
+| user_consents | 약관 동의 |
+| profile_items | 내 정보의 학력·경력 |
+| trees | 나무 길이와 누적 작성 일수 |
+| diaries | 일기 |
+| uploads | 업로드한 인증 파일 |
+| activities | 수집 바구니와 활동 목록 |
+| activity_skills | 활동별 기술 |
+| activity_traits | 활동별 특성 점수 |
+| activity_questions | AI 되묻기와 답변 |
+| documents | 생성한 포트폴리오·이력서 |
+| document_sentences | 문서의 문장 |
+| sentence_sources | 문장별 근거 활동 |
+
+### ERD
+
+```mermaid
+erDiagram
+  users ||--o{ user_consents : agrees
+  users ||--o{ profile_items : has
+  users ||--o| trees : grows
+  users ||--o{ diaries : writes
+  users ||--o{ uploads : uploads
+  users ||--o{ activities : owns
+  users ||--o{ documents : creates
+  diaries |o--o{ activities : yields
+  uploads |o--o{ activities : yields
+  activities ||--o{ activity_skills : uses
+  activities ||--o{ activity_traits : scores
+  activities ||--o{ activity_questions : asks
+  documents ||--o{ document_sentences : contains
+  document_sentences ||--o{ sentence_sources : cites
+  activities ||--o{ sentence_sources : supports
+  users {
+    bigint id PK
+    varchar name
+    varchar email UK
+    text password_hash
+    varchar phone UK
+    varchar anonymous_name
+    varchar friend_code UK
+    varchar desired_job
+    timestamptz created_at
+  }
+  phone_verifications {
+    bigint id PK
+    varchar phone
+    text code_hash
+    varchar purpose
+    timestamptz expires_at
+    timestamptz verified_at
+  }
+  user_consents {
+    bigint user_id PK, FK
+    varchar type PK
+    timestamptz agreed_at
+  }
+  profile_items {
+    bigint id PK
+    bigint user_id FK
+    varchar type
+    varchar title
+    varchar organization
+    date start_date
+    date end_date
+  }
+  trees {
+    bigint user_id PK, FK
+    int length_cm
+    int written_days
+    date last_diary_date
+  }
+  diaries {
+    bigint id PK
+    bigint user_id FK
+    text content
+    date diary_date
+    boolean is_draft
+    varchar analysis_status
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  uploads {
+    bigint id PK
+    bigint user_id FK
+    varchar file_name
+    varchar analysis_status
+    text file_path
+    timestamptz created_at
+  }
+  activities {
+    bigint id PK
+    bigint user_id FK
+    bigint diary_id FK
+    bigint upload_id FK
+    varchar source
+    varchar category
+    varchar title
+    date start_date
+    date end_date
+    text role
+    text action
+    text result
+    varchar award
+    varchar status
+    timestamptz created_at
+    timestamptz updated_at
+    timestamptz deleted_at
+  }
+  activity_skills {
+    bigint activity_id PK, FK
+    varchar skill PK
+  }
+  activity_traits {
+    bigint activity_id PK, FK
+    varchar trait PK
+    int points
+  }
+  activity_questions {
+    bigint activity_id PK, FK
+    int position PK
+    text question
+    text answer
+  }
+  documents {
+    bigint id PK
+    bigint user_id FK
+    varchar template
+    varchar title
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  document_sentences {
+    bigint id PK
+    bigint document_id FK
+    varchar section
+    int position
+    text content
+    boolean is_user_edited
+    boolean needs_check
+  }
+  sentence_sources {
+    bigint sentence_id PK, FK
+    bigint activity_id PK, FK
+    timestamptz synced_at
+  }
+```
+
+### 설계 메모
+
+- 수집 바구니는 `activities.status = 'pending'`, 활동 목록은 `approved`이며 `deleted_at IS NULL`인 행입니다.
+- 분석에 실패한 기록은 `diaries`·`uploads`의 `analysis_status = 'failed'`로 찾습니다.
+- 일기를 삭제할 때는 먼저 연결된 활동에 `deleted_at`을 넣은 뒤 일기를 지웁니다.
+- `activities.updated_at > sentence_sources.synced_at`이면 동기화가 필요한 문서입니다.
+- 특성 레이더는 `activity_traits.points` 합계, 기록 요약은 날짜 조회로 계산해 별도 테이블이 없습니다.
+- `phone_verifications`는 가입 전에도 쓰므로 `users`와 연결하지 않습니다.
+- 선택 기능(친구·그룹, 기업 맞춤, 목표 관리, 내 양식 등) 테이블은 제외했습니다.
 
 ### 주요 테이블 스키마
 
 ```sql
--- 예시
+-- 1. 계정
 CREATE TABLE users (
-  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  ...
+  id             BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name           VARCHAR(50)  NOT NULL,
+  email          VARCHAR(255) NOT NULL UNIQUE,
+  password_hash  TEXT         NOT NULL,
+  phone          VARCHAR(20)  NOT NULL UNIQUE,
+  anonymous_name VARCHAR(50)  NOT NULL,
+  friend_code    VARCHAR(12)  NOT NULL UNIQUE,
+  desired_job    VARCHAR(100),
+  created_at     TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+
+CREATE TABLE phone_verifications (
+  id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  phone       VARCHAR(20) NOT NULL,
+  code_hash   TEXT        NOT NULL,
+  purpose     VARCHAR(20) NOT NULL CHECK (purpose IN ('signup','reset_password')),
+  expires_at  TIMESTAMPTZ NOT NULL,
+  verified_at TIMESTAMPTZ
+);
+
+CREATE TABLE user_consents (
+  user_id   BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  type      VARCHAR(20) NOT NULL CHECK (type IN ('terms','privacy','ai_analysis')),
+  agreed_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, type)
+);
+
+CREATE TABLE profile_items (
+  id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id      BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  type         VARCHAR(20) NOT NULL CHECK (type IN ('education','career')),
+  title        VARCHAR(100) NOT NULL,
+  organization VARCHAR(100),
+  start_date   DATE,
+  end_date     DATE
+);
+
+CREATE TABLE trees (
+  user_id         BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  length_cm       INT  NOT NULL DEFAULT 0 CHECK (length_cm >= 0),
+  written_days    INT  NOT NULL DEFAULT 0 CHECK (written_days >= 0),
+  last_diary_date DATE
+);
+
+-- 2. 활동 기록
+CREATE TABLE diaries (
+  id              BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id         BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  content         TEXT   NOT NULL,
+  diary_date      DATE   NOT NULL,  -- 오후 9시 마감 기준 날짜
+  is_draft        BOOLEAN NOT NULL DEFAULT false,
+  analysis_status VARCHAR(10) NOT NULL DEFAULT 'pending'
+                  CHECK (analysis_status IN ('pending','done','failed')),
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_diaries_user_date ON diaries (user_id, diary_date);
+
+CREATE TABLE uploads (
+  id              BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id         BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  file_name       VARCHAR(255) NOT NULL,
+  analysis_status VARCHAR(10) NOT NULL DEFAULT 'pending'
+                  CHECK (analysis_status IN ('pending','done','failed')),
+  file_path       TEXT,  -- 인식 후 원본 삭제하면 NULL
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE activities (
+  id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id     BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  diary_id    BIGINT REFERENCES diaries(id) ON DELETE SET NULL,
+  upload_id   BIGINT REFERENCES uploads(id) ON DELETE SET NULL,
+  source      VARCHAR(10) NOT NULL CHECK (source IN ('diary','file','manual')),
+  category    VARCHAR(20) NOT NULL CHECK (category IN
+              ('project','activity','award','certificate','language','parttime')),
+  title       VARCHAR(200) NOT NULL,
+  start_date  DATE,
+  end_date    DATE,
+  role        TEXT,
+  action      TEXT,
+  result      TEXT,
+  award       VARCHAR(100),
+  status      VARCHAR(10) NOT NULL DEFAULT 'pending'
+              CHECK (status IN ('pending','approved')),  -- pending = 수집 바구니
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  deleted_at  TIMESTAMPTZ
+);
+CREATE INDEX idx_activities_user_status ON activities (user_id, status);
+
+CREATE TABLE activity_skills (
+  activity_id BIGINT NOT NULL REFERENCES activities(id) ON DELETE CASCADE,
+  skill       VARCHAR(50) NOT NULL,
+  PRIMARY KEY (activity_id, skill)
+);
+
+CREATE TABLE activity_traits (
+  activity_id BIGINT NOT NULL REFERENCES activities(id) ON DELETE CASCADE,
+  trait       VARCHAR(20) NOT NULL CHECK (trait IN
+              ('job_fit','problem_solving','communication',
+               'leadership','self_direction','digital_ai')),
+  points      INT NOT NULL CHECK (points > 0),
+  PRIMARY KEY (activity_id, trait)
+);
+
+CREATE TABLE activity_questions (
+  activity_id BIGINT NOT NULL REFERENCES activities(id) ON DELETE CASCADE,
+  position    INT NOT NULL CHECK (position IN (1,2)),  -- 되묻기 최대 2개
+  question    TEXT NOT NULL,
+  answer      TEXT,
+  PRIMARY KEY (activity_id, position)
+);
+
+-- 3. 포트폴리오
+CREATE TABLE documents (
+  id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id    BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  template   VARCHAR(20) NOT NULL CHECK (template IN
+             ('portfolio_ko','portfolio_en','resume')),
+  title      VARCHAR(200) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE document_sentences (
+  id             BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  document_id    BIGINT NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+  section        VARCHAR(30) NOT NULL,
+  position       INT  NOT NULL,
+  content        TEXT NOT NULL,
+  is_user_edited BOOLEAN NOT NULL DEFAULT false,
+  needs_check    BOOLEAN NOT NULL DEFAULT false,
+  UNIQUE (document_id, section, position)
+);
+
+CREATE TABLE sentence_sources (
+  sentence_id BIGINT NOT NULL REFERENCES document_sentences(id) ON DELETE CASCADE,
+  activity_id BIGINT NOT NULL REFERENCES activities(id) ON DELETE CASCADE,
+  synced_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (sentence_id, activity_id)
 );
 ```
 
