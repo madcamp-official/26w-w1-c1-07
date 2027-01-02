@@ -519,414 +519,297 @@
 
 ### 서비스 구조 (IA)
 
-괄호 안의 숫자는 아래 화면 설계의 번호이며, `선택`은 선택 기능에 해당하는 화면이다.
+[화면 경로](app)와 [메뉴](lib/menu.ts)에 연결된 화면과 상태 39개를 01~39로 구분한다. 같은 번호는 IA, 도면, 설명표에서 동일한 화면을 가리킨다. 같은 주소에서 열리는 탭과 창에도 번호를 부여한다.
 
-```text
-시작 (1)
-└─ 사용자 선택 (2)
-   ├─ 신규: 회원가입 (3) → 약관 동의 (24) → 기존 이력서 등록 (4) → 메인
-   └─ 기존: 로그인 (5) → 메인
-      └─ 비밀번호 찾기 (29)
+~~~text
+시작과 공개 문서
+├─ 01 로그인  /login → 기존 계정 05 · 첫 인증 또는 게스트 02 · 하단 링크 38, 39
+├─ 02 가입 · 필수 동의  /signup · /signup?guest → 필수 동의 4개 완료 후 03 /upload?welcome
+│  ├─ 만 14세 이상 · 서비스 이용약관 · 개인정보 수집과 이용 · AI 분석을 위한 국외 이전
+│  └─ 만 14세 항목을 제외한 세 항목과 게스트 이용 안내 → 보기 → 상세 창
+├─ 38 이용약관  /terms ↔ 39
+└─ 39 개인정보 처리방침  /privacy → 이용약관 38 또는 홈
 
-메인 (6)
-├─ 일기장: 일기 쓰기 (7) → 책장에 보관 → 활동 수집 (9)
-│  └─ 구석의 바구니: 수집 바구니 (23) → 활동 수집 (9)
-├─ 벽의 책장: 책장 가까이 보기 (10)
-│  ├─ 월별 책: 월별 일기 (11)
-│  └─ 구석의 바구니: 수집 바구니 (23)
-├─ 파일: 파일 업로드 (8) → 활동 수집 (9)
-├─ 포트폴리오: 포트폴리오 만들기 (12)
-│  ├─ 기본 양식: 문서 확인 및 수정 (14)
-│  ├─ 기업 맞춤 추천 (선택): 지원할 기업 입력 (30) → 기업별 문서 목록 (31) → 문서 확인 및 수정 (14)
-│  ├─ 내 양식: 내 양식 빈칸 확인 (13) → 문서 확인 및 수정 (14)
-│  └─ 공통: 문서 확인 및 수정 (14) → 파일로 내보내기 (15)
-└─ 나무: 나무 메뉴 (16)
-   ├─ 나무를 한 번 더 누름: 특성 레이더 (34) → 진단 (35)
-   ├─ 포트폴리오 만들기 (12)
-   ├─ 기록 요약 (33)
-   ├─ 활동 모아보기 (17)
-   │  ├─ 활동 상세 및 수정 (18) → 동기화 미리 보기 (25)
-   │  └─ 활동 직접 입력 (28)
-   ├─ 둘러보기 (19, 선택)
-   │  ├─ 하늘: 친구/그룹 추가 (22)
-   │  ├─ 그룹 숲: 그룹 숲 가까이 보기 (32) → 나무 비교 (20)
-   │  └─ 친구 나무: 나무 비교 (20)
-   └─ 환경 설정 (21)
-      ├─ 내 정보 (26)
-      └─ 친구와 그룹 관리 (27, 선택)
-```
+내 방과 기록
+├─ 05 내 방  / → 일기장 06 · 책장 07 · 창문 21 · 서류 봉투 14 · 화분 17
+├─ 06 일기 쓰기  /?write=1 → 왼쪽 메모 08 · 저장 후 07 /diaries?saved=ID
+├─ 07 책장 · 월별 일기  /diaries → 날짜 선택 · 분석 08 · 오늘 일기 더 쓰기 06
+├─ 16 일기 한 편  /diary/[id] → 분석 08 · 책장 07
+├─ 03 첫 등록 · 파일에서 활동 찾기  /upload · /upload?welcome → 분석 08 · 직접 입력 04 · 첫 등록 건너뛰기 06
+└─ 08 분석 결과 · 수집  /?write=1 · /diaries · /diary/[id] · /upload → 수집한 활동 09
+
+공통 탐색과 활동
+├─ 13 전체 메뉴  공통 메뉴 창
+│  ├─ 내 방 05 · 일기 06 · 책장 07 · 파일 03 · 활동 09 · 서가 14
+│  └─ 나무 17 · 둘러보기 21 · 계획 29 · 내 정보 28 · 설정 25
+├─ 09 모은 활동  /activities → 잎 10 · 직접 추가 04 · 파일 03 · 찾기 12
+├─ 04 활동 직접 추가  /activities/new → 저장 후 09
+├─ 10 잎 상세  /activities  ·  작은 탭 → 깃펜 11
+├─ 12 활동 검색 · 목록  /activities  ·  검색 조건 → 제목 선택 11
+└─ 11 활동 고치기  /activities/[id]  ·  또는 편집 창 → 저장 후 활동과 목록에 반영
+
+서가
+├─ 14 서가  /documents → 모니터 31 · 서류꽂이 15
+└─ 15 내 서류  /documents/papers → 새로 만들기 33 · 여러 기업의 문서 만들기 34 · 만든 서류 35 · 가지고 있는 양식 채우기 36 · 비슷한 활동 11
+   ├─ 33 새 서류 만들기  /documents/papers → 창에서 만들기 35
+   ├─ 34 여러 기업의 문서 만들기  /documents/companies → 여러 기업을 입력하고 만들기 15
+   ├─ 35 서류 상세  /documents/[id] → 질문 · 근거 확인 · 수정 및 저장 · 내 서류 15
+   └─ 36 가지고 있는 양식 채우기  /documents/forms → 올린 양식 선택 37
+      └─ 37 양식 상세  /documents/forms/[id] → 칸 확인과 수정 · 내려받기 · 목록 36
+
+나무와 숲
+├─ 17 나의 나무  /?tree=1 → 활동 모아보기 09 · 둘러보기 21 · 기록 요약 20 · 환경 설정 25
+│  └─ 18 특성 레이더  /?tree=1  ·  레이더와 잎 → 묘목 이상이고 가장 높은 특성이 있으면 19
+│     └─ 19 특성별 활동  /tree/traits → 활동 11 · 희망 직무 28
+├─ 20 기록 요약  /tree/summary → 일기 16 · 활동 11
+└─ 21 둘러보기  /forest → 내 나무 17 · 친구 24 · 친구와 그룹 관리 25 → 26
+   ├─ 22 친구 추가 · 그룹 참여  /forest  ·  하늘 대화상자 → 친구 추가 · 그룹 참여 또는 만들기
+   ├─ 23 그룹의 숲  /forest/groups/[id] → 구성원 선택 24
+   └─ 24 나무 비교  /forest/[id] → 친구일 때 둘러보기에서 빼기 · 빈 곳 선택 21
+
+설정과 계정
+├─ 25 환경 설정  /settings → 내 정보 28
+│  ├─ 26 친구와 그룹 관리  /settings  ·  친구와 그룹 → 그룹 23 · 친구 24
+│  └─ 27 기록 가져오기 · 내보내기  /settings  ·  기록 → 파일 등록 03 · 기록 내려받기
+└─ 28 내 정보 · 계정  /profile → 이력 · 로그인 수단 · 계정 관리 · 이용약관 38 · 개인정보 처리방침 39
+
+계획과 지원
+├─ 29 계획 달력  /plans → 날짜 선택 30 · 활동 지원 31
+│  └─ 30 날짜별 계획  /plans?day=YYYY-MM-DD → 지원 마감 31 · 모두 보기 29
+└─ 31 활동 지원  /plans/activities → 활동 추천 · 서가로 돌아가기 14 · 계획 보기 29
+   └─ 32 내 지원 현황  /plans/activities → 직접 추가 · 고치기 · 삭제
+~~~
+
+- **공통 탐색** · [상단 메뉴](app/components/paper-nav.tsx)는 내 방·일기·활동·서가·나무·내 정보를 표시한다. [너비 1060px 이하](app/paper/app.css)에서는 주요 탭을 숨기고 전체 메뉴에서 이동한다. 로그인·가입·이용약관·개인정보 처리방침에는 공통 메뉴가 없다. 38과 39는 로그인 없이 열 수 있다.
+- **접근과 이전 주소** · [로그인이 필요한 페이지](proxy.ts)에 미인증 사용자가 접근하면 로그인 화면으로 이동한다. 로그인한 사용자가 로그인·가입 화면에 접근하면 내 방으로 이동한다. [이전 주소](next.config.ts) 중 `/write`와 `/basket`은 `/?write=1`, `/tree`는 `/?tree=1`, `/diaries/YYYY-MM`은 `/diaries?month=YYYY-MM`으로 연결된다.
+- **화면 상태** · 일기와 나무는 방의 주소에 쿼리를 더해 연다. 창을 닫으면 방으로 복귀한다. [동작 줄이기](lib/view-prefs.ts)는 브라우저 설정과 운영체제 설정을 따른다. 3D를 사용할 수 없는 환경에서는 [평면 나무](app/components/tree-art.tsx)를 표시한다.
 
 ### 화면 개요도
 
-주황색 테두리는 누르는 곳, 화살표는 이동하는 화면을 나타낸다. 이미지를 누르면 크게 볼 수 있다.
+주황색 테두리는 주요 조작 지점, 화살표는 페이지 이동이나 화면 안의 상태 변화를 나타낸다. 다른 행이나 다른 도면으로 이어지는 곳에는 목적지 번호를 적었다.
 
-##### 시작과 기록
+#### 01 · 시작과 기록, 서가와 내 서류 (01~16)
 
-![시작과 기록 화면 개요도](docs/screen-flow-1.png)
+[![로그인과 가입, 파일 등록, 내 방과 책장, 활동과 편집, 서가와 내 서류 설계도](docs/screen-flow-1.png)](docs/screen-flow-1.png)
 
-##### 문서 만들기와 나무
+#### 02 · 나무와 숲, 설정과 계획, 서류와 약관 (17~39)
 
-![문서 만들기와 나무 화면 개요도](docs/screen-flow-2.png)
+[![나무와 레이더, 친구와 그룹, 환경 설정과 계획, 서류·양식과 약관 설계도](docs/screen-flow-2.png)](docs/screen-flow-2.png)
 
-[전체 개요도 한 장으로 보기](docs/screen-flow-all.png)
+[전체 도면 한 장으로 보기](docs/screen-flow-all.png) · [첫 도면 SVG](docs/screen-flow-1.svg) · [둘째 도면 SVG](docs/screen-flow-2.svg) · [전체 SVG](docs/screen-flow-all.svg)
 
 ### 페이지별 화면 설계
 
-| 번호 | 페이지 | 주요 UI 요소 | 사용자 행동 | 비고 |
-|:---:|---|---|---|---|
-| 1 | 시작 | 새싹, 서비스 문구 | 새싹을 눌러 시작 | |
-| 2 | 사용자 선택 | 신규/기존 사용자 버튼 | 회원가입 또는 로그인 선택 | |
-| 3 | 회원가입 | 이름, 이메일, 비밀번호, 휴대폰 번호, 인증번호 | 휴대폰 인증 후 가입하기 | 번호 1개당 계정 1개, 익명 이름과 친구 코드 부여 |
-| 4 | 기존 이력서 등록 | 파일 놓는 곳, 넘어가기, 등록하기 | 자료 등록 또는 건너뛰기 | 여러 개 등록 가능 |
-| 5 | 로그인 | 이메일, 비밀번호, 비밀번호 찾기 | 로그인 | |
-| 6 | 메인 | 벽의 책장, 말풍선으로 인사하는 나무, 일기장, 포트폴리오, 파일 | 책장이나 물건을 눌러 각 화면으로 이동 | 책장은 배경처럼 벽에 배치 |
-| 7 | 일기 쓰기 | 공책, 질문 문구와 작성 힌트, 첨부 버튼, 임시 저장, 구석의 바구니 | 일기 작성 완료 | 다 쓰면 책장에 보관 |
-| 8 | 파일 업로드 | 파일 놓는 곳, 인식 상태 | 파일을 올리고 결과 확인 | 인식 후 원본 삭제 |
-| 9 | 활동 수집 | 책에서 튀어나온 잎사귀(활동), 추출 항목, 빠진 내용 질문 | 내용을 고치거나 질문에 답한 뒤 수집하거나 바구니에 담기 | AI 결과 확인 및 승인 |
-| 10 | 책장 | 연도, 월별 책, 구석의 바구니 | 달을 골라 일기 보기 | 메인의 책장을 누르면 확대되며 열림 |
-| 11 | 월별 일기 | 달력, 작성한 일기 | 날짜를 눌러 일기 조회, 수정, 삭제 | 일기를 쓴 날짜만 색으로 표시 |
-| 12 | 포트폴리오 만들기 | 기본 양식 3종, 내 양식, 내 문서 | 양식을 골라 다음 단계로 이동 | 비슷한 활동이 있으면 알림 |
-| 13 | 내 양식 빈칸 확인 | 양식 미리 보기, 연결된 활동 | 연결을 확인하고 채우기 | |
-| 14 | 문서 확인 및 수정 | 문서, 문장별 근거, 확인 필요 목록, 활동 바꾸기, 동기화, 내보내기 | 표시된 부분 확인, 문장 수정 | 영문 문서는 한국어 명사 표시 |
-| 15 | 파일로 내보내기 | 워드, 한글, PDF | 형식을 골라 저장 | |
-| 16 | 나무 메뉴 | 확대된 나무, 길이, 단계와 진행 막대(선택), 메뉴 5개 | 메뉴 선택, 달성 현황 확인, 나무를 한 번 더 눌러 특성 보기 | |
-| 17 | 활동 모아보기 | 잎사귀(활동), 직접 입력 버튼 | 활동을 눌러 상세 보기, 직접 입력 | |
-| 18 | 활동 상세 및 수정 | 기간, 역할, 수상, 기술 | 수정, 삭제, 저장 | |
-| 19 | 둘러보기 | 내 나무, 친구 나무, 그룹 숲, 위쪽 하늘 | 회전, 각도 변경, 나무나 그룹 숲 선택, 하늘 누르기 | 선택 기능. 친구가 없으면 내 나무만 표시 |
-| 20 | 나무 비교 | 나란히 놓인 두 나무, 별칭 수정 | 크기와 형태 비교 | 선택 기능. 활동 내용은 비공개 |
-| 21 | 환경 설정 | 내 정보, 친구와 그룹, 나무 수, 공개 여부, 기록 가져오기 | 설정 변경, 로그아웃, 탈퇴 | |
-| 22 | 친구/그룹 추가 | 친구 코드, 그룹 코드, 새 그룹 만들기 | 코드 입력 또는 그룹 생성 | 선택 기능. 둘러보기의 하늘을 누르면 열림 |
-| 23 | 수집 바구니 | 수집하지 않은 잎사귀 | 눌러서 확인하고 수집 | 분석 실패 시 다시 분석 |
-| 24 | 약관 동의 | 필수 약관 3개 | 동의하고 시작하기 | 가입할 때 한 번 |
-| 25 | 동기화 미리 보기 | 변경 전과 후 문장 | 반영하기 또는 그대로 두기 | |
-| 26 | 내 정보 | 이름, 연락처, 희망 직무, 학력, 경력, 자격, 어학 | 입력하고 저장 | 이력서용, 비공개 |
-| 27 | 친구와 그룹 관리 | 그룹 목록, 친구 목록 | 그룹 코드 복사, 그룹 탈퇴, 친구 빼기 | 선택 기능 |
-| 28 | 활동 직접 입력 | 활동명, 기간, 역할, 수상, 기술 | 입력하고 저장 | 활동 모아보기에 추가 |
-| 29 | 비밀번호 찾기 | 휴대폰 번호, 인증번호, 새 비밀번호 | 인증 후 비밀번호 변경 | |
-| 30 | 지원할 기업 입력 | 기업명, 직무, 채용 공고, 기업 추가 | 여러 기업을 입력하고 한꺼번에 만들기 | 선택 기능 |
-| 31 | 기업별 문서 목록 | 기업별 문서와 상태(완성, 확인 필요, 만드는 중) | 문서를 골라 확인 | 선택 기능. 실패한 문서는 다시 만들기 |
-| 32 | 그룹 숲 | 그룹 이름과 인원, 구성원 나무, 내 나무 | 한눈에 비교, 나무 선택 | 선택 기능. 둘러보기의 그룹 숲을 누르면 확대되며 열림 |
-| 33 | 기록 요약 | 일간/주간/월간 선택, 기간, 일기와 활동 수, 목록 | 기간을 골라 요약 확인 | 나무 메뉴에서 이동 |
-| 34 | 특성 레이더 | 투명해진 나무, 육각형 레이더 차트, 잎과 벚꽃, 가장 높은 특성 | 육각형을 눌러 진단 열기, 바깥을 눌러 닫기 | 나무 메뉴 위에 겹쳐 표시 |
-| 35 | 진단 | 역량별 누적 나무 | 역량별 나무 키 비교 | 특성 레이더의 육각형을 누르면 열림 |
+경로의 `[id]`는 선택한 항목의 식별자다.
 
-**아직 그리지 않은 화면:** 기록 가져오기 결과 확인, 진단
+#### 시작과 기록
+
+| 번호 | 화면 | 경로 또는 위치 | 주요 구성 | 동작과 예외 |
+|:---:|---|---|---|---|
+| 01 | [로그인](app/login/page.tsx) | `/login` | 카카오 · 전화번호와 인증번호 · 게스트 · 이용약관 · 개인정보 처리방침 | 기존 사용자는 05, 첫 인증과 게스트는 02로 이동한다. 사용할 수 없는 인증 수단에는 안내 문구를 표시한다. 하단 링크는 각각 38과 39로 이동한다. |
+| 02 | [가입 · 필수 동의](app/signup/page.tsx) | `/signup` · `/signup?guest` | 필수 4개 · 만 14세 이상, 서비스 이용약관, 개인정보 수집과 이용, AI 분석을 위한 국외 이전 | 네 항목에 모두 동의하면 03으로 이동한다. 나이 외 세 항목과 게스트 전용 이용 안내는 [보기](app/components/signup-form.tsx)로 상세 창을 연다. 약관 전문은 38, 수집·이용과 국외 이전의 전문은 39를 새 탭에서 연다. 창을 닫아도 체크가 유지된다. |
+| 03 | [첫 등록 · 파일에서 활동 찾기](app/upload/page.tsx) | `/upload` · `/upload?welcome` | 파일 선택·놓기 · 분석 상태 · 직접 입력 | 분석 결과는 08에서 검토한다. 첫 등록을 건너뛰면 06, 직접 입력은 04로 이동한다. |
+| 04 | [활동 직접 추가](app/activities/new/page.tsx) | `/activities/new` | 활동명 · 기간 · 진행 여부 · 활동별 기록 · 기술 · 종류 | 이름을 입력해야 저장할 수 있다. 저장한 활동은 09에 나타난다. 종류의 기본값은 ‘자동으로 정하기’다. |
+| 05 | [내 방](app/page.tsx) | / | 창문 · 책장 · 화분 · 일기장 · 서류 봉투 | 창문은 21, 책장은 07, 화분은 17, 일기장은 06으로 연결된다. 서류 봉투를 선택하면 14로 이동한다. 동작 줄이기를 사용하지 않을 때는 양손으로 서류첩을 들어 올린다. |
+| 06 | [일기 쓰기](app/components/diary-writer.tsx) | `/?write=1` | 왼쪽 메모 · 오른쪽 일기 입력과 여섯 힌트 | 저장하면 07에서 작성한 일기를 연다. 덮기·바깥·Esc로 닫으면 같은 방에서 초안을 유지한다. |
+| 07 | [책장 · 월별 일기](app/diaries/page.tsx) | `/diaries` | 연도 · 월별 책 12권 · 일기 · 달력 · 첨부 | month와 diary로 선택한다. 기본은 오늘 마지막 일기이며 없으면 작성란을 연다. 선택한 과거 월에 기록이 없으면 빈 면을 표시한다. write=1로 오늘 일기를 추가한다. |
+| 08 | [분석 결과 · 수집](app/components/analysis-panel.tsx) | `/?write=1` · `/diaries` · `/diary/[id]` · `/upload` | 대기 · 실패 · 재분석 · 근거 확인 · 수정 | 제안 종류에 따라 활동·이야기·프로필을 검토한다. 활동 수집 시 09에 반영한다. 거절과 미결정을 구분한다. |
+
+#### 활동과 서가
+
+| 번호 | 화면 | 경로 또는 위치 | 주요 구성 | 동작과 예외 |
+|:---:|---|---|---|---|
+| 09 | [모은 활동](app/activities/page.tsx) | `/activities` | 다섯 가지 · 활동별 잎 · 직접 추가 · 파일 · 찾기 | 잎에 커서를 올려 제목을 확인한다. 선택하면 10, 직접 추가는 04, 파일은 03, 찾기는 12로 이어진다. |
+| 10 | [잎 상세](app/components/activity-tree.tsx) | `/activities`  ·  작은 탭 | 활동명 · 분류 · 기간 · 기술 · 기록 · 깃펜 | 깃펜은 11의 편집 창을 연다. 닫기 또는 Esc로 선택을 해제한다. |
+| 11 | [활동 고치기](app/components/activity-edit-form.tsx) | `/activities/[id]`  ·  또는 편집 창 | 활동 정보 · 저장 · 취소 · 삭제 확인 · 종류 | 저장하면 나무와 목록에 반영한다. 개별 주소에서 항목이 없으면 찾을 수 없음으로 처리한다. 기존 종류가 있으면 해당 값을 표시하고, 없으면 ‘자동으로 정하기’를 표시한다. |
+| 12 | [활동 검색 · 목록](app/activities/page.tsx) | `/activities`  ·  검색 조건 | 검색어 · 종류 · 기술 · 기간 · 목록 | text, category, skill, from, to를 조합한다. 결과 수와 모두 보기를 표시하며 제목은 11로 연결된다. ‘찾기’로 조건을 적용한다. |
+| 13 | [전체 메뉴](app/components/paper-nav.tsx) | 공통 메뉴 창 | 주요 탭 6개를 포함한 메뉴 11개 | 메뉴를 고르면 창이 닫힌다. 내 방·일기·책장과 나무 등은 위 IA의 경로로 이동한다. |
+| 14 | [서가](app/components/archive.tsx) | `/documents` | 나무 속 서가 · 모니터 · 서류꽂이 | 모니터를 누르면 활동 지원(31), 서류꽂이를 누르면 내 서류(15)로 이동한다. |
+| 15 | [내 서류](app/documents/papers/page.tsx) | `/documents/papers` | 새로 만들기 · 만든 서류 목록과 상태 · 기업별 작성 · 양식 채우기 · 비슷한 활동 안내 | 새로 만들기는 33을 연다. 서류 제목은 35, 여러 기업의 서류 한꺼번에 만들기는 34, 가지고 있는 양식 채우기는 36으로 연결된다. 비슷한 활동의 제목은 11을 연다. 서가로 돌아가기는 14로 연결된다. |
+| 16 | [일기 한 편](app/diary/[id]/page.tsx) | `/diary/[id]` | 일기 본문 · 수정·삭제 · 분석 · 첨부 | 20에서 선택한 일기를 연다. 없거나 삭제된 일기는 안내를 보여 준다. 책장으로 돌아갈 수 있다. |
+
+#### 나무와 숲
+
+| 번호 | 화면 | 경로 또는 위치 | 주요 구성 | 동작과 예외 |
+|:---:|---|---|---|---|
+| 17 | [나의 나무](app/components/tree-menu.tsx) | `/?tree=1` | 화분 확대 · 성장 진행 · 응원 · 네 모서리 버튼 | 좌상단 활동 모아보기 09, 우상단 21, 좌하단 20, 우하단 25. 가운데는 18, 물러서기는 05다. |
+| 18 | [특성 레이더](app/components/radar-chart.tsx) | `/?tree=1`  ·  레이더와 잎 | 특성 6축 · 축별 활동 수 · 잎 | 도표를 누르면 잎을 켜고 끈다. 묘목 단계 이상이고 가장 높은 특성이 있을 때만 ‘특성 자세히 보기’가 나타나 19를 연다. 바깥이나 Esc는 17로 복귀한다. |
+| 19 | [특성별 활동](app/tree/traits/page.tsx) | `/tree/traits` | 상단 레이더 차트 · 특성별 나무와 활동 수 · 활동 제목 목록 | 활동이 있는 특성만 ‘활동 보기’를 펼칠 수 있다. 제목을 선택하면 11로 이동한다. 직무 미설정 시 28로 안내한다. |
+| 20 | [기록 요약](app/tree/summary/page.tsx) | `/tree/summary` | 일간·주간·월간 탭 · 이전·다음 · 활동과 일기 | kind와 date로 기간을 바꾼다. 활동은 11, 일기는 16으로 연결한다. 미래 기간은 선택하지 않는다. |
+| 21 | [둘러보기](app/forest/page.tsx) | `/forest` | 중앙의 내 나무 · 친구 · 그룹 숲 · 하늘 · 물뿌리개 | 스크롤과 끌기로 시점을 바꾼다. 물뿌리개를 들고 친구를 누르면 물을 준다. 평소에는 24로 이동한다. ‘친구와 그룹 관리’는 환경 설정(25)의 관리 영역(26)으로 연결된다. |
+| 22 | [친구 추가 · 그룹 참여](app/components/code-dialog.tsx) | `/forest`  ·  하늘 대화상자 | 친구 코드 · 그룹 코드 · 그룹 만들기 · 내 코드 복사 | 친구는 상대의 수락 없이 내 목록에만 추가한다. 그룹은 직접 참여한다. 닫으면 21이 남는다. |
+| 23 | [그룹의 숲](app/forest/groups/[id]/page.tsx) | `/forest/groups/[id]` | 그룹 인원 · 오늘 작성 수 · 숲 · 공동 목표 | 스크롤·화살표로 걷고 끌어 시선을 돌린다. 내 나무는 17, 다른 사람은 24로 연결된다. 접근할 수 없는 그룹은 안내한다. |
+| 24 | [나무 비교](app/forest/[id]/page.tsx) | `/forest/[id]` | 같은 비율의 나무 두 그루 · 높이선 · 이름 · 응원 | 이름을 눌러 개인 별칭을 설정한다. 빈칸으로 저장하면 익명 이름을 복원한다. 빈 곳을 누르면 21로 간다. 친구인 경우에만 ‘둘러보기에서 빼기’가 보인다. 빼면 21로 돌아간다. |
+
+#### 설정과 계획
+
+| 번호 | 화면 | 경로 또는 위치 | 주요 구성 | 동작과 예외 |
+|:---:|---|---|---|---|
+| 25 | [환경 설정](app/settings/page.tsx) | `/settings` | 숲 소리 · 동작 줄이기 · 장식 · 모양 공개 · 표시 수 | 나무 설정을 저장하고 같은 페이지에서 26·27을 이용한다. 내 정보와 계정은 28로 연다. |
+| 26 | [친구와 그룹 관리](app/settings/page.tsx) | `/settings`  ·  친구와 그룹 | 코드 복사 · 추가·참여·생성 · 친구·그룹 목록 | 그룹 이름은 23, 친구 이름은 24로 연결된다. 그룹은 ‘나가기’, 친구는 ‘빼기’를 선택한다. |
+| 27 | [기록 가져오기 · 내보내기](app/settings/page.tsx) | `/settings`  ·  기록 | 가져오기 링크 · DOCX · HWPX · PDF | 가져오기는 03, 내려받기는 기록 파일 생성이다. 문서 편집 화면을 거치지 않는다. |
+| 28 | [내 정보 · 계정](app/profile/page.tsx) | `/profile` | 브라우저 연락처 · 직무 · 이력 항목 · 계정 · 이용약관 · 개인정보 처리방침 | 연락처와 서버 프로필을 따로 저장한다. 게스트는 계정 연결이나 기록 삭제를 선택한다. 하단 링크에서 38과 39를 연다. |
+| 29 | [계획 달력](app/plans/page.tsx) | `/plans` | 월 이동 · 날짜 · 일정과 목표 입력 · 다가오는 계획 | month로 월을 바꾼다. 표시된 날짜는 30, ‘활동 추천받기, 지원 관리’는 활동 지원(31)으로 이동한다. |
+| 30 | [날짜별 계획](app/plans/page.tsx) | `/plans?day=YYYY-MM-DD` | 해당 날짜의 예정일·목표 · 지원 마감 | 목표는 완료를 전환하고 계획은 삭제할 수 있다. 마감은 31, 모두 보기는 월별 화면으로 이동한다. |
+| 31 | [활동 지원](app/plans/activities/page.tsx) | `/plans/activities` | 활동 추천 · 원하는 활동 입력 · 추천 결과 카드 · 공고 링크 · 내 지원 현황 | 제목을 누르면 공고가 새 탭에서 열린다. ‘지원 관리에 담기’를 누르면 32에 ‘관심 있음’으로 추가되고 버튼은 ‘담았어요’로 바뀐다. 추천 결과가 없거나 요청이 실패하면 안내 문구를 표시한다. 서가로 돌아가기는 14, 계획 보기는 29로 연결된다. |
+| 32 | [내 지원 현황](app/components/application-form.tsx) | `/plans/activities` | 31 안의 지원 내역 카드 · 활동명 · 주최 · 마감일 · 상태 · 웹 주소 · 메모 | ‘지원 내역 직접 추가’는 입력란을 열고, ‘고치기’는 해당 카드를 편집 폼으로 바꾼다. ‘삭제’를 누르고 ‘정말 삭제’를 선택하면 삭제된다. 관심 있음 상태의 마감일만 계획 달력에 표시된다. |
+
+#### 서류 작성과 양식
+
+| 번호 | 화면 | 경로 또는 위치 | 주요 구성 | 동작과 예외 |
+|:---:|---|---|---|---|
+| 33 | [새 서류 만들기](app/components/new-paper.tsx) | `/documents/papers` | 15 안의 창 · 종류 · 언어 · 희망 직무 · 지원 회사 · 채용 공고 | 희망 직무는 필수이고 회사와 공고는 선택 사항이다. [만들기](app/components/document-form.tsx)를 누르면 서류 상세(35)로 이동한다. 닫으면 15에 남는다. |
+| 34 | [여러 기업의 문서 만들기](app/documents/companies/page.tsx) | `/documents/companies` | 공통 종류와 언어 · 회사별 직무와 채용 공고 | [기업 더하기](app/components/company-form.tsx)로 입력란을 늘린다. 회사명을 적은 각 행에 직무가 있어야 한다. 생성 요청이 성공하면 15로 돌아간다. |
+| 35 | [서류 상세](app/documents/[id]/page.tsx) | `/documents/[id]` | 진행 상태 · 추가 질문 · 문장별 근거 · 확인할 문장 · 핵심 역량(이력서) | 필요한 질문에 답하고 문장을 수정하거나 다시 쓴다. 활동 변경은 동기화 미리 보기에서 비교한다. 완성한 서류는 워드·한글·PDF로 저장한다. 내 서류로 돌아가기는 15로 연결된다. |
+| 36 | [가지고 있는 양식 채우기](app/documents/forms/page.tsx) | `/documents/forms` | 양식 목록 · 양식 올리기 · 희망 직무 · 지원 회사 · 올린 양식과 처리 상태 | 워드 또는 한글 HWPX 파일과 희망 직무를 입력하고 ‘내용 채우기’를 누른다. 회사는 선택 사항이다. 목록의 양식 이름을 누르면 37로 이동한다. |
+| 37 | [양식 상세](app/documents/forms/[id]/page.tsx) | `/documents/forms/[id]` | 양식 이름 · 처리 상태 · 찾은 칸 · 확인할 칸과 사유 | 수정한 칸이 있으면 저장 버튼만, 변경 사항이 없으면 ‘채운 양식 내려받기’ 버튼만 표시한다. 처리 실패 시 다시 시도할 수 있다. 양식 목록으로 가기와 삭제 완료 후에는 36으로 이동한다. |
+
+#### 공개 문서
+
+| 번호 | 화면 | 경로 또는 위치 | 주요 구성 | 동작과 예외 |
+|:---:|---|---|---|---|
+| 38 | [이용약관](app/terms/page.tsx) | `/terms` | 공개 화면 · 적용일 · 조항별 제목과 본문 | 01·28의 하단 링크나 02의 약관 상세 창에서 연다. 하단에서 39 또는 홈을 선택한다. |
+| 39 | [개인정보 처리방침](app/privacy/page.tsx) | `/privacy` | 공개 화면 · 적용일 · 정보 수집과 이용 · 국외 이전 · 표 · 문의 | 01·28의 하단 링크나 02의 개인정보·국외 이전 상세 창에서 연다. 하단에서 38 또는 홈을 선택한다. |
 
 ---
 
 ## DB 스키마
 
+[테이블별 전체 열과 제약 조건](docs/db-schema.md) · [SQL 원본](db/migrations) · [적용 순서](scripts/migrate.mjs)
+
+PostgreSQL 스키마는 서비스 테이블 31개와 마이그레이션 이력 테이블 1개로 구성된다. 전체 테이블에 열 226개와 외래키 39개가 있다.
+
 ### 테이블 목록
 
-| 테이블명 | 설명 |
-|---|---|
-| users | 계정, 희망 직무 |
-| phone_verifications | 문자 인증번호 |
-| user_consents | 약관 동의 |
-| profile_items | 내 정보의 학력·경력 |
-| trees | 나무 길이와 누적 작성 일수 |
-| diaries | 일기 |
-| uploads | 업로드한 인증 파일 |
-| activities | 수집 바구니와 활동 목록 |
-| activity_skills | 활동별 기술 |
-| activity_traits | 활동별 특성 점수 |
-| activity_questions | AI 되묻기와 답변 |
-| documents | 생성한 포트폴리오·이력서 |
-| document_sentences | 문서의 문장 |
-| sentence_sources | 문장별 근거 활동 |
+| 영역 | 테이블 | 저장 내용 |
+|---|---|---|
+| 계정과 프로필 | [`users`](docs/db-schema.md#users) | 익명 이름, 동의 시각·버전, 친구 코드, 나무 설정과 게스트 사용량 |
+| 계정과 프로필 | [`user_logins`](docs/db-schema.md#user_logins) | 계정별 로그인 수단과 식별값 해시. 동일 수단은 계정당 한 번만 연결 |
+| 계정과 프로필 | [`pending_signups`](docs/db-schema.md#pending_signups) | 본인 확인 후 동의 대기 중인 가입 토큰과 만료 시각 |
+| 계정과 프로필 | [`sessions`](docs/db-schema.md#sessions) | 로그인 토큰 해시, 사용자, 만료 시각 |
+| 계정과 프로필 | [`profiles`](docs/db-schema.md#profiles) | 사용자별 희망 직무 |
+| 계정과 프로필 | [`profile_entries`](docs/db-schema.md#profile_entries) | 학력·경력·자격·어학·수상 항목과 표시 순서 |
+| 일기와 활동 수집 | [`diaries`](docs/db-schema.md#diaries) | 일기 본문과 작성·수정 시각 |
+| 일기와 활동 수집 | [`record_days`](docs/db-schema.md#record_days) | 성장 계산용 작성일. 사용자와 기준일이 같은 행은 한 번만 저장 |
+| 일기와 활동 수집 | [`diary_attachments`](docs/db-schema.md#diary_attachments) | 일기별 첨부 이름·형식·원본 바이트 |
+| 일기와 활동 수집 | [`analyses`](docs/db-schema.md#analyses) | 일기별 분석 상태, 실행 식별자, 비교용 본문 |
+| 일기와 활동 수집 | [`uploads`](docs/db-schema.md#uploads) | 파일 분석 상태와 분석 중 필요한 원본 |
+| 일기와 활동 수집 | [`proposals`](docs/db-schema.md#proposals) | 일기 또는 파일에서 추출한 제안, 수집 상태, 연결된 활동·이야기 |
+| 일기와 활동 수집 | [`activities`](docs/db-schema.md#activities) | 활동명·기간·기술·분류·특성·직무 적합성 및 철회 시각 |
+| 일기와 활동 수집 | [`activity_fields`](docs/db-schema.md#activity_fields) | 역할·상황·이유·한 일·어려움·결과·수상·배운 점과 출처 |
+| 일기와 활동 수집 | [`stories`](docs/db-schema.md#stories) | 가치관·성격·계기·직무 관심에 해당하는 이야기와 인용 근거 |
+| 문서와 외부 양식 | [`documents`](docs/db-schema.md#documents) | 문서 유형, 언어, 대상 직무·기업, 작성 상태와 공고 |
+| 문서와 외부 양식 | [`document_items`](docs/db-schema.md#document_items) | 문서 항목, 글자 수 제한, 근거, 본문, 작성 시각과 수정 초안 |
+| 문서와 외부 양식 | [`document_questions`](docs/db-schema.md#document_questions) | 항목별 보충 질문, 답변과 활동 연결 |
+| 문서와 외부 양식 | [`document_sentences`](docs/db-schema.md#document_sentences) | 문장 순서, 새 문단, 근거 목록과 확인 사항 |
+| 문서와 외부 양식 | [`forms`](docs/db-schema.md#forms) | DOCX·HWPX 원본 양식, 읽기 상태와 지원 대상 |
+| 문서와 외부 양식 | [`form_fields`](docs/db-schema.md#form_fields) | 양식의 위치, 라벨·입력값, 근거와 연락처 종류 |
+| 친구와 그룹 | [`friends`](docs/db-schema.md#friends) | 사용자가 자기 숲에 추가한 단방향 친구 관계 |
+| 친구와 그룹 | [`tree_aliases`](docs/db-schema.md#tree_aliases) | 나에게만 보이는 상대 나무의 별칭 |
+| 친구와 그룹 | [`groups`](docs/db-schema.md#groups) | 그룹 이름과 고유 참여 코드 |
+| 친구와 그룹 | [`group_members`](docs/db-schema.md#group_members) | 그룹 구성원과 가입 시각 |
+| 친구와 그룹 | [`group_goals`](docs/db-schema.md#group_goals) | 그룹 공동 목표와 선택한 목표일 |
+| 친구와 그룹 | [`cheers`](docs/db-schema.md#cheers) | 받는 사람·날짜·보내는 사람·응원 종류별 기록 |
+| 계획과 지원 | [`plans`](docs/db-schema.md#plans) | 예정일·목표의 날짜와 완료 여부 |
+| 계획과 지원 | [`applications`](docs/db-schema.md#applications) | 지원처, 공고 주소, 마감일, 지원 상태 및 메모 |
+| 계획과 지원 | [`recommendations`](docs/db-schema.md#recommendations) | 사용자별 활동 추천 조건, 검색 상태와 결과 |
+| 운영 기록 | [`ai_runs`](docs/db-schema.md#ai_runs) | AI 처리 단계·모델·성공 여부·토큰 수·소요 시간·오류 |
+| 운영 기록 | [`schema_migrations`](docs/db-schema.md#schema_migrations) | 마이그레이션 실행기가 관리하는 적용 파일명과 시각 |
 
 ### ERD
 
+외래키를 가진 테이블을 기준으로 영역을 나눴다. 선의 이름은 자식 열이다. 기본키에 포함된 외래키는 실선, 나머지는 점선으로 그렸다. 부모 쪽의 원은 NULL 허용을, 자식 쪽의 갈래는 여러 행을 허용함을 뜻한다. 같은 두 테이블을 잇는 선이 두 개라면 각 열의 역할이 다르다. 독립 테이블도 표시했다.
+
+#### 계정과 프로필
+
 ```mermaid
 erDiagram
-  users ||--o{ user_consents : agrees
-  users ||--o{ profile_items : has
-  users ||--o| trees : grows
-  users ||--o{ diaries : writes
-  users ||--o{ uploads : uploads
-  users ||--o{ activities : owns
-  users ||--o{ documents : creates
-  diaries |o--o{ activities : yields
-  uploads |o--o{ activities : yields
-  activities ||--o{ activity_skills : uses
-  activities ||--o{ activity_traits : scores
-  activities ||--o{ activity_questions : asks
-  documents ||--o{ document_sentences : contains
-  document_sentences ||--o{ sentence_sources : cites
-  activities ||--o{ sentence_sources : supports
-  users {
-    bigint id PK
-    varchar name
-    varchar email UK
-    text password_hash
-    varchar phone UK
-    varchar anonymous_name
-    varchar friend_code UK
-    varchar desired_job
-    timestamptz created_at
-  }
-  phone_verifications {
-    bigint id PK
-    varchar phone
-    text code_hash
-    varchar purpose
-    timestamptz expires_at
-    timestamptz verified_at
-  }
-  user_consents {
-    bigint user_id PK, FK
-    varchar type PK
-    timestamptz agreed_at
-  }
-  profile_items {
-    bigint id PK
-    bigint user_id FK
-    varchar type
-    varchar title
-    varchar organization
-    date start_date
-    date end_date
-  }
-  trees {
-    bigint user_id PK, FK
-    int length_cm
-    int written_days
-    date last_diary_date
-  }
-  diaries {
-    bigint id PK
-    bigint user_id FK
-    text content
-    date diary_date
-    boolean is_draft
-    varchar analysis_status
-    timestamptz created_at
-    timestamptz updated_at
-  }
-  uploads {
-    bigint id PK
-    bigint user_id FK
-    varchar file_name
-    varchar analysis_status
-    text file_path
-    timestamptz created_at
-  }
-  activities {
-    bigint id PK
-    bigint user_id FK
-    bigint diary_id FK
-    bigint upload_id FK
-    varchar source
-    varchar category
-    varchar title
-    date start_date
-    date end_date
-    text role
-    text action
-    text result
-    varchar award
-    varchar status
-    timestamptz created_at
-    timestamptz updated_at
-    timestamptz deleted_at
-  }
-  activity_skills {
-    bigint activity_id PK, FK
-    varchar skill PK
-  }
-  activity_traits {
-    bigint activity_id PK, FK
-    varchar trait PK
-    int points
-  }
-  activity_questions {
-    bigint activity_id PK, FK
-    int position PK
-    text question
-    text answer
-  }
-  documents {
-    bigint id PK
-    bigint user_id FK
-    varchar template
-    varchar title
-    timestamptz created_at
-    timestamptz updated_at
-  }
-  document_sentences {
-    bigint id PK
-    bigint document_id FK
-    varchar section
-    int position
-    text content
-    boolean is_user_edited
-    boolean needs_check
-  }
-  sentence_sources {
-    bigint sentence_id PK, FK
-    bigint activity_id PK, FK
-    timestamptz synced_at
-  }
+    users ||..o{ user_logins : "user_id"
+    users ||..o{ sessions : "user_id"
+    users ||--o| profiles : "user_id"
+    profiles ||..o{ profile_entries : "user_id"
+    pending_signups
+```
+
+#### 일기와 활동 수집
+
+```mermaid
+erDiagram
+    users ||..o{ diaries : "user_id"
+    users ||--o{ record_days : "user_id"
+    diaries ||..o{ diary_attachments : "diary_id"
+    diaries ||--o| analyses : "diary_id"
+    users ||..o{ uploads : "user_id"
+    activities |o..o{ proposals : "activity_id"
+    diaries |o..o{ proposals : "diary_id"
+    stories |o..o{ proposals : "story_id"
+    uploads |o..o{ proposals : "upload_id"
+    diaries |o..o{ activities : "diary_id"
+    users ||..o{ activities : "user_id"
+    activities ||..o{ activity_fields : "activity_id"
+    diaries |o..o{ stories : "diary_id"
+    users ||..o{ stories : "user_id"
+```
+
+#### 문서와 외부 양식
+
+```mermaid
+erDiagram
+    users ||..o{ documents : "user_id"
+    activities |o..o{ document_items : "activity_id"
+    documents ||..o{ document_items : "document_id"
+    activities |o..o{ document_questions : "activity_id"
+    document_items ||..o{ document_questions : "document_item_id"
+    document_items ||..o{ document_sentences : "document_item_id"
+    users ||..o{ forms : "user_id"
+    forms ||..o{ form_fields : "form_id"
+```
+
+#### 친구와 그룹
+
+```mermaid
+erDiagram
+    users ||--o{ friends : "friend_id"
+    users ||--o{ friends : "user_id"
+    users ||--o{ tree_aliases : "target_id"
+    users ||--o{ tree_aliases : "user_id"
+    groups ||--o{ group_members : "group_id"
+    users ||--o{ group_members : "user_id"
+    groups ||..o{ group_goals : "group_id"
+    users ||--o{ cheers : "from_id"
+    users ||--o{ cheers : "to_id"
+```
+
+#### 계획과 지원
+
+```mermaid
+erDiagram
+    users ||..o{ plans : "user_id"
+    users ||..o{ applications : "user_id"
+    users ||--o| recommendations : "user_id"
+```
+
+#### 운영 기록
+
+```mermaid
+erDiagram
+    users |o..o{ ai_runs : "user_id"
+    schema_migrations
 ```
 
 ### 설계 메모
 
-- 수집 바구니는 `activities.status = 'pending'`, 활동 목록은 `approved`이며 `deleted_at IS NULL`인 행입니다.
-- 분석에 실패한 기록은 `diaries`·`uploads`의 `analysis_status = 'failed'`로 찾습니다.
-- 일기를 삭제할 때는 먼저 연결된 활동에 `deleted_at`을 넣은 뒤 일기를 지웁니다.
-- `activities.updated_at > sentence_sources.synced_at`이면 동기화가 필요한 문서입니다.
-- 특성 레이더는 `activity_traits.points` 합계, 기록 요약은 날짜 조회로 계산해 별도 테이블이 없습니다.
-- `phone_verifications`는 가입 전에도 쓰므로 `users`와 연결하지 않습니다.
-- 선택 기능(친구·그룹, 기업 맞춤, 목표 관리, 내 양식 등) 테이블은 제외했습니다.
+- **로그인과 동의** · 카카오와 전화번호 식별값은 `user_logins`에서 해시로 관리한다. 동의 시각과 버전은 `users`에 있다. 가입 대기는 15분, 로그인 세션의 기본 유효 기간은 30일이다. 게스트도 사용자 행이 있으며 동의했고 연결한 로그인 수단이 없는 사용자로 판별한다. [계정](lib/accounts.ts) · [세션](lib/sessions.ts) · [게스트 한도](lib/ai/limit.ts)
+- **이름과 연락처** · 이름·전화번호·이메일·링크 입력값은 브라우저에 저장한다. 서버 프로필에는 희망 직무와 이력 항목을 둔다. `form_fields.contact`는 양식에 넣을 연락처의 종류다. [연락처 저장](lib/contact-store.ts) · [개인정보 저장 규칙](db/migrations/014_minimize_personal_data.sql)
+- **수집과 수정** · `proposals`는 `diary_id`와 `upload_id` 중 정확히 하나만 갖는다. 대기 상태(`pending`)에서 수집(`collected`) 또는 넘김(`dismissed`)으로 바뀐다. 수집했거나 넘긴 제안은 `proposals.data`에서 원문을 지우고 제목과 근거 문장(항목별 근거 포함)의 SHA-256 값만 `marks` 배열에 남긴다. 같은 제안을 다시 표시하지 않기 위한 값이다. 일기를 수정하면 기존 분석이 `stale`이 되고 미수집 제안이 정리된다. 재분석으로 철회한 활동은 `withdrawn_at`을 기록해 목록에서 제외한다. [일기](lib/diaries.ts) · [분석](lib/analysis.ts) · [수집](lib/activities.ts) · [처리 규칙](lib/proposal-marks.ts) · [018](db/migrations/018_forget_handled_proposals.sql)
+- **삭제와 성장** · 일기를 삭제하면 그 일기에 연결된 분석·첨부·제안·활동·이야기는 외래키를 따라 삭제된다. `record_days`는 작성일을 별도로 보존한다. 나무의 길이와 단계는 작성일로 계산하며 레이더는 유효한 활동별 특성과 직무 적합성을 집계한다. [성장 규칙](lib/tree-rules.ts) · [특성](lib/traits.ts)
+- **문서와 근거** · `document_items.refs`에 포함된 활동의 갱신 시각을 `written_at`과 비교해 동기화 필요 여부를 판단한다. 활동이 삭제되면 해당 항목과 질문의 `activity_id`는 NULL로 바뀐다. 문장별 근거는 `document_sentences.refs`에 있다. 배열 안의 참조는 물리적 외래키에 포함되지 않는다. [문서 처리](lib/documents.ts)
+- **친구와 그룹** · 친구와 별칭은 방향이 있는 복합키다. 그룹 주인은 가입 시각이 가장 빠른 구성원이며 동률은 사용자 번호순이다. 마지막 구성원이 나가면 트리거가 그룹을 삭제한다. 응원은 수신자·날짜·발신자·종류가 같은 중복을 막는다. [그룹 조회](lib/forest.ts) · [제약과 트리거](db/migrations/012_friends_groups.sql)
+- **파일과 정리** · 활동 추출이 끝나면 `uploads.data`를 비운다. 실패한 원본도 하루가 지나면 정리 대상이다. 업로드한 지 하루가 지났고 분석 중이 아니며 대기 중인 제안이 없으면 `uploads` 행과 연결된 제안을 함께 삭제한다. 일기 첨부와 외부 양식은 각각 `diary_attachments`, `forms`에서 별도로 보관한다. 만료된 세션과 가입 대기 정보, 정리 조건을 충족한 게스트, 30일이 지난 AI 실행 기록도 주기적으로 정리한다. [업로드](lib/uploads.ts) · [정리 작업](lib/cleanup.ts)
 
 ### 주요 테이블 스키마
 
-```sql
--- 1. 계정
-CREATE TABLE users (
-  id             BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  name           VARCHAR(50)  NOT NULL,
-  email          VARCHAR(255) NOT NULL UNIQUE,
-  password_hash  TEXT         NOT NULL,
-  phone          VARCHAR(20)  NOT NULL UNIQUE,
-  anonymous_name VARCHAR(50)  NOT NULL,
-  friend_code    VARCHAR(12)  NOT NULL UNIQUE,
-  desired_job    VARCHAR(100),
-  created_at     TIMESTAMPTZ  NOT NULL DEFAULT now()
-);
-
-CREATE TABLE phone_verifications (
-  id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  phone       VARCHAR(20) NOT NULL,
-  code_hash   TEXT        NOT NULL,
-  purpose     VARCHAR(20) NOT NULL CHECK (purpose IN ('signup','reset_password')),
-  expires_at  TIMESTAMPTZ NOT NULL,
-  verified_at TIMESTAMPTZ
-);
-
-CREATE TABLE user_consents (
-  user_id   BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  type      VARCHAR(20) NOT NULL CHECK (type IN ('terms','privacy','ai_analysis')),
-  agreed_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  PRIMARY KEY (user_id, type)
-);
-
-CREATE TABLE profile_items (
-  id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  user_id      BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  type         VARCHAR(20) NOT NULL CHECK (type IN ('education','career')),
-  title        VARCHAR(100) NOT NULL,
-  organization VARCHAR(100),
-  start_date   DATE,
-  end_date     DATE
-);
-
-CREATE TABLE trees (
-  user_id         BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-  length_cm       INT  NOT NULL DEFAULT 0 CHECK (length_cm >= 0),
-  written_days    INT  NOT NULL DEFAULT 0 CHECK (written_days >= 0),
-  last_diary_date DATE
-);
-
--- 2. 활동 기록
-CREATE TABLE diaries (
-  id              BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  user_id         BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  content         TEXT   NOT NULL,
-  diary_date      DATE   NOT NULL,  -- 오후 9시 마감 기준 날짜
-  is_draft        BOOLEAN NOT NULL DEFAULT false,
-  analysis_status VARCHAR(10) NOT NULL DEFAULT 'pending'
-                  CHECK (analysis_status IN ('pending','done','failed')),
-  created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-CREATE INDEX idx_diaries_user_date ON diaries (user_id, diary_date);
-
-CREATE TABLE uploads (
-  id              BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  user_id         BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  file_name       VARCHAR(255) NOT NULL,
-  analysis_status VARCHAR(10) NOT NULL DEFAULT 'pending'
-                  CHECK (analysis_status IN ('pending','done','failed')),
-  file_path       TEXT,  -- 인식 후 원본 삭제하면 NULL
-  created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-
-CREATE TABLE activities (
-  id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  user_id     BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  diary_id    BIGINT REFERENCES diaries(id) ON DELETE SET NULL,
-  upload_id   BIGINT REFERENCES uploads(id) ON DELETE SET NULL,
-  source      VARCHAR(10) NOT NULL CHECK (source IN ('diary','file','manual')),
-  category    VARCHAR(20) NOT NULL CHECK (category IN
-              ('project','activity','award','certificate','language','parttime')),
-  title       VARCHAR(200) NOT NULL,
-  start_date  DATE,
-  end_date    DATE,
-  role        TEXT,
-  action      TEXT,
-  result      TEXT,
-  award       VARCHAR(100),
-  status      VARCHAR(10) NOT NULL DEFAULT 'pending'
-              CHECK (status IN ('pending','approved')),  -- pending = 수집 바구니
-  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
-  deleted_at  TIMESTAMPTZ
-);
-CREATE INDEX idx_activities_user_status ON activities (user_id, status);
-
-CREATE TABLE activity_skills (
-  activity_id BIGINT NOT NULL REFERENCES activities(id) ON DELETE CASCADE,
-  skill       VARCHAR(50) NOT NULL,
-  PRIMARY KEY (activity_id, skill)
-);
-
-CREATE TABLE activity_traits (
-  activity_id BIGINT NOT NULL REFERENCES activities(id) ON DELETE CASCADE,
-  trait       VARCHAR(20) NOT NULL CHECK (trait IN
-              ('job_fit','problem_solving','communication',
-               'leadership','self_direction','digital_ai')),
-  points      INT NOT NULL CHECK (points > 0),
-  PRIMARY KEY (activity_id, trait)
-);
-
-CREATE TABLE activity_questions (
-  activity_id BIGINT NOT NULL REFERENCES activities(id) ON DELETE CASCADE,
-  position    INT NOT NULL CHECK (position IN (1,2)),  -- 되묻기 최대 2개
-  question    TEXT NOT NULL,
-  answer      TEXT,
-  PRIMARY KEY (activity_id, position)
-);
-
--- 3. 포트폴리오
-CREATE TABLE documents (
-  id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  user_id    BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  template   VARCHAR(20) NOT NULL CHECK (template IN
-             ('portfolio_ko','portfolio_en','resume')),
-  title      VARCHAR(200) NOT NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-
-CREATE TABLE document_sentences (
-  id             BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  document_id    BIGINT NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
-  section        VARCHAR(30) NOT NULL,
-  position       INT  NOT NULL,
-  content        TEXT NOT NULL,
-  is_user_edited BOOLEAN NOT NULL DEFAULT false,
-  needs_check    BOOLEAN NOT NULL DEFAULT false,
-  UNIQUE (document_id, section, position)
-);
-
-CREATE TABLE sentence_sources (
-  sentence_id BIGINT NOT NULL REFERENCES document_sentences(id) ON DELETE CASCADE,
-  activity_id BIGINT NOT NULL REFERENCES activities(id) ON DELETE CASCADE,
-  synced_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
-  PRIMARY KEY (sentence_id, activity_id)
-);
-```
+[전체 스키마 명세](docs/db-schema.md)에서 열 이름·형식·NULL 허용 여부·기본값·기본키·외래키·고유 제약·검사식·인덱스를 확인할 수 있다.
 
 ---
 
@@ -948,16 +831,27 @@ CREATE TABLE sentence_sources (
 
 ### 실행 방법
 
+Node.js 22 이상과 실행 중인 PostgreSQL 17 이상이 필요하다. 프로젝트 루트에서 다음 명령을 순서대로 실행한다.
+
 ```bash
-# 환경 설정
-cp .env.example .env
-
-# 의존성 설치
 npm install
+cp .env.example .env.local
+createdb choroc_dev
+npm run db:setup
+```
 
-# 실행
+서버를 시작하기 전에 `.env.local`에 다음 값을 입력한다.
+
+- `LOGIN_ID_SECRET`에는 `openssl rand -hex 32`로 생성한 값을 넣는다. 기존 계정의 로그인 식별값을 유지하려면 같은 키를 계속 사용한다.
+- `OPENAI_API_KEY`에는 일기 분석에 사용할 OpenAI API 키를 넣는다.
+
+PostgreSQL 인증이 필요하면 `.env.local`의 DB 주소를 `npm run db:setup` 전에 설정한다. 이 파일은 저장소에 올리지 않는다.
+
+```bash
 npm run dev
 ```
+
+브라우저에서 [localhost:3000](http://localhost:3000)을 연다. 카카오와 Firebase 설정은 [개발 환경 안내](docs/development.md)를 참고한다.
 
 ### 기술 스택
 
@@ -966,8 +860,7 @@ npm run dev
 | Frontend | Next.js |
 | Backend | Next.js (API) |
 | Database | PostgreSQL (개발: Docker, 배포: Neon), SQL 직접 작성 |
-| Deployment | 웹 서버는 미정 |
-| 기타 | 로그인 라이브러리 (추후 선정) |
+| 인증 | 카카오 로그인 · Firebase 전화번호 인증 |
 
 ---
 
