@@ -849,6 +849,8 @@ erDiagram
 
 **게스트 횟수** · `[일기]`, `[문서]`, `[기타]`로 표시한 API는 게스트의 횟수를 1번 쓴다. 게스트 한 사람이 일기 10번, 문서 3번, 기타 5번까지 쓸 수 있고, 넘으면 `429`를 보낸다. 작업을 시작하지 못하면 횟수를 돌려준다. 로그인 수단을 연결하면 제한이 없다. [게스트 한도](lib/ai/limit.ts)
 
+활동의 종류와 특성을 정하는 AI 작업은 따로 세어 게스트 한 사람이 20번까지 쓸 수 있다. 넘어도 오류를 보내지 않고 분류만 하지 않는다.
+
 ### 로그인과 계정
 
 | Method | Endpoint | 설명 | 요청 | 응답 | 인증 |
@@ -858,6 +860,7 @@ erDiagram
 | POST | [`/api/auth/phone`](app/api/auth/phone/route.ts) | Firebase에서 확인한 전화번호로 로그인 | `idToken` | 200 `{ next }` 다음에 열 주소 · 401 인증 실패 | 불필요 |
 | POST | [`/api/auth/signup`](app/api/auth/signup/route.ts) | 본인 확인 뒤 약관에 동의하고 가입 | `agreed: true` | 201 · 409 본인 확인 후 15분이 지남 | 불필요 |
 | POST | [`/api/auth/guest`](app/api/auth/guest/route.ts) | 약관에 동의하고 게스트로 시작 | `agreed: true` | 201 | 불필요 |
+| POST | [`/api/auth/demo`](app/api/auth/demo/route.ts) | 약관에 동의하고 기록이 채워진 예시 계정으로 시작. 부를 때마다 새 게스트를 만듦 | `agreed: true` | 201 `{ contact }` 예시 이름과 연락처(연락처 형식) | 불필요 |
 | POST | [`/api/auth/dev`](app/api/auth/dev/route.ts) | 시험용 사용자로 로그인. `npm run dev`에서만 작동 | - | 204 · 404 개발 서버가 아니거나 시험용 사용자가 없음 | 불필요 |
 | POST | [`/api/auth/logout`](app/api/auth/logout/route.ts) | 로그아웃. 게스트는 기록도 함께 삭제 | - | 204 | 필요 |
 | DELETE | [`/api/auth/account`](app/api/auth/account/route.ts) | 탈퇴. 모든 기록 삭제 | - | 204 | 필요 |
@@ -921,13 +924,13 @@ erDiagram
 |:---:|---|---|---|---|:---:|
 | POST | [`/api/documents`](app/api/documents/route.ts) | 문서 만들기 시작 `[문서]` | `type`, `language`, `targetJob`, `company`(null 가능), `posting`(null 가능) | 202 `{ id }` · 409 모은 활동이 없거나 만드는 중 | 필요 |
 | POST | [`/api/documents/batch`](app/api/documents/batch/route.ts) | 여러 기업의 문서를 한꺼번에 만들기 `[문서]`. 기업마다 1번 | `type`, `language`, `companies` 1~10곳. 곳마다 `company`, `targetJob`, `posting`(null 가능) | 202 · 409 모은 활동이 없거나 만드는 중 | 필요 |
-| PATCH | [`/api/documents/[id]`](app/api/documents/[id]/route.ts) | 이력서에 넣을 핵심 역량 선택 | `keywords` 3개까지 | 204 · 404 | 필요 |
+| PATCH | [`/api/documents/[id]`](app/api/documents/[id]/route.ts) | 이력서에 넣을 핵심 역량 선택 | `keywords` 3개까지 | 204 · 404 없거나 이력서가 아님 | 필요 |
 | DELETE | [`/api/documents/[id]`](app/api/documents/[id]/route.ts) | 문서 삭제. 답변으로 채운 활동은 유지 | - | 204 · 404 | 필요 |
 | POST | [`/api/documents/[id]/answers`](app/api/documents/[id]/answers/route.ts) | 추가 질문에 답하고 글쓰기 시작 | `answers: [{ id, answer }]`. 빈 답은 건너뛴 것으로 처리 | 202 · 409 답을 받는 단계가 아님 | 필요 |
 | POST | [`/api/documents/[id]/retry`](app/api/documents/[id]/retry/route.ts) | 실패한 단계부터 다시 시작 | - | 202 · 409 다시 시작할 작업 없음 | 필요 |
 | POST | [`/api/documents/[id]/sync`](app/api/documents/[id]/sync/route.ts) | 고친 활동에 맞춰 새 글을 미리 보기로 작성 `[기타]` | - | 202 · 409 동기화할 내용 없음 | 필요 |
 | POST | [`/api/documents/[id]/file`](app/api/documents/[id]/file/route.ts) | 완성한 문서 내려받기 | 쿼리 `format`, 본문 연락처 형식 | 200 파일 · 404 · 409 아직 완성되지 않음 | 필요 |
-| PATCH | [`/api/document-items/[id]`](app/api/document-items/[id]/route.ts) | 항목의 글을 직접 수정 | `content` 5,000자까지. null이면 AI가 쓴 글로 복원 | 204 · 404 | 필요 |
+| PATCH | [`/api/document-items/[id]`](app/api/document-items/[id]/route.ts) | 항목의 글을 직접 수정 | `content` 5,000자까지. null이면 AI가 쓴 글로 복원 | 204 · 404 없거나 문서가 아직 완성되지 않음 | 필요 |
 | POST | [`/api/document-items/[id]/rewrite`](app/api/document-items/[id]/rewrite/route.ts) | 항목 하나를 다시 쓰기 `[기타]` | `activityId`(null 가능). 번호를 보내면 대표 활동을 교체 | 202 · 409 지금은 다시 쓸 수 없음 | 필요 |
 | POST | [`/api/document-items/[id]/draft`](app/api/document-items/[id]/draft/route.ts) | 미리 보기로 쓴 새 글 반영 | - | 204 · 409 이미 처리함 | 필요 |
 | DELETE | [`/api/document-items/[id]/draft`](app/api/document-items/[id]/draft/route.ts) | 새 글을 버리고 지금 글 유지 | - | 204 · 409 이미 처리함 | 필요 |
@@ -943,10 +946,10 @@ erDiagram
 | Method | Endpoint | 설명 | 요청 | 응답 | 인증 |
 |:---:|---|---|---|---|:---:|
 | POST | [`/api/forms`](app/api/forms/route.ts) | 지원서 양식을 올려 내용 채우기 시작 `[문서]` | 파일 `file`(DOCX, HWPX), `targetJob`, `company`(빈 값 가능) | 202 · 409 채우고 있는 양식이 있음 | 필요 |
-| PATCH | [`/api/forms/[id]`](app/api/forms/[id]/route.ts) | 고친 칸 저장 | `fields: [{ id, value }]` | 204 · 404 | 필요 |
+| PATCH | [`/api/forms/[id]`](app/api/forms/[id]/route.ts) | 고친 칸 저장 | `fields: [{ id, value }]` | 204 · 404 없거나 아직 다 채우지 않음 | 필요 |
 | DELETE | [`/api/forms/[id]`](app/api/forms/[id]/route.ts) | 양식 삭제 | - | 204 · 404 | 필요 |
 | POST | [`/api/forms/[id]/retry`](app/api/forms/[id]/retry/route.ts) | 채우지 못한 양식을 다시 채우기 | - | 202 · 409 다시 시도할 수 없음 | 필요 |
-| POST | [`/api/forms/[id]/file`](app/api/forms/[id]/file/route.ts) | 내용을 채운 양식 내려받기 | 연락처 형식 | 200 파일 · 404 | 필요 |
+| POST | [`/api/forms/[id]/file`](app/api/forms/[id]/file/route.ts) | 내용을 채운 양식 내려받기 | 연락처 형식 | 200 파일 · 404 없거나 아직 다 채우지 않음 | 필요 |
 | GET | [`/api/export`](app/api/export/route.ts) | 전체 기록 내려받기 | 쿼리 `format` | 200 파일 | 필요 |
 
 ### 친구와 그룹
