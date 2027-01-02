@@ -1,3 +1,4 @@
+import type { FairyPose } from "@/app/components/fairy";
 import type { RoomObject } from "@/app/components/home-room";
 
 // 숲의 요정이 들려주는 안내. 대사를 고치거나 순서를 바꾸려면 이 파일만 고친다.
@@ -7,6 +8,10 @@ export type TourStep = {
   place: string;
   // 요정의 말
   says: string;
+  // 요정의 모습. 없으면 처음 날아온 모습이다.
+  pose?: FairyPose;
+  // 이 차례에 받는 것. join은 가입과 로그인, profile은 내 정보이다.
+  ask?: "join" | "profile";
   // 방에서 비출 물건. 없으면 방 전체를 보여 준다.
   object?: RoomObject;
   // 그 물건에서 할 수 있는 일을 보여 주는 쪽지. icon은 app/paper/app.css의 cutIcon이다.
@@ -20,6 +25,7 @@ export const TOUR: TourStep[] = [
   },
   {
     place: "일기장",
+    pose: "write",
     says: "여기는 일기장이야. 잘 쓰지 않아도 괜찮아. 오늘 한 일을 네 말투로 편하게 들려줘.",
     object: "diary",
     note: {
@@ -30,6 +36,7 @@ export const TOUR: TourStep[] = [
   },
   {
     place: "활동 수집",
+    pose: "magnifier",
     says: "일기 속에서 경험을 찾으면 잎사귀로 건네줄게. 맞는지 확인하고 담는 건 네 몫이야.",
     object: "diary",
     note: {
@@ -40,6 +47,7 @@ export const TOUR: TourStep[] = [
   },
   {
     place: "파일",
+    pose: "glasses",
     says: "상장이나 수료증이 있어? 여기에 올리면 그 안의 활동도 찾아볼게.",
     note: {
       icon: "upload",
@@ -49,11 +57,13 @@ export const TOUR: TourStep[] = [
   },
   {
     place: "책장",
+    pose: "read",
     says: "네가 쓴 일기는 달마다 책이 돼. 언제든 다시 펼쳐 볼 수 있어.",
     object: "shelf",
   },
   {
     place: "모은 활동",
+    pose: "leaf",
     says: "수집한 경험은 나무의 잎이 돼. 잎을 눌러 내용을 보고 고칠 수 있어.",
     object: "tree",
     note: {
@@ -64,32 +74,40 @@ export const TOUR: TourStep[] = [
   },
   {
     place: "나의 나무",
+    pose: "branch",
     says: "일기를 쓴 날마다 나무가 2cm 자라. 씨앗이 어떤 나무가 될지 궁금하지?",
     object: "tree",
     note: { icon: "tree", title: "나무가 자라는 순서", lines: ["씨앗 → 새싹 → 묘목 → 나무 → 거목"] },
   },
   {
     place: "서가",
+    pose: "stump",
     says: "모은 잎으로 이력서, 포트폴리오, 자기소개서 초안을 만들어 줄게. 제출 전에 꼭 한 번 읽어 봐.",
     object: "folder",
   },
   {
     place: "친구 숲",
+    pose: "telescope",
     // 그룹에서는 오늘 기록했는지도 보이므로, 친구에게 보이는 것만 말한다.
     says: "친구 숲에도 놀러 갈 수 있어. 친구에게는 일기 대신 나무와 별명만 보이니 안심해.",
     object: "window",
   },
   {
+    // 이미 로그인한 사람에게는 보이지 않는다.
+    place: "가입과 로그인",
+    pose: "walk",
+    says: "이제 네 숲을 만들 차례야. 가입하거나 로그인하면 네 기록을 잘 간직해 둘게.",
+    ask: "join",
+  },
+  {
     place: "내 정보",
+    pose: "hat",
     says: "이름, 학력, 희망 직무를 알려 줘. 문서를 만들 때 쓸게.",
-    note: {
-      icon: "blossom",
-      title: "안심하세요",
-      lines: ["이름과 연락처는 이 브라우저에만 저장해요", "모르는 칸은 비워 두어도 돼요"],
-    },
+    ask: "profile",
   },
   {
     place: "첫 일기",
+    pose: "dandelion",
     says: "구경 끝! 첫 씨앗을 심어 볼까? 오늘 있었던 일, 한 줄이면 충분해.",
     object: "diary",
   },

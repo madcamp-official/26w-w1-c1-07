@@ -9,6 +9,7 @@ import "./paper/volumes.css";
 import "./paper/months.css";
 import "./paper/scenes.css";
 import "./paper/book.css";
+import "./paper/fairy.css";
 import "./paper/archive.css";
 
 export const metadata: Metadata = {

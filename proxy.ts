@@ -18,6 +18,8 @@ const PUBLIC = new Set([
   "/api/auth/kakao",
   "/api/auth/kakao/callback",
   "/api/auth/phone",
+  "/api/auth/password",
+  "/api/auth/password/signup",
   "/api/auth/signup",
   "/api/auth/guest",
   "/api/auth/demo",

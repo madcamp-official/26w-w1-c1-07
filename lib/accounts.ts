@@ -8,8 +8,9 @@ import demo from "@/lib/demo/data.json";
 import { DELETE_DEMO_GROUPS, seedNeighbors } from "@/lib/demo/neighbors";
 import { seedDemo } from "@/lib/demo/seed";
 import { hideLoginId } from "@/lib/login-id";
-import type { Provider } from "@/lib/login-rules";
+import { LOCK_MINUTES, MAX_FAILURES, type Provider } from "@/lib/login-rules";
 import { createNickname } from "@/lib/nicknames";
+import { checkPassword, hashPassword } from "@/lib/password";
 import { createToken, endSession, hashToken, setSafeCookie, startSession } from "@/lib/sessions";
 import { TERMS_VERSION } from "@/lib/terms";
 
@@ -44,16 +45,71 @@ export async function completeLogin(provider: Provider, id: string): Promise<str
     return "/";
   }
 
-  // 3. 처음 온 사람이면 약관에 동의할 때까지 확인 결과만 잠시 적어 둔다.
+  // 3. 처음 온 사람이면 약관에 동의하러 간다.
+  return holdSignup(provider, loginHash, null);
+}
+
+// 약관에 동의할 때까지 확인 결과만 잠시 적어 둔다.
+async function holdSignup(provider: Provider, loginHash: string, passwordHash: string | null) {
   const token = createToken();
   await getPool().query("DELETE FROM pending_signups WHERE expires_at <= now()");
   await getPool().query(
-    `INSERT INTO pending_signups (token_hash, provider, login_hash, expires_at)
-     VALUES ($1, $2, $3, now() + $4 * interval '1 second')`,
-    [hashToken(token), provider, loginHash, SIGNUP_SECONDS],
+    `INSERT INTO pending_signups (token_hash, provider, login_hash, password_hash, expires_at)
+     VALUES ($1, $2, $3, $4, now() + $5 * interval '1 second')`,
+    [hashToken(token), provider, loginHash, passwordHash, SIGNUP_SECONDS],
   );
   await setSafeCookie(SIGNUP_COOKIE, token, SIGNUP_SECONDS);
   return "/signup";
+}
+
+// 새 아이디와 비밀번호를 정한다. 다음에 보여 줄 화면의 주소를, 이미 있는 아이디면 null을 돌려준다.
+export async function registerPassword(id: string, password: string): Promise<string | null> {
+  const loginHash = hideLoginId("password", id);
+  const taken = await getPool().query(
+    "SELECT 1 FROM user_logins WHERE provider = 'password' AND login_hash = $1",
+    [loginHash],
+  );
+  if (taken.rowCount) return null;
+  const passwordHash = await hashPassword(password);
+  const currentUserId = await findCurrentUserId();
+  if (!currentUserId) return holdSignup("password", loginHash, passwordHash);
+
+  // 이미 로그인한 상태면 지금 계정에 더한다. 계정마다 아이디는 하나다.
+  const linked = await getPool().query(
+    `INSERT INTO user_logins (provider, login_hash, user_id, password_hash)
+     VALUES ('password', $1, $2, $3) ON CONFLICT DO NOTHING`,
+    [loginHash, currentUserId, passwordHash],
+  );
+  return `/profile?message=${linked.rowCount === 1 ? "linked" : "already"}`;
+}
+
+export async function logInWithPassword(id: string, password: string): Promise<"ok" | "wrong" | "locked"> {
+  const loginHash = hideLoginId("password", id);
+  // 비밀번호를 확인하기 전에 먼저 한 번 틀린 것으로 센다. 한꺼번에 여러 번 보내도 횟수를 넘지 못한다.
+  const attempt = await getPool().query<{ userId: string; passwordHash: string }>(
+    `UPDATE user_logins
+        SET failures = CASE WHEN last_failed_at > now() - $3 * interval '1 minute' THEN failures + 1 ELSE 1 END,
+            last_failed_at = now()
+      WHERE provider = 'password' AND login_hash = $1
+        AND (failures < $2 OR last_failed_at <= now() - $3 * interval '1 minute')
+      RETURNING user_id AS "userId", password_hash AS "passwordHash"`,
+    [loginHash, MAX_FAILURES, LOCK_MINUTES],
+  );
+  const login = attempt.rows[0];
+  if (!login) {
+    const locked = await getPool().query(
+      "SELECT 1 FROM user_logins WHERE provider = 'password' AND login_hash = $1",
+      [loginHash],
+    );
+    if (locked.rowCount) return "locked";
+  }
+  if (!(await checkPassword(password, login?.passwordHash ?? null)) || !login) return "wrong";
+  await getPool().query(
+    "UPDATE user_logins SET failures = 0, last_failed_at = NULL WHERE provider = 'password' AND login_hash = $1",
+    [loginHash],
+  );
+  await startSession(login.userId);
+  return "ok";
 }
 
 // 약관에 동의한 사람의 계정을 만들고 로그인한다. 확인 결과가 없거나 오래됐으면 false를 돌려준다.
@@ -63,9 +119,9 @@ export async function signUp(): Promise<boolean> {
   if (!token) return false;
   const created = await withTransaction(async (client) => {
     // 지우면서 꺼내므로, 버튼을 두 번 눌러도 계정은 하나만 생긴다.
-    const pending = await client.query<{ provider: string; id: string }>(
+    const pending = await client.query<{ provider: string; id: string; passwordHash: string | null }>(
       `DELETE FROM pending_signups WHERE token_hash = $1 AND expires_at > now()
-       RETURNING provider, login_hash AS id`,
+       RETURNING provider, login_hash AS id, password_hash AS "passwordHash"`,
       [hashToken(token)],
     );
     const identity = pending.rows[0];
@@ -79,8 +135,8 @@ export async function signUp(): Promise<boolean> {
 
     const userId = await createUser(client);
     await client.query(
-      "INSERT INTO user_logins (provider, login_hash, user_id) VALUES ($1, $2, $3)",
-      [identity.provider, identity.id, userId],
+      "INSERT INTO user_logins (provider, login_hash, user_id, password_hash) VALUES ($1, $2, $3, $4)",
+      [identity.provider, identity.id, userId, identity.passwordHash],
     );
     await startSession(userId, client);
     return true;

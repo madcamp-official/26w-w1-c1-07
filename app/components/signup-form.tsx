@@ -6,6 +6,7 @@ import { api } from "@/lib/api-client";
 import { saveContact } from "@/lib/contact-store";
 import { openPage } from "@/lib/open-page";
 import { CONSENTS } from "@/lib/terms";
+import { TOUR_RESUME, isTouring } from "@/lib/tour-return";
 import { usePref } from "@/lib/view-prefs";
 
 // member: 본인 확인을 마친 사람, guest: 게스트, demo: 기록이 채워진 예시 계정
@@ -27,7 +28,9 @@ export function SignupForm({ kind, guide }: { kind: SignupKind; guide?: ReactNod
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     // 처음 온 사람은 요정과 숲을 구경하고, 이미 구경했으면 가진 자료부터 올린다. 예시 계정은 방으로 간다.
-    const next = !toured ? "/tour" : kind === "demo" ? "/" : "/upload?welcome";
+    // 구경하다가 가입하러 왔으면 하던 자리로 돌아간다.
+    const home = kind === "demo" ? "/" : "/upload?welcome";
+    const next = isTouring() && kind !== "demo" ? TOUR_RESUME : toured ? home : "/tour";
     run(START[kind], () => openPage(next));
   }
 
