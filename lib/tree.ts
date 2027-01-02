@@ -5,6 +5,9 @@ import { getTraits } from "@/lib/traits";
 import type { TreeLook } from "@/lib/three/tree";
 import { SHAPE_STAGE, growTree, witherOf, type DecorationId, type Growth, type Trait } from "@/lib/tree-rules";
 
+// 테스트할 때만 켠다. 일기를 쓴 날이 아니라 일기의 수로 빨리 자란다.
+const isTest = () => process.env.TREE_TEST_MODE === "1";
+
 // 화면에 그릴 나무. shape가 null이면 단계별 기본 모양이다.
 export type Tree = Growth & { shape: Trait | null };
 
@@ -20,17 +23,16 @@ export const toLook = (id: string, tree: Tree, decorations: DecorationId[] = [])
 
 export async function getTree(userId: string): Promise<Tree> {
   const [days, { top }] = await Promise.all([
-    getPool().query<{ day: string }>(
+    getPool().query<{ days: string[]; diaries: number }>(
       // 일기를 지워도 길이가 그대로이도록, 일기가 아니라 따로 남긴 날짜를 읽는다.
-      "SELECT day::text AS day FROM record_days WHERE user_id = $1",
+      `SELECT ARRAY(SELECT day::text FROM record_days WHERE user_id = $1) AS days,
+              (SELECT count(*)::int FROM diaries WHERE user_id = $1) AS diaries`,
       [userId],
     ),
     getTraits(userId),
   ]);
-  const growth = growTree(
-    days.rows.map(({ day }) => day),
-    recordDay(new Date()),
-  );
+  const [row] = days.rows;
+  const growth = growTree(row.days, recordDay(new Date()), isTest() ? row.diaries : null);
   return { ...growth, shape: growth.stage >= SHAPE_STAGE ? top : null };
 }
 
@@ -39,16 +41,17 @@ export async function getPublicTrees(
   userIds: string[],
   viewerId: string,
 ): Promise<Map<string, Tree>> {
-  const result = await getPool().query<{ id: string; private: boolean; days: string[] }>(
+  const result = await getPool().query<{ id: string; private: boolean; days: string[]; diaries: number }>(
     `SELECT u.id, u.shape_private AS private,
-            ARRAY(SELECT day::text FROM record_days WHERE user_id = u.id) AS days
+            ARRAY(SELECT day::text FROM record_days WHERE user_id = u.id) AS days,
+            (SELECT count(*)::int FROM diaries WHERE user_id = u.id) AS diaries
        FROM users u WHERE u.id = ANY($1)`,
     [userIds],
   );
   const today = recordDay(new Date());
   const trees = await Promise.all(
     result.rows.map(async (row) => {
-      const growth = growTree(row.days, today);
+      const growth = growTree(row.days, today, isTest() ? row.diaries : null);
       const shape =
         (row.private && row.id !== viewerId) || growth.stage < SHAPE_STAGE ? null : (await getTraits(row.id)).top;
       return [row.id, { ...growth, shape }] as const;

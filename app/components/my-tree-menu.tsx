@@ -22,7 +22,7 @@ export async function MyTreeMenu() {
     getTraits(userId),
     listCheers(userId),
   ]);
-  const { length, stage, writtenDays, restDays, shape } = tree;
+  const { length, stage, writtenDays, restDays, shape, testCount } = tree;
   const next = getNextStage(tree);
   // 특성마다 모아 둔 활동을 활동마다 배정된 특성으로 바꾼다.
   const leaves = new Map<string, RadarLeaf>();
@@ -72,9 +72,13 @@ export async function MyTreeMenu() {
       {next && (
         <>
           <p>
-            {next.leftLength > 0
-              ? `${next.name}까지 ${next.leftLength}cm`
-              : `${next.name}까지 일기 ${next.leftDays}일`}
+            {next.name}까지{" "}
+            {[
+              next.left > 0 && `일기 ${next.left}${testCount === null ? "일" : "번"}`,
+              next.streak > 0 && `${next.streak}일 연속 쓰기`,
+            ]
+              .filter(Boolean)
+              .join(", ")}
           </p>
           <div
             className="bar"
@@ -86,7 +90,9 @@ export async function MyTreeMenu() {
           </div>
         </>
       )}
-      <p className="hints">일기를 쓴 날 {writtenDays}일</p>
+      <p className="hints">
+        {testCount === null ? `일기를 쓴 날 ${writtenDays}일` : `쓴 일기 ${testCount}번 (테스트 기준)`}
+      </p>
     </TreeMenu>
   );
 }
