@@ -49,6 +49,20 @@ PostgreSQL에 사용자 이름과 비밀번호가 필요하면 `.env.local`의 �
 - 문자를 대량으로 요청하는 공격에 대비해 예산 알림을 켠다.
 - 약관과 처리방침의 문구는 `lib/terms.ts`에 있다. 배포하기 전에 `docs/privacy.md` 끝의 빈칸을 채운다.
 
+## 서버 배포
+
+https://choroc.madcamp-kaist.org 는 KAIST 서버(Ubuntu 24.04)에서 실행한다. 방문자의 요청은 Cloudflare 터널을 거쳐 서버로 들어온다. 서버에 접속하려면 KAIST VPN을 켜야 한다.
+
+| 파일 | 하는 일 |
+|---|---|
+| `deploy/setup.sh` | 새 서버에서 DB, 계정, 서비스, 백업을 한 번 준비한다 |
+| `deploy/connect.sh` | `.env.local`의 키를 서버로 옮기고 도메인을 연결한 뒤 배포한다. 키를 바꿨을 때도 쓴다 |
+| `deploy/deploy.sh` | 서버의 `choroc-deploy` 명령. GitHub의 main을 받아 빌드하고, 열리지 않으면 이전 버전으로 되돌린다 |
+| `deploy/backup.sh` | 매일 새벽 4시에 DB를 백업하고 7일 동안 보관한다 |
+
+- main에 병합해도 저절로 배포되지 않는다. 서버에서 `choroc-deploy`를 실행한다.
+- 서버의 설정은 `/etc/choroc/env`에 있다. 새 환경 변수를 추가하면 여기에도 넣는다.
+
 ## 명령어
 
 | 명령어 | 하는 일 |
