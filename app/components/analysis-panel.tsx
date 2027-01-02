@@ -1,6 +1,5 @@
 "use client";
 
-import { Icon } from "./ui-icon";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ActivityCard } from "@/app/components/activity-card";
@@ -27,7 +26,7 @@ export function AnalysisPanel({ diaryId, analysis }: Props) {
   if (running) {
     return (
       <p className="analysis" role="status">
-        <Icon name="sprout" /> 활동을 찾고 있어요.
+        활동을 찾고 있어요.
       </p>
     );
   }

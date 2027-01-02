@@ -1,0 +1,119 @@
+/* 문서 화면의 임시 모양 */
+.document-form,
+.document-questions {
+  display: grid;
+  gap: 16px;
+}
+
+.document-form label,
+.document-questions label {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.document-form input,
+.document-questions textarea {
+  font-weight: 400;
+}
+
+.document-item {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.document-item header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.document-item .text {
+  display: grid;
+  gap: 12px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.document-item mark {
+  color: inherit;
+  background: #ffe9a8;
+}
+
+.document-item details {
+  font-size: 14px;
+}
+
+.document-item summary {
+  cursor: pointer;
+}
+
+.evidence {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  padding-left: 20px;
+}
+
+.button-link {
+  padding: 10px 24px;
+  border-radius: 999px;
+  color: #fff;
+  background: #47703a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.document-types {
+  display: grid;
+  gap: 8px;
+  border: 0;
+}
+
+.document-types legend {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.document-form .document-types label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.document-types .hints {
+  display: block;
+  font-weight: 400;
+}
+
+.facts {
+  display: grid;
+  gap: 4px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+  list-style: none;
+}
+
+/* 글자를 쓰는 입력칸의 공통 모양이 선택 버튼에 적용되지 않게 한다. */
+.document-form .document-types input {
+  width: auto;
+  padding: 0;
+}
+
+.item-rewrite label {
+  display: grid;
+  gap: 4px;
+}
+
+.item-rewrite select {
+  padding: 8px 12px;
+  border: 1px solid #b9c5a7;
+  border-radius: 8px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}

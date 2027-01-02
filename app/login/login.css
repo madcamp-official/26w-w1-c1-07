@@ -1,0 +1,50 @@
+/* 로그인, 가입, 계정 화면의 임시 모양 */
+/* 로그인하기 전에는 메뉴를 숨긴다. */
+body:has(.entrance) > nav {
+  display: none;
+}
+
+.entrance {
+  max-width: 440px;
+}
+
+.kakao-button {
+  padding: 12px 24px;
+  border-radius: 12px;
+  color: #191919;
+  background: #fee500;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.phone-login,
+.signup-form,
+.account-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.phone-login,
+.signup-form section,
+.account-panel {
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.account-panel .phone-login {
+  padding: 0;
+}
+
+.phone-login label {
+  display: grid;
+  gap: 4px;
+}
+
+.signup-form label.inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}

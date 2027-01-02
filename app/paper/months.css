@@ -1,0 +1,13 @@
+/* 열두 달의 책. 크기와 이름표 자리, 위아래 띠는 같고 색과 그림, 펼친 면만 달마다 다르다. */
+[data-month="1"]{--board:#3f5763;--leaf:#f5f5ef;--rule:#c3cfd0;--ribbon:#b4543f} /* 눈사람과 소나무 */
+[data-month="2"]{--board:#674f5d;--leaf:#f8f1ec;--rule:#dbc9c4;--ribbon:#b25a63} /* 매화와 달 */
+[data-month="3"]{--board:#657a4c;--leaf:#f7f6e6;--rule:#d3d8b8;--ribbon:#c2614a} /* 새싹과 제비 */
+[data-month="4"]{--board:#a5616a;--leaf:#fcf3ef;--rule:#ecd2cd;--ribbon:#7a9a62} /* 벚꽃 */
+[data-month="5"]{--board:#486a47;--leaf:#f5f6e7;--rule:#cfdcc0;--ribbon:#c0503a} /* 네잎클로버와 은방울꽃 */
+[data-month="6"]{--board:#4a6a80;--leaf:#f1f5f3;--rule:#c4d5d8;--ribbon:#d8a24c} /* 수국과 우산 */
+[data-month="7"]{--board:#2f5a70;--leaf:#f0f6f4;--rule:#bcd6d8;--ribbon:#e0a05a} /* 고래와 바다 */
+[data-month="8"]{--board:#a8702f;--leaf:#fdf7e2;--rule:#ead9a8;--ribbon:#5b7f48} /* 해바라기와 수박 */
+[data-month="9"]{--board:#5d5f72;--leaf:#f8f4ea;--rule:#d9d1c0;--ribbon:#c77f95} /* 코스모스와 보름달 */
+[data-month="10"]{--board:#8a4632;--leaf:#fbf3e6;--rule:#e6d0b4;--ribbon:#d09a35} /* 단풍과 은행잎 */
+[data-month="11"]{--board:#654b39;--leaf:#f8f2e7;--rule:#dccdb6;--ribbon:#a8713f} /* 도토리와 고슴도치 */
+[data-month="12"]{--board:#2f5142;--leaf:#f6f5ec;--rule:#cdd6c8;--ribbon:#a8453a} /* 크리스마스트리 */

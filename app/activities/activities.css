@@ -1,0 +1,16 @@
+/* 활동 화면의 임시 모양 */
+.activity-form {
+  display: grid;
+  gap: 16px;
+}
+
+.activity-form label {
+  display: grid;
+  gap: 4px;
+}
+
+.activity-form label.inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

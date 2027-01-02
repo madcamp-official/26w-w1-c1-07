@@ -13,11 +13,13 @@ type Props = {
   writtenAt: string;
   edited: boolean;
   analysis: AnalysisState | null;
+  // 찾은 활동을 다른 자리에 보여 줄 때는 false로 둔다.
+  showAnalysis?: boolean;
 };
 
 type Mode = "view" | "edit" | "confirmDelete";
 
-export function DiaryItem({ id, content, writtenAt, edited, analysis }: Props) {
+export function DiaryItem({ id, content, writtenAt, edited, analysis, showAnalysis = true }: Props) {
   // 지금 보기, 수정, 삭제 확인 중 무엇을 하고 있는지
   const [mode, setMode] = useState<Mode>("view");
   const [draft, setDraft] = useState(content);
@@ -31,22 +33,10 @@ export function DiaryItem({ id, content, writtenAt, edited, analysis }: Props) {
 
   return (
     <li>
-      <div className="entry-heading">
-        <p className="written-at">
-          {writtenAt}
-          {edited && " · 수정됨"}
-        </p>
-        {mode === "view" && (
-          <div className="actions">
-            <button type="button" className="quiet" onClick={() => open("edit")}>
-              수정
-            </button>
-            <button type="button" className="quiet" onClick={() => open("confirmDelete")}>
-              삭제
-            </button>
-          </div>
-        )}
-      </div>
+      <p className="written-at">
+        {writtenAt}
+        {edited && " · 수정됨"}
+      </p>
 
       {mode === "edit" ? (
         <textarea
@@ -65,6 +55,16 @@ export function DiaryItem({ id, content, writtenAt, edited, analysis }: Props) {
       {error && <p role="alert">{error}</p>}
 
       <div className="actions">
+        {mode === "view" && (
+          <>
+            <button type="button" className="quiet" onClick={() => open("edit")}>
+              수정
+            </button>
+            <button type="button" className="quiet" onClick={() => open("confirmDelete")}>
+              삭제
+            </button>
+          </>
+        )}
         {mode === "edit" && (
           <>
             <button type="button" className="quiet" disabled={busy} onClick={() => open("view")}>
@@ -83,8 +83,8 @@ export function DiaryItem({ id, content, writtenAt, edited, analysis }: Props) {
           <>
             <span>
               {analysis && analysis.collectedCount > 0
-                ? "이 일기에서 수집한 활동도 함께 삭제되며 되돌릴 수 없습니다. 삭제할까요?"
-                : "삭제하면 되돌릴 수 없습니다. 삭제할까요?"}
+                ? "이 일기에서 수집한 활동도 함께 삭제되며 되돌릴 수 없습니다. 나무의 길이는 그대로입니다. 삭제할까요?"
+                : "삭제하면 되돌릴 수 없습니다. 나무의 길이는 그대로입니다. 삭제할까요?"}
             </span>
             <button
               type="button"
@@ -107,7 +107,7 @@ export function DiaryItem({ id, content, writtenAt, edited, analysis }: Props) {
         )}
       </div>
 
-      {mode === "view" && <AnalysisPanel diaryId={id} analysis={analysis} />}
+      {showAnalysis && mode === "view" && <AnalysisPanel diaryId={id} analysis={analysis} />}
     </li>
   );
 }

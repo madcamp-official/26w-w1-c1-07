@@ -1,6 +1,5 @@
 "use client";
 
-import { Icon } from "./ui-icon";
 import { useState } from "react";
 import { useSend } from "@/app/components/use-send";
 import {
@@ -38,7 +37,8 @@ export function ActivityCard({ id, proposal }: { id: string; proposal: ActivityP
   const [skills, setSkills] = useState(proposal.skills.join(", "));
   const [rows, setRows] = useState(() => toRows(proposal));
   const { busy, error, run } = useSend();
-  const [open, setOpen] = useState(false);
+  // 근거를 찾지 못한 칸이 있으면 놓치지 않도록 처음부터 펼친다.
+  const [open, setOpen] = useState(() => rows.some((row) => row.check));
   const summary = rows
     .filter((row) => (row.field === "action" || row.field === "result") && row.value.trim() !== "")
     .map((row) => row.value.trim())
@@ -61,10 +61,6 @@ export function ActivityCard({ id, proposal }: { id: string; proposal: ActivityP
 
   return (
     <section className="proposal" aria-label={`활동 제안: ${proposal.title}`}>
-      <div className="meta">
-        <Icon name="leaf" /> 활동 제안
-        {!open && rows.some((row) => row.check) && <span className="check">확인 필요 · 고치기에서 근거를 확인하세요</span>}
-      </div>
       {proposal.unsure && <p className="check">활동인지 애매해요. 직접 판단해 주세요.</p>}
       {open ? (
         <>
@@ -146,7 +142,7 @@ export function ActivityCard({ id, proposal }: { id: string; proposal: ActivityP
         >
           수집하지 않기
         </button>
-        <button type="button" className="quiet" aria-expanded={open} disabled={busy} onClick={() => setOpen(!open)}>
+        <button type="button" className="quiet" disabled={busy} onClick={() => setOpen(!open)}>
           {open ? "접기" : "고치기"}
         </button>
         <button type="button" disabled={busy || title.trim() === ""} onClick={collect}>

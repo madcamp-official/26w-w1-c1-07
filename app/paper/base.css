@@ -1,0 +1,23 @@
+@font-face{font-family:"Gowun Batang";src:url(./batang.ttf);font-display:swap;font-weight:700}
+@font-face{font-family:"Gowun Dodum";src:url(./dodum.ttf);font-display:swap}
+:root{--paper:#f6efdf;--ink:#34382d;--sage:#d9e0c9;--pine:#40583f;--clay:#894b37;--edge:#c9bea5;--cut:4px 17px 5px 16px;--fiber:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.61' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath opacity='.19' filter='url(%23n)' d='M0 0h165v165H0z'/%3E%3C/svg%3E");--layer:0 2px #c7baa0,0 4px #f6efdf,0 5px #c4b79c,0 9px 20px #55462b16;--g:var(--pine);--deep:#344833;--s:#605947;--p:#fcf7ea;--mint:#e2e6d4;--line:var(--edge);--shadow:var(--layer)}
+body{background:var(--fiber),#e9e4d5;color:var(--ink);font-family:"Gowun Dodum",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body :is(h1,h2,h3,legend){font-family:"Gowun Batang",serif;color:#384931;letter-spacing:-.035em}
+body :is(button,a,input,textarea,select,summary):focus-visible{outline:3px solid #355c62;outline-offset:4px;box-shadow:0 0 0 5px #fffbe9}
+body :is(input,textarea,select){accent-color:var(--pine);caret-color:var(--pine)}
+body :is(input:not([type=checkbox],[type=radio]),textarea,select){border-radius:4px 10px 4px 7px;border-color:var(--edge);color:var(--ink);background-color:#fffbf1}
+body :is(dialog,.sheet,.card,.page,.wrap .note,.paperPanel){background-color:var(--paper);border-color:var(--edge);border-radius:var(--cut)}
+body dialog{background-image:var(--fiber);box-shadow:var(--layer);margin:auto;max-width:min(92vw,620px)}
+body dialog::backdrop{background:#252d25a3;backdrop-filter:blur(2px)}
+body :is(button,a){-webkit-tap-highlight-color:transparent}
+body :is(button:not(.bare,.plain,.hotspot,.sprout,.live,.sky,.outside,.tree-button,.treepic,.leafpin,.spine),.tabs a,.button-link,.paperNav a:not(.brand)){border-radius:var(--cut);background-image:var(--fiber);transition:translate .2s,rotate .22s,background-color .18s,box-shadow .2s}
+body :is(button:not(.bare,.hotspot,.sprout,.live,.sky,.outside,.tree-button,.treepic,.leafpin,.spine),.tabs a,.button-link,.paperNav a):not(:disabled):hover{translate:0 -2px;rotate:-.65deg}
+body :is(button:not(.bare,.hotspot),.tabs a,.button-link,.paperNav a):not(:disabled):active{translate:0 2px;rotate:0deg}
+body :is(.sticker,.cutIcon,.art,.plant,.sprout svg,.bud,.tree g){filter:saturate(.65) drop-shadow(1px 2px 1px #49391935)}
+body :is(.sticker,.cutIcon){flex:none}
+@keyframes pressPaper{from{opacity:0;translate:0 11px;rotate:-1deg}to{opacity:1;translate:0;rotate:0deg}}
+@keyframes unfoldPaper{from{opacity:0;transform:perspective(950px) rotateX(-13deg) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes newLeaf{from{scale:.25;rotate:-15deg;opacity:0}to{scale:1;rotate:0deg;opacity:1}}
+@keyframes edgeDrift{0%{translate:0 -10px;rotate:-30deg;opacity:0}20%,74%{opacity:.7}100%{translate:52px 280px;rotate:120deg;opacity:0}}
+@keyframes binding{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
