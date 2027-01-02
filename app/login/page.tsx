@@ -1,8 +1,10 @@
+import Image from "next/image";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { ForgetContact } from "@/app/components/contact";
 import { DevLogin } from "@/app/components/dev-login";
 import { PhoneLogin } from "@/app/components/phone-login";
+import fairy from "@/app/paper/fairy.webp";
 import { isKakaoReady } from "@/lib/kakao";
 import { getLoginMessage } from "@/lib/login-rules";
 
@@ -28,6 +30,16 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <main className="entrance">
       <h1>choroc</h1>
+      <p>하루의 기록이 나의 숲이 되도록</p>
+      <section className="tour-invite">
+        <Image src={fairy} alt="숲의 요정 초롱" loading="eager" sizes="110px" />
+        <div>
+          <p>안녕! 나는 이 숲을 돌보는 요정, 초롱이야. 처음이면 같이 둘러볼래?</p>
+          <a className="button-link" href="/tour">
+            숲 구경하기
+          </a>
+        </div>
+      </section>
       <p>일기를 쓰면 이력서와 포트폴리오가 됩니다. 처음이면 바로 가입으로 이어집니다.</p>
       <Suspense>
         <Message searchParams={searchParams} />

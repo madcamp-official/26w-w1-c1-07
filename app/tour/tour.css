@@ -1,0 +1,188 @@
+/* 숲 구경(튜토리얼): 위에는 방, 아래에는 요정의 말 */
+.collage main.tour {
+  --talk: 196px;
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  min-height: 480px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--fiber), var(--paper);
+}
+
+.tour-scene {
+  position: absolute;
+  inset: 0 0 var(--talk);
+  overflow: hidden;
+  container-type: size;
+}
+
+/* 방 그림을 화면보다 조금 크게 두고, 소개하는 물건이 --at 자리에 오도록 옮긴다. */
+.tour-stage {
+  --w: max(125cqw, 125cqh * 1.77684);
+  --h: calc(var(--w) / 1.77684);
+  --at: 62cqw;
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  translate: clamp(100cqw - var(--w), var(--at) - var(--x) * var(--w), 0px)
+    clamp(100cqh - var(--h), 50cqh - var(--y) * var(--h), 0px);
+  transition: translate 0.8s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.tour[data-side="right"] .tour-stage {
+  --at: 38cqw;
+}
+
+.tour-glow path {
+  fill: none;
+  stroke: #fff3c4;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 7px #ffd869) drop-shadow(0 0 18px #ffc93f);
+}
+
+.tour-glow {
+  animation: tourGlow 1.8s 0.5s ease-in-out infinite alternate backwards;
+}
+
+@keyframes tourGlow {
+  from {
+    opacity: 0.45;
+  }
+}
+
+.tour-fairy {
+  --fairy: min(58dvh, 560px);
+  position: absolute;
+  bottom: 22px;
+  left: 3%;
+  width: calc(var(--fairy) * 0.728);
+  height: var(--fairy);
+  filter: drop-shadow(0 6px 8px #3a2c1a55);
+  pointer-events: none;
+  transition: left 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.tour[data-side="right"] .tour-fairy {
+  left: calc(97% - var(--fairy) * 0.728);
+}
+
+.tour-talk {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  height: var(--talk);
+  padding: 20px 4% 18px calc(min(58dvh, 560px) * 0.728 + 6%);
+  border-top: 1px solid #cabea5;
+  background: var(--fiber), var(--paper);
+  box-shadow: 0 -4px 14px #48371930;
+}
+
+.tour[data-side="right"] .tour-talk {
+  padding-right: calc(min(58dvh, 560px) * 0.728 + 6%);
+  padding-left: 4%;
+}
+
+/* 요정은 말하는 종이보다 앞에 선다. */
+.tour-fairy {
+  z-index: 1;
+}
+
+.tour-place {
+  color: #5c584b;
+}
+
+.tour-place b {
+  margin-right: 6px;
+  padding: 2px 12px;
+  border-radius: var(--cut);
+  background: var(--sage);
+  color: #2d412c;
+}
+
+.tour-says {
+  margin-top: 6px;
+  font: bold clamp(17px, 1.7vw, 22px) / 1.6 "Gowun Batang", serif;
+}
+
+.tour-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.tour-count {
+  margin-right: auto;
+  color: #5c584b;
+}
+
+/* 물건 옆에 붙는 쪽지 */
+.tour-note {
+  position: absolute;
+  top: 7%;
+  right: 5%;
+  display: grid;
+  gap: 6px;
+  width: min(330px, 36%);
+  padding: 18px 22px;
+  border: 1px solid #cabea5;
+  border-radius: var(--cut);
+  background: var(--fiber), #faf4e6;
+  box-shadow: var(--layer);
+  animation: pressPaper 0.35s 0.35s ease-out backwards;
+}
+
+.tour[data-side="right"] .tour-note {
+  right: auto;
+  left: 5%;
+}
+
+.tour-note h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+
+/* 휴대폰: 요정을 작게 줄이고 말은 화면 너비를 모두 쓴다. */
+@media (max-width: 700px) {
+  .collage main.tour {
+    --talk: 236px;
+  }
+
+  .tour-stage,
+  .tour[data-side="right"] .tour-stage {
+    --at: 50cqw;
+  }
+
+  .tour-fairy {
+    --fairy: min(25dvh, 200px);
+    bottom: calc(var(--talk) - 12px);
+  }
+
+  .tour-talk,
+  .tour[data-side="right"] .tour-talk {
+    padding: 18px 18px 16px;
+  }
+
+  .tour-note,
+  .tour[data-side="right"] .tour-note {
+    top: 14px;
+    right: 14px;
+    left: 14px;
+    width: auto;
+    padding: 14px 18px;
+  }
+
+  .tour-buttons {
+    gap: 8px;
+  }
+}

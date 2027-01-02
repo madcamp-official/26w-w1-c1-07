@@ -6,6 +6,7 @@ import { api } from "@/lib/api-client";
 import { saveContact } from "@/lib/contact-store";
 import { openPage } from "@/lib/open-page";
 import { CONSENTS } from "@/lib/terms";
+import { usePref } from "@/lib/view-prefs";
 
 // member: 본인 확인을 마친 사람, guest: 게스트, demo: 기록이 채워진 예시 계정
 export type SignupKind = "member" | "guest" | "demo";
@@ -21,10 +22,13 @@ const START = { member: api.signUp, guest: api.startAsGuest, demo: startDemo };
 export function SignupForm({ kind, guide }: { kind: SignupKind; guide?: ReactNode }) {
   const [agreed, setAgreed] = useState<boolean[]>(CONSENTS.map(() => false));
   const { busy, error, run } = useSend();
+  const toured = usePref("toured");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    run(START[kind], () => openPage(kind === "demo" ? "/" : "/upload?welcome"));
+    // 처음 온 사람은 요정과 숲을 구경하고, 이미 구경했으면 가진 자료부터 올린다. 예시 계정은 방으로 간다.
+    const next = !toured ? "/tour" : kind === "demo" ? "/" : "/upload?welcome";
+    run(START[kind], () => openPage(next));
   }
 
   return (

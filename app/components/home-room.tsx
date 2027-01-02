@@ -10,7 +10,7 @@ import { isStill } from "@/lib/view-prefs";
 
 // 방 그림(1672×941) 위에서 누를 수 있는 물건. 그림이 바뀌면 이 자리만 고친다.
 // center는 눌렀을 때 다가가는 곳이다.
-const OBJECTS = [
+export const OBJECTS = [
   {
     id: "window",
     name: "창문 밖 둘러보기",
@@ -56,8 +56,9 @@ const OBJECTS = [
     paths: ["M202 571C202 519 498 519 498 571V615L477 624L445 781Q350 809 256 781L222 624L202 615Z"],
   },
 ] as const;
-const WIDTH = 1672;
-const HEIGHT = 941;
+export type RoomObject = (typeof OBJECTS)[number]["id"];
+export const WIDTH = 1672;
+export const HEIGHT = 941;
 
 type Props = { plant: ReactNode; notes: ReactNode; treeMenu: ReactNode };
 

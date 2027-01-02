@@ -66,7 +66,7 @@ export default function SettingsPage() {
     <main>
       <h1>환경 설정</h1>
       <p>
-        <Link href="/profile">내 정보와 계정</Link>
+        <Link href="/profile">내 정보와 계정</Link> · <a href="/tour">요정과 숲 구경 다시 하기</a>
       </p>
       <ViewSettings />
       <Suspense fallback={<p>설정을 불러오는 중...</p>}>

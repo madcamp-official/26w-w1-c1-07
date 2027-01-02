@@ -12,6 +12,7 @@ import {
 const PUBLIC = new Set([
   "/login",
   "/signup",
+  "/tour",
   "/terms",
   "/privacy",
   "/api/auth/kakao",

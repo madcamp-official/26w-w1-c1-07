@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
-// 이 브라우저에만 저장하는 화면 설정: 동작 줄이기(still)와 소리(sound)
-const KEYS = { still: "choroc_still", sound: "choroc_sound" } as const;
+// 이 브라우저에만 저장하는 화면 설정: 동작 줄이기(still), 소리(sound), 숲 구경을 마쳤는지(toured)
+const KEYS = { still: "choroc_still", sound: "choroc_sound", toured: "choroc_toured" } as const;
 type Pref = keyof typeof KEYS;
 const listeners = new Set<() => void>();
 const REDUCED = "(prefers-reduced-motion: reduce)";

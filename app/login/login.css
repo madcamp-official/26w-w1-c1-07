@@ -164,3 +164,22 @@ body:has(.entrance) {
   color: inherit;
   font-weight: 700;
 }
+
+/* 숲 구경을 권하는 요정 */
+.tour-invite {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tour-invite img {
+  flex: none;
+  width: 110px;
+  height: auto;
+}
+
+.tour-invite > div {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
