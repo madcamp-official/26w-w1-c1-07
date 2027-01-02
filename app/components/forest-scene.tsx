@@ -170,7 +170,7 @@ export function ForestScene({ me, friends, groups, friendCode }: Props) {
       <p className="hints">
         {alone
           ? "아직 함께하는 나무가 없어요. 하늘을 누르고 친구 코드를 입력해 주세요."
-          : "스크롤하면 빠르게 돌고, 끌면 다른 각도에서 볼 수 있어요. 물뿌리개를 들고 친구 나무를 누르면 응원을 보냅니다."}
+          : "좌우로 스크롤하면 빠르게 돌고, 끌면 다른 각도에서 볼 수 있어요. 물뿌리개를 들고 친구 나무를 누르면 응원을 보냅니다."}
       </p>
       <AddPeople open={adding} friendCode={friendCode} onClose={() => setAdding(false)} />
     </>

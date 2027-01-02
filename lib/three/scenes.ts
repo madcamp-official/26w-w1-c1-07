@@ -171,6 +171,7 @@ export type ForestHandle = Scene & {
 export const CAN = "can";
 const FRIEND_SIZE = 0.72;
 const FLAT = 0.72; // 앞뒤로 눌린 타원으로 돌아야 앞을 지날 때도 화면 안에 있다.
+const MAX_PUSH = 0.12; // 스크롤로 돌릴 때의 가장 빠른 속도. 1초에 한 바퀴를 조금 넘는다.
 const GROUP_ARC = 2; // 그룹의 숲은 뒤쪽의 이 각도 안에서만 지나간다.
 
 export function mountForest(
@@ -261,8 +262,12 @@ export function mountForest(
     "wheel",
     (event) => {
       event.preventDefault();
-      const amount = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-      view.push += Math.max(-80, Math.min(80, amount)) * 0.00028;
+      // 좌우로 밀면 앞쪽 나무가 손가락을 따라 빠르게 돈다. 위아래 스크롤은 천천히 돌린다.
+      const sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      const force = sideways
+        ? Math.max(-200, Math.min(200, -event.deltaX)) * 0.0006
+        : Math.max(-80, Math.min(80, event.deltaY)) * 0.00028;
+      view.push = Math.max(-MAX_PUSH, Math.min(MAX_PUSH, view.push + force));
     },
     { passive: false },
   );
@@ -299,7 +304,7 @@ export function mountForest(
     drift(time);
     if (!still) models.forEach((model) => model.sway(time));
     if (!still && !paused && !carrying && !pouring) view.spin += step * 0.07;
-    view.spin += view.push;
+    view.spin += view.push * step * 60; // 화면의 주사율이 달라도 같은 빠르기로 돈다.
     view.push *= Math.pow(0.03, step);
 
     for (const { model, angle, far } of around) {
