@@ -34,7 +34,7 @@ export async function classifyActivities(userId: string, targetJob: string, acti
   const result = await callAi({
     userId,
     step: "classify",
-    modelEnv: "AI_ANALYZE_MODEL",
+    modelEnv: "AI_DIARY_MODEL",
     effort: "low",
     timeoutMs: 90_000,
     instructions: INSTRUCTIONS,

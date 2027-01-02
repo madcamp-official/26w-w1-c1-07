@@ -37,6 +37,7 @@ export async function writeDrafts(
   todo: WriteJob[],
   items: WriteJob[],
   all: ItemMaterial[],
+  options: { best?: boolean } = {},
 ) {
   const others = (item: WriteJob) =>
     items
@@ -54,6 +55,7 @@ export async function writeDrafts(
         materials.length === 0
           ? [] // 재료가 없으면 지어내지 않고 비워 둔다.
           : await writeItem(target, specOf(item), materials, others(item), {
+              ...options,
               current: item.current?.sentences,
             });
       return { item, materials, sentences, problems: new Map(), tooLong: null };
@@ -81,7 +83,7 @@ export async function writeDrafts(
             specOf(draft.item),
             draft.materials,
             others(draft.item),
-            { previous: { sentences: draft.sentences, problems } },
+            { ...options, previous: { sentences: draft.sentences, problems } },
           );
           return [draft];
         } catch {

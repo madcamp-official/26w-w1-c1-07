@@ -714,6 +714,7 @@ PostgreSQL 스키마는 서비스 테이블 31개와 마이그레이션 이력 �
 | 계획과 지원 | [`applications`](docs/db-schema.md#applications) | 지원처, 공고 주소, 마감일, 지원 상태 및 메모 |
 | 계획과 지원 | [`recommendations`](docs/db-schema.md#recommendations) | 사용자별 활동 추천 조건, 검색 상태와 결과 |
 | 운영 기록 | [`ai_runs`](docs/db-schema.md#ai_runs) | AI 처리 단계·모델·성공 여부·토큰 수·소요 시간·오류 |
+| 운영 기록 | [`ai_daily_spend`](docs/db-schema.md#ai_daily_spend) | 하루 동안 AI에 쓴 금액의 합계 |
 | 운영 기록 | [`schema_migrations`](docs/db-schema.md#schema_migrations) | 마이그레이션 실행기가 관리하는 적용 파일명과 시각 |
 
 ### ERD

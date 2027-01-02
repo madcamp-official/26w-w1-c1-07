@@ -2,7 +2,7 @@
 
 [README의 관계도와 설계 메모](../README.md#db-스키마) · [마이그레이션](../db/migrations) · [적용 스크립트](../scripts/migrate.mjs)
 
-PostgreSQL 마이그레이션 001부터 018까지를 기준으로 한 public 스키마다. 32개 테이블에 열 226개, 기본키 32개, 외래키 39개, 고유 제약 8개, CHECK 제약 44개가 있다. 제약이 자동 생성한 인덱스 외의 인덱스 17개도 기재했다.
+PostgreSQL 마이그레이션 001부터 019까지를 기준으로 한 public 스키마다. 33개 테이블에 열 229개, 기본키 33개, 외래키 39개, 고유 제약 8개, CHECK 제약 44개가 있다. 제약이 자동 생성한 인덱스 외의 인덱스 17개도 기재했다.
 
 **표 읽는 법**  필수는 NOT NULL, 선택은 NULL 허용이다. 기본값의 —는 명시한 기본식이 없다는 뜻이다. 복합키의 열 순서와 외래키 삭제 규칙은 각 표 아래에 표시했다. 시간 형식은 PostgreSQL 표기를 따른다.
 
@@ -11,7 +11,7 @@ PostgreSQL 마이그레이션 001부터 018까지를 기준으로 한 public 스
 - 문서와 외부 양식 · [documents](#documents) · [document_items](#document_items) · [document_questions](#document_questions) · [document_sentences](#document_sentences) · [forms](#forms) · [form_fields](#form_fields)
 - 친구와 그룹 · [friends](#friends) · [tree_aliases](#tree_aliases) · [groups](#groups) · [group_members](#group_members) · [group_goals](#group_goals) · [cheers](#cheers)
 - 계획과 지원 · [plans](#plans) · [applications](#applications) · [recommendations](#recommendations)
-- 운영 기록 · [ai_runs](#ai_runs) · [schema_migrations](#schema_migrations)
+- 운영 기록 · [ai_runs](#ai_runs) · [ai_daily_spend](#ai_daily_spend) · [schema_migrations](#schema_migrations)
 
 ## 계정과 프로필
 
@@ -700,6 +700,20 @@ AI 처리 단계·모델·성공 여부·토큰 수·소요 시간·오류
 ~~~sql
 PRIMARY KEY (id)
 FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+~~~
+
+### ai_daily_spend
+
+하루 동안 AI에 쓴 금액의 합계. 누가 썼는지는 남기지 않음
+
+| 열 | 자료형 | 입력 | 기본값 또는 생성 방식 | 키 |
+|---|---|---|---|---|
+| `day` | `date` | 필수 | — | PK |
+| `guest` | `boolean` | 필수 | — | PK |
+| `dollars` | `numeric(12,6)` | 필수 | `0` | — |
+
+~~~sql
+PRIMARY KEY (day, guest)
 ~~~
 
 ### schema_migrations

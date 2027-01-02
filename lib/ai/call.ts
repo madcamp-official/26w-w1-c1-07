@@ -4,7 +4,9 @@ import OpenAI from "openai";
 import { zodTextFormat } from "openai/helpers/zod";
 import type { Response, ResponseInput } from "openai/resources/responses/responses";
 import { z } from "zod";
+import { addSpending, checkSpending } from "@/lib/ai/budget";
 import { maskPersonal } from "@/lib/ai/mask";
+import { modelOf, type ModelEnv } from "@/lib/ai/models";
 import { getPool } from "@/lib/db";
 
 type Call<T extends z.ZodType> = {
@@ -19,8 +21,7 @@ type Call<T extends z.ZodType> = {
     | "document_translate"
     | "form"
     | "recommend";
-  // 모델 이름이 들어 있는 환경 변수. 코드를 고치지 않고 모델을 바꿀 수 있다.
-  modelEnv: "AI_ANALYZE_MODEL" | "AI_WRITE_MODEL" | "AI_CHECK_MODEL";
+  modelEnv: ModelEnv;
   effort: "low" | "medium" | "high";
   timeoutMs: number;
   instructions: string;
@@ -57,8 +58,10 @@ class AiError extends Error {}
 
 // 모든 AI 호출이 지나는 곳. 정해진 형식의 답을 받고, 비용을 알 수 있게 실행 기록을 남긴다.
 export async function callAi<T extends z.ZodType>(call: Call<T>): Promise<z.infer<T>> {
+  // 이미 시작한 문서는 마칠 수 있게, 하루 한도보다 조금 더 쓸 수 있다.
+  await checkSpending(call.userId, 1.2);
   const startedAt = Date.now();
-  const model = process.env[call.modelEnv] ?? "";
+  const model = modelOf(call.modelEnv);
   let inputTokens: number | null = null;
   let outputTokens: number | null = null;
   let failure: string | null = null;
@@ -93,6 +96,7 @@ export async function callAi<T extends z.ZodType>(call: Call<T>): Promise<z.infe
     console.error(`AI 호출 실패 (${call.step}):`, failure);
     throw new Error(failure);
   } finally {
+    await addSpending(call.userId, model, inputTokens ?? 0, outputTokens ?? 0);
     await getPool()
       .query(
         `INSERT INTO ai_runs
