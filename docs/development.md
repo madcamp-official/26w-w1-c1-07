@@ -62,6 +62,7 @@ https://choroc.madcamp-kaist.org 는 KAIST 서버(Ubuntu 24.04)에서 실행한�
 
 - main에 병합해도 저절로 배포되지 않는다. 서버에서 `choroc-deploy`를 실행한다.
 - 서버의 설정은 `/etc/choroc/env`에 있다. 새 환경 변수를 추가하면 여기에도 넣는다.
+- 공개 서버는 `AI_*_MODEL`을 모두 `gpt-6.2-sol`로 둔다. 모델은 이 파일을 고친 뒤 `sudo systemctl restart choroc`으로 바꾸며, `connect.sh`는 모델을 바꾸지 않는다.
 
 ## 명령어
 

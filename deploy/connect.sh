@@ -63,8 +63,9 @@ if ! grep -qE "\"fqdn\" *: *\"$name\.madcamp-kaist\.org\"" <<<"$body"; then
 fi
 
 echo "3/4 비밀키를 서버로 옮기기"
-# 로그인 비밀값과 DB 주소는 서버의 것을 그대로 쓴다.
-names='OPENAI_API_KEY|AI_DIARY_MODEL|AI_DAILY_BUDGET|AI_ANALYZE_MODEL|AI_WRITE_MODEL|AI_CHECK_MODEL|KAKAO_REST_API_KEY|KAKAO_CLIENT_SECRET|NEXT_PUBLIC_FIREBASE_API_KEY|NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN|NEXT_PUBLIC_FIREBASE_PROJECT_ID'
+# 로그인 비밀값, DB 주소, AI 모델과 하루 한도는 서버의 것을 그대로 쓴다.
+# 모델을 정한 적이 없으면 모두 Sol로 시작한다.
+names='OPENAI_API_KEY|KAKAO_REST_API_KEY|KAKAO_CLIENT_SECRET|NEXT_PUBLIC_FIREBASE_API_KEY|NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN|NEXT_PUBLIC_FIREBASE_PROJECT_ID'
 {
   grep -E "^($names)=" "$env_file"
   echo "APP_URL=https://$name.madcamp-kaist.org"
@@ -76,6 +77,9 @@ names='OPENAI_API_KEY|AI_DIARY_MODEL|AI_DAILY_BUDGET|AI_ANALYZE_MODEL|AI_WRITE_M
   cat > "$new"
   sudo cat /etc/choroc/env | grep -vE "^($(cut -d= -f1 "$new" | paste -sd "|" -))=" > "$new.all" || true
   cat "$new" >> "$new.all"
+  for model in AI_DIARY_MODEL AI_ANALYZE_MODEL AI_WRITE_MODEL AI_CHECK_MODEL; do
+    grep -q "^$model=" "$new.all" || echo "$model=gpt-6.2-sol" >> "$new.all"
+  done
   sudo install -o root -g choroc -m 640 "$new.all" /etc/choroc/env
 '
 
