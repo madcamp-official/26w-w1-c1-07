@@ -75,6 +75,7 @@ export function mountPair(
 type Spot = {
   id: string;
   object: THREE.Object3D;
+  width: number;
   glow: (on: boolean) => void;
   label: HTMLElement | null;
 };
@@ -84,6 +85,7 @@ function createSpots(box: HTMLElement, stage: Stage, onPick: (id: string) => voi
   const hits: THREE.Mesh[] = [];
   let hot = "";
   const point = new THREE.Vector3();
+  const front = new THREE.Vector3();
 
   function light(id: string) {
     if (id === hot) return;
@@ -122,26 +124,33 @@ function createSpots(box: HTMLElement, stage: Stage, onPick: (id: string) => voi
       hit.position.y = height / 2;
       object.add(hit);
       hits.push(hit);
-      spots.push({ id, object, glow, label: box.querySelector(`[data-spot="${id}"]`) });
+      spots.push({ id, object, width, glow, label: box.querySelector(`[data-spot="${id}"]`) });
     },
-    // 빽빽한 곳에서는 이름표가 겹치지 않도록 다음 줄로 보낸다.
+    // 이름을 나무 밑동의 바로 앞에 쓴다. 멀리 있는 나무일수록 작게 쓴다.
     place(near: number, far: number) {
-      const occupied: {x:number;y:number;w:number}[]=[];
-      for (const { object, label, id } of spots) {
-        if (!label) continue;
+      const taken: { x: number; y: number; w: number; h: number }[] = [];
+      const shown = spots.flatMap(({ object, label, width }) => {
+        if (!label) return [];
         object.getWorldPosition(point);
+        front.subVectors(stage.camera.position, point).setY(0).normalize();
+        point.addScaledVector(front, width * object.scale.x * 0.7);
         const { x, y, depth, visible } = stage.project(point);
-        const show=visible && object.scale.x > .2;
+        const show = visible && object.scale.x > 0.2;
         label.style.visibility = show ? "visible" : "hidden";
-        if(!show) continue;
-        const w=id.startsWith("group-") ? 68 : 40;
-        const left=Math.max(w,Math.min(stage.size.width-w,x));
-        let row=Math.min(stage.size.height-35,y);
-        const step=row>stage.size.height*.7 ? -31 : 31;
-        for(let i=0;i<6 && occupied.some(p=>Math.abs(p.x-left)<w+p.w && Math.abs(p.y-row)<30);i++) row+=step;
-        occupied.push({x:left,y:row,w});
-        label.style.transform = `translate(${left}px, ${row}px) translate(-50%, 4px)`;
-        label.style.opacity = String(Math.max(0.5, Math.min(1, 1 - ((depth - near) / (far - near)) * 0.5)));
+        return show ? [{ label, x, y, depth }] : [];
+      });
+      // 가까운 나무의 이름부터 자리를 정한다. 겹치면 조금만 내려, 자기 나무에서 멀어지지 않게 한다.
+      for (const { label, x, y, depth } of shown.sort((a, b) => a.depth - b.depth)) {
+        const size = 1.15 - Math.max(0, Math.min(1, (depth - near) / (far - near))) * 0.4;
+        const w = (label.offsetWidth * size) / 2;
+        const h = label.offsetHeight * size;
+        const left = Math.max(w, Math.min(stage.size.width - w, x));
+        const top = Math.min(stage.size.height - h - 4, y);
+        const isFree = (at: number) =>
+          !taken.some((other) => Math.abs(other.x - left) < w + other.w && at < other.y + other.h && other.y < at + h);
+        const row = [0, 9, 18, -9].map((move) => top + move).find(isFree) ?? top;
+        taken.push({ x: left, y: row, w, h });
+        label.style.transform = `translate(${left}px, ${row}px) translate(-50%, 0) scale(${size})`;
         label.style.zIndex = String(Math.round(1000 - depth * 10));
       }
     },
