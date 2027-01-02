@@ -19,6 +19,7 @@ const PUBLIC = new Set([
   "/api/auth/phone",
   "/api/auth/signup",
   "/api/auth/guest",
+  "/api/auth/demo",
   "/api/auth/dev",
 ]);
 

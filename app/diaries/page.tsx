@@ -88,6 +88,47 @@ function Shelf({ month, today, counts, saved }: {
   );
 }
 
+// 왼쪽 페이지의 달력. 일기를 쓴 날을 누르면 그날의 일기가 오른쪽 페이지에 나온다.
+function MonthPage({ diaries, month, today, day }: {
+  diaries: Diary[];
+  month: string;
+  today: string;
+  day?: string;
+}) {
+  // 하루에 여러 편이면 그날 마지막에 쓴 것을 편다.
+  const lastOf = new Map(diaries.map(({ id, createdAt }) => [calendarDay(createdAt), id]));
+  return (
+    <section className="month-page">
+      <h2>{formatMonth(month)}</h2>
+      <MonthCalendar
+        month={month}
+        day={(date) => {
+          const number = Number(date.slice(8));
+          const id = lastOf.get(date);
+          const className = date === today ? "today" : undefined;
+          return id ? (
+            <Link
+              key={date}
+              className={className}
+              href={bookOf(month, id)}
+              scroll={false}
+              aria-label={`${formatDay(date)} 일기 보기`}
+              aria-current={date === day ? "date" : undefined}
+            >
+              {number}
+            </Link>
+          ) : (
+            <span key={date} className={className}>
+              {number}
+            </span>
+          );
+        }}
+      />
+      {diaries.length > 0 && <p>일기 {diaries.length}편 · 색칠된 날짜를 누르면 그날의 일기가 펼쳐집니다.</p>}
+    </section>
+  );
+}
+
 async function DiaryBook({ diaries, diary, month, today }: {
   diaries: Diary[];
   diary: Diary;
@@ -98,27 +139,34 @@ async function DiaryBook({ diaries, diary, month, today }: {
   const analysis = analyses.get(diary.id) ?? null;
   const index = diaries.indexOf(diary);
   const day = calendarDay(diary.createdAt);
-  // 하루에 여러 편이면 그날 마지막에 쓴 것을 편다.
-  const lastOf = new Map(diaries.map(({ id, createdAt }) => [calendarDay(createdAt), id]));
   return (
     <OpenBook
       key={month}
       month={Number(month.slice(5))}
       label={`${formatDay(day)} 일기`}
-      left={
+      left={<MonthPage diaries={diaries} month={month} today={today} day={day} />}
+      rightKey={diary.id}
+      right={
         <>
           <div className="between book-date">
-            {index > 0 ? <Link href={bookOf(month, diaries[index - 1].id)}>‹ 이전</Link> : <span />}
+            {index > 0 ? (
+              <Link href={bookOf(month, diaries[index - 1].id)} scroll={false}>
+                ‹ 이전
+              </Link>
+            ) : (
+              <span />
+            )}
             <h2>{formatDay(day)}</h2>
             {index < diaries.length - 1 ? (
-              <Link href={bookOf(month, diaries[index + 1].id)}>다음 ›</Link>
+              <Link href={bookOf(month, diaries[index + 1].id)} scroll={false}>
+                다음 ›
+              </Link>
             ) : (
               <span />
             )}
           </div>
           <ul className="diary-list">
             <DiaryItem
-              key={diary.id}
               id={diary.id}
               content={diary.content}
               writtenAt={formatDateTime(diary.createdAt)}
@@ -132,40 +180,14 @@ async function DiaryBook({ diaries, diary, month, today }: {
               <Link href="/diaries?write=1">오늘 일기 더 쓰기</Link>
             </p>
           )}
+          <div className="notes">
+            <section className="found">
+              <h2>이 일기에서 찾은 활동</h2>
+              <AnalysisPanel diaryId={diary.id} analysis={analysis} />
+            </section>
+            <Attachments diaryId={diary.id} files={files.get(diary.id) ?? []} max={MAX_ATTACHMENTS} />
+          </div>
         </>
-      }
-      right={
-        <div className="notes">
-          <section className="found">
-            <h2>이 일기에서 찾은 활동</h2>
-            <AnalysisPanel key={diary.id} diaryId={diary.id} analysis={analysis} />
-          </section>
-          <section className="note">
-            <h2>{formatMonth(month)}</h2>
-            <MonthCalendar
-              month={month}
-              day={(date) => {
-                const number = Number(date.slice(8));
-                const id = lastOf.get(date);
-                return id ? (
-                  <Link
-                    key={date}
-                    href={bookOf(month, id)}
-                    aria-label={`${formatDay(date)} 일기 보기`}
-                    aria-current={date === day ? "date" : undefined}
-                  >
-                    {number}
-                  </Link>
-                ) : (
-                  <span key={date} className={date === today ? "today" : undefined}>
-                    {number}
-                  </span>
-                );
-              }}
-            />
-          </section>
-          <Attachments key={`files-${diary.id}`} diaryId={diary.id} files={files.get(diary.id) ?? []} max={MAX_ATTACHMENTS} />
-        </div>
       }
     />
   );
@@ -206,9 +228,12 @@ async function Library({ searchParams }: Pick<PageProps<"/diaries">, "searchPara
           <DiaryWriter
             month={Number(month.slice(5))}
             notes={
-              <Suspense fallback={<p>메모를 붙이는 중...</p>}>
-                <DiaryNotes />
-              </Suspense>
+              <>
+                <MonthPage diaries={diaries} month={month} today={today} />
+                <Suspense fallback={<p>메모를 붙이는 중...</p>}>
+                  <DiaryNotes />
+                </Suspense>
+              </>
             }
           />
         ) : (
@@ -216,7 +241,7 @@ async function Library({ searchParams }: Pick<PageProps<"/diaries">, "searchPara
             key={month}
             month={Number(month.slice(5))}
             label={`${formatMonth(month)} 일기장`}
-            left={<h2>{formatMonth(month)}</h2>}
+            left={<MonthPage diaries={diaries} month={month} today={today} />}
             right={<p>이달에 쓴 일기가 없습니다.</p>}
           />
         )}

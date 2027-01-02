@@ -4,6 +4,8 @@ import type { PoolClient } from "pg";
 import { isGuestSql } from "@/lib/ai/limit";
 import { findCurrentUserId } from "@/lib/current-user";
 import { getPool, withTransaction } from "@/lib/db";
+import demo from "@/lib/demo/data.json";
+import { seedDemo } from "@/lib/demo/seed";
 import { hideLoginId } from "@/lib/login-id";
 import type { Provider } from "@/lib/login-rules";
 import { createNickname } from "@/lib/nicknames";
@@ -89,6 +91,17 @@ export async function signUp(): Promise<boolean> {
 // 아무 정보도 받지 않고 시작한다. 이 브라우저의 로그인 쿠키가 기록을 여는 유일한 열쇠이다.
 export async function startAsGuest() {
   await withTransaction(async (client) => startSession(await createUser(client), client));
+}
+
+// 기록이 채워진 예시 계정으로 시작한다. 한 계정을 여럿이 쓰면 서로의 일기를 보거나 지울 수 있으므로,
+// 누를 때마다 같은 내용의 게스트를 새로 만든다. 파일에 넣을 예시 이름과 연락처를 돌려준다.
+export async function startAsDemo() {
+  await withTransaction(async (client) => {
+    const userId = await createUser(client);
+    await seedDemo(client, userId);
+    await startSession(userId, client);
+  });
+  return demo.contact;
 }
 
 async function createUser(client: PoolClient) {

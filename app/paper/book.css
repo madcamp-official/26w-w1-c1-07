@@ -55,8 +55,6 @@
 .notes .example b{margin-right:4px;padding:1px 8px;border-radius:8px 3px;background:#fffbee;font-size:14px}
 .notes .found{display:grid;gap:12px}
 .notes .found>h2,.notes>h2{padding-left:4px}
-.notes .calendar{padding:0;background:none;gap:3px;font-size:15px}
-.notes .calendar>*{min-height:32px;padding:3px}
 
 /* ── 내 방의 책상 ── */
 .room-view{transform-origin:0 0;transition:transform .85s cubic-bezier(.5,0,.25,1),filter .85s}
@@ -104,9 +102,20 @@
 .library-desk .writer{--flyX:calc(-25% + (var(--month) - 6.5)*5%);--flyY:-78%}
 /* 방금 쓴 책이 꽂힌 다음에 펼쳐진다. */
 .library-room[data-saved] :is(.book-body,.book-left,.book-cover){animation-delay:1s}
-.library .book-left .diary-list{display:block;margin-top:14px}
-.collage .library .book-left .diary-list>li{padding:0;border:0;background:none;box-shadow:none;animation:none}
-.library .book-left .content{font-size:18px;line-height:35px;background:repeating-linear-gradient(transparent 0 34px,var(--rule) 34px 35px)}
+.library .book-right>.diary-list{display:block;margin-top:14px}
+.library .book-right>.notes{margin-top:18px}
+.collage .library .book-right>.diary-list>li{padding:0;border:0;background:none;box-shadow:none;animation:none}
+/* 오른쪽 위 모서리의 장식에 다음 버튼이 가려지지 않게 한다. */
+@media(min-width:801px){.library .book-right>.book-date{margin-right:42px}}
+/* 왼쪽 페이지의 달력 */
+.month-page{display:grid;align-content:start;gap:10px}
+.collage .month-page h2{margin:0;text-align:center;font:700 23px "Gowun Batang",serif;color:#384931}
+.collage .month-page .calendar{gap:6px;padding:0;background:none;font-size:17px}
+.collage .month-page .calendar>*{display:grid;place-items:center;min-height:44px;padding:0;border-radius:14px 4px}
+.collage .month-page .calendar .head{min-height:22px;font-size:14px}
+.month-page .calendar a:not([aria-current]):is(:hover,:focus-visible){background:#b9cba0}
+.month-page p{margin:0;text-align:center;font-size:14px;color:#5c584b}
+.library .book-right>.diary-list .content{font-size:18px;line-height:35px;background:repeating-linear-gradient(transparent 0 34px,var(--rule) 34px 35px)}
 
 @media(max-width:1150px){.year-tag{left:8px;gap:2px;padding:4px 6px}.collage .year-tag button{width:26px}}
 @media(max-width:800px){
