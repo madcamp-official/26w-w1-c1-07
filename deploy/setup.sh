@@ -13,6 +13,9 @@ sudo install -d -o postgres -g postgres -m 700 /var/backups/choroc
 sudo -u postgres psql -Atc "SELECT 1 FROM pg_roles WHERE rolname = 'choroc'" | grep -q 1 || sudo -u postgres createuser choroc
 sudo -u postgres psql -Atc "SELECT 1 FROM pg_database WHERE datname = 'choroc'" | grep -q 1 || sudo -u postgres createdb -O choroc choroc
 
+# 저장에 실패한 글의 내용이 DB의 오류 기록에 남지 않게 한다.
+sudo -u postgres psql -qAt -c "ALTER SYSTEM SET log_error_verbosity = 'terse'" -c "SELECT pg_reload_conf()" >/dev/null
+
 # 비밀값을 넣는 파일. 저장소에 올리지 않고 서버에만 둔다.
 sudo install -d -m 755 /etc/choroc
 if ! sudo test -f /etc/choroc/env; then
