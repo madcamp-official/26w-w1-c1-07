@@ -1,9 +1,12 @@
 "use client";
 
-import { Suspense, useLayoutEffect, useRef, type ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Desk, openDesk } from "@/app/components/desk";
+import { CarriedFolder } from "@/app/components/hand";
 import { TreeClose, openTree } from "@/app/components/tree-close";
 import { useLeave } from "@/app/components/use-leave";
+import { pickUp } from "@/lib/carry";
+import { isStill } from "@/lib/view-prefs";
 
 // 방 그림(1672×941) 위에서 누를 수 있는 물건. 그림이 바뀌면 이 자리만 고친다.
 // center는 눌렀을 때 다가가는 곳이다.
@@ -37,10 +40,11 @@ const OBJECTS = [
   },
   {
     id: "folder",
-    name: "서류함",
+    name: "서류첩을 들고 서가로 가기",
     href: "/documents",
     center: [1235, 790],
-    wait: 750,
+    // 다가가 양손으로 서류첩을 들고 검은 장면이 화면을 덮을 때까지(archive.css)
+    wait: 1960,
     paths: ["M1052 690L1082 685V678L1130 662L1325 680L1345 702L1420 898Q1418 914 1398 915L1075 918Q1055 914 1054 895Z"],
   },
   {
@@ -58,19 +62,11 @@ const HEIGHT = 941;
 type Props = { plant: ReactNode; notes: ReactNode; treeMenu: ReactNode };
 
 export function HomeRoom({ plant, notes, treeMenu }: Props) {
-  const room = useRef<HTMLElement>(null);
   const { leaving, leave } = useLeave();
-  const soon = useRef<HTMLDialogElement>(null);
-  // 다른 화면에 다녀왔을 때 안내 창이 떠 있지 않게 한다.
-  useLayoutEffect(() => {
-    const dialog = soon.current;
-    return () => dialog?.close();
-  }, []);
   const target = OBJECTS.find(({ id }) => id === leaving);
 
   return (
     <main
-      ref={room}
       className="room"
       data-leave={leaving ?? undefined}
       // 커서나 손가락이 있는 곳을 밝게 비춘다.
@@ -92,6 +88,7 @@ export function HomeRoom({ plant, notes, treeMenu }: Props) {
         }
       >
         <div className="room-picture" />
+        {leaving === "folder" && <div className="empty-desk" aria-hidden />}
         {/* 창문을 누르면 두 짝이 양쪽으로 열리고 바깥이 보인다. */}
         <div className="window" aria-hidden>
           <div className="outside-view" />
@@ -105,6 +102,7 @@ export function HomeRoom({ plant, notes, treeMenu }: Props) {
           <i />
           <i />
         </div>
+        {leaving === "folder" && <CarriedFolder />}
         <div className="room-light" />
         <svg className="room-objects" viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
           {OBJECTS.map(({ id, name, href, wait, paths }) => (
@@ -119,9 +117,10 @@ export function HomeRoom({ plant, notes, treeMenu }: Props) {
                 event.preventDefault();
                 if (id === "diary") openDesk();
                 else if (id === "tree") openTree();
-                // 서류함은 전면 재개발 중이라 들어가지 않고 안내만 한다.
-                else if (id === "folder") soon.current?.showModal();
-                else leave(id, href, wait);
+                else {
+                  if (id === "folder" && !isStill()) pickUp();
+                  leave(id, href, wait);
+                }
               }}
             >
               {/* 나무는 자란 만큼 자리가 달라져서, 잎이 있는 곳까지 넉넉히 누를 수 있게 한다. */}
@@ -138,13 +137,7 @@ export function HomeRoom({ plant, notes, treeMenu }: Props) {
         <Desk notes={notes} />
         <TreeClose>{treeMenu}</TreeClose>
       </Suspense>
-      <dialog ref={soon} className="soon" aria-labelledby="soon-title">
-        <h2 id="soon-title">아직 개발 중인 기능입니다.</h2>
-        <p>서류함을 새로 만들고 있어요. 모은 활동은 그대로 보관되니 걱정하지 마세요.</p>
-        <form method="dialog">
-          <button>확인</button>
-        </form>
-      </dialog>
+      <div className="curtain" aria-hidden />
     </main>
   );
 }

@@ -1,13 +1,14 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useSend } from "@/app/components/use-send";
 import { api } from "@/lib/api-client";
 import { openPage } from "@/lib/open-page";
-import { TERMS } from "@/lib/login-rules";
+import { CONSENTS } from "@/lib/terms";
 
-export function SignupForm({ guest }: { guest: boolean }) {
-  const [agreed, setAgreed] = useState<boolean[]>(TERMS.map(() => false));
+// guide는 게스트에게만 보여 주는 이용 안내이다.
+export function SignupForm({ guest, guide }: { guest: boolean; guide?: ReactNode }) {
+  const [agreed, setAgreed] = useState<boolean[]>(CONSENTS.map(() => false));
   const { busy, error, run } = useSend();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -17,20 +18,42 @@ export function SignupForm({ guest }: { guest: boolean }) {
 
   return (
     <form className="signup-form" onSubmit={handleSubmit}>
-      {TERMS.map((term, index) => (
-        <section key={term.title}>
-          <label className="inline">
-            <input
-              type="checkbox"
-              required
-              checked={agreed[index]}
-              onChange={(event) => setAgreed(agreed.with(index, event.target.checked))}
-            />
-            {term.title} (필수)
-          </label>
-          <p>{term.body}</p>
-        </section>
-      ))}
+      <ul className="consents">
+        {guide && (
+          <li>
+            <span>게스트 이용 안내</span>
+            <Details title="게스트 이용 안내">{guide}</Details>
+          </li>
+        )}
+        {CONSENTS.map(({ title, href, lead, rows }, index) => (
+          <li key={title}>
+            <label>
+              <input
+                type="checkbox"
+                required
+                checked={agreed[index]}
+                onChange={(event) => setAgreed(agreed.with(index, event.target.checked))}
+              />
+              {title}
+            </label>
+            {lead && (
+              <Details title={title} href={href}>
+                <p>{lead}</p>
+                {rows.length > 0 && (
+                  <dl>
+                    {rows.map(([name, value]) => (
+                      <div key={name}>
+                        <dt>{name}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </Details>
+            )}
+          </li>
+        ))}
+      </ul>
       {error && (
         <p role="alert">
           {error} <a href="/login">로그인 화면으로</a>
@@ -42,5 +65,40 @@ export function SignupForm({ guest }: { guest: boolean }) {
         </button>
       </div>
     </form>
+  );
+}
+
+// 보기를 누를 때만 상세 내용을 창으로 띄운다. 닫아도 체크한 것은 그대로 남는다.
+function Details({ title, href, children }: { title: string; href?: string; children: ReactNode }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  return (
+    <>
+      <button
+        type="button"
+        className="quiet"
+        aria-label={`${title} 자세히 보기`}
+        aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}
+      >
+        보기
+      </button>
+      <dialog ref={dialog} className="consent-details" aria-label={title}>
+        <div className="between">
+          <h2>{title}</h2>
+          <button type="button" className="quiet" onClick={() => dialog.current?.close()}>
+            닫기
+          </button>
+        </div>
+        {children}
+        {/* 가입하던 화면이 사라지지 않도록 새 탭에서 연다. */}
+        {href && (
+          <p>
+            <a href={href} target="_blank">
+              전문을 새 탭에서 보기
+            </a>
+          </p>
+        )}
+      </dialog>
+    </>
   );
 }

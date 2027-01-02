@@ -1,5 +1,7 @@
 # 개발 환경
 
+처음 실행한다면 [실행 설명서](setup-guide.md)를 위에서부터 따라 한다.
+
 ## 준비물
 
 - Node.js 22 이상
@@ -47,7 +49,7 @@ PostgreSQL에 사용자 이름과 비밀번호가 필요하면 `.env.local`의 �
 - 실제 문자를 보내려면 Firebase를 Blaze 요금제로 바꾸고, `Authentication > 설정 > SMS 지역 정책`에서 대한민국만 허용하고(새 프로젝트는 모든 지역이 막혀 있다), 실제 도메인을 승인된 도메인에 추가한다.
 - `NEXT_PUBLIC_`으로 시작하는 값은 빌드할 때 코드에 들어간다. 배포 서버에 먼저 넣고 빌드한다.
 - 문자를 대량으로 요청하는 공격에 대비해 예산 알림을 켠다.
-- `lib/login-rules.ts`의 약관은 초안이므로 팀이 확인한 뒤 확정한다.
+- 약관과 처리방침의 문구는 `lib/terms.ts`에 있다. 배포하기 전에 `docs/privacy.md` 끝의 빈칸을 채운다.
 
 ## 명령어
 
@@ -67,7 +69,7 @@ PostgreSQL에 사용자 이름과 비밀번호가 필요하면 `.env.local`의 �
 |---|---|
 | `app/` | 화면과 API. 폴더 이름이 주소가 된다 |
 | `app/components/` | 화면 부품 |
-| `app/paper/` | 디자인. 방과 나무, 둘러보기는 `scenes.css`, 일기장과 책장은 `book.css`에 있고 그림도 여기에 둔다 |
+| `app/paper/` | 디자인. 방과 나무, 둘러보기는 `scenes.css`, 일기장과 책장은 `book.css`, 서가와 내 서류는 `archive.css`에 있고 그림도 여기에 둔다 |
 | `lib/three/` | 3D 나무와 숲. 나무 모델은 `tree.ts`, 화면별 장면은 `scenes.ts`에 있다 |
 | `app/api/` | 브라우저의 요청을 받는 API |
 | `lib/` | 여러 곳에서 함께 쓰는 코드. 첫 줄이 `import "server-only"`인 파일은 서버에서만 쓴다 |

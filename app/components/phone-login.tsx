@@ -113,7 +113,8 @@ export function PhoneLogin() {
         </button>
       </div>
       <p className="hints">
-        Google의 <a href="https://policies.google.com/privacy">개인정보처리방침</a>과{" "}
+        번호를 확인하고 문자를 보내기 위해 전화번호가 Google(미국)에 전달됩니다. 이 화면은 Google의{" "}
+        <a href="https://policies.google.com/privacy">개인정보처리방침</a>과{" "}
         <a href="https://policies.google.com/terms">약관</a>에 따라 reCAPTCHA로 보호됩니다.
       </p>
     </form>

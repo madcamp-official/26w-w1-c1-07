@@ -119,6 +119,9 @@ export default function DocPage({ params }: PageProps<"/documents/[id]">) {
       <Suspense fallback={<p>문서를 불러오는 중...</p>}>
         <DocDetail params={params} />
       </Suspense>
+      <p>
+        <Link href="/documents/papers">내 서류로 돌아가기</Link>
+      </p>
     </main>
   );
 }

@@ -27,7 +27,7 @@
 .collage :is(input[type=checkbox],input[type=radio]){height:18px;width:18px;vertical-align:middle;flex:none}
 .collage input::file-selector-button{margin-right:10px;padding:6px 12px}
 .collage summary{cursor:pointer;color:#3e533d;padding:7px 0}
-.collage :is(.card,.diary-list>li,.proposal,.profile-entry,.document-item,.phone-login,.account-panel,.signup-form section,.trait-trees li,dialog){
+.collage :is(.card,.diary-list>li,.proposal,.profile-entry,.document-item,.phone-login,.account-panel,.trait-trees li,dialog){
   background:var(--fiber),var(--paper);border-radius:var(--cut);border:1px solid #cabea5;box-shadow:var(--layer);padding:clamp(16px,2vw,28px)
 }
 .collage :is(.diary-list,.stack,.profile-form,.document-form){gap:20px}

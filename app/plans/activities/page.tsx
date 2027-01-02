@@ -39,7 +39,7 @@ async function Activities() {
           </ul>
         </>
       )}
-      <h2>지원 관리</h2>
+      <h2>내 지원 현황</h2>
       <NewApplication />
       {applications.length === 0 && <p>아직 등록한 지원 내역이 없습니다.</p>}
       <ul className="diary-list">
@@ -59,12 +59,12 @@ async function Activities() {
 export default function ActivityPlansPage() {
   return (
     <main>
-      <h1>활동 추천과 지원 관리</h1>
+      <h1>활동 지원</h1>
       <Suspense fallback={<p>불러오는 중...</p>}>
         <Activities />
       </Suspense>
       <p>
-        <Link href="/plans">계획으로 돌아가기</Link>
+        <Link href="/documents">서가로 돌아가기</Link> · <Link href="/plans">계획 보기</Link>
       </p>
     </main>
   );

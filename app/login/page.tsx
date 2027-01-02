@@ -40,7 +40,10 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         <a href="/signup?guest">로그인하지 않고 게스트로 시작하기</a>
       </p>
       <p className="hints">
-        카카오 회원 번호와 전화번호는 본인인지 확인하는 데만 쓰고 저장하지 않습니다.
+        카카오 회원 번호와 전화번호는 본인인지 확인하는 데만 쓰고, 되돌릴 수 없는 값으로 바꿔 저장합니다.
+      </p>
+      <p className="hints">
+        <a href="/terms">이용약관</a> · <a href="/privacy">개인정보 처리방침</a>
       </p>
       <ForgetContact />
       {process.env.NODE_ENV === "development" && <DevLogin />}

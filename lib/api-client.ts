@@ -94,7 +94,10 @@ export const api = {
   refreshTraits: () => send("POST", "/api/traits"),
 
   // 문서를 만들기 시작한다. 회사를 정하지 않았으면 company는 null이다.
-  createDoc: (doc: DocRequest) => send("POST", "/api/documents", doc),
+  createDoc: async (doc: DocRequest): Promise<{ error: string } | { error: null; id: string }> => {
+    const { error, data } = await request("POST", "/api/documents", doc);
+    return error === null ? { error, id: data.id } : { error };
+  },
   // 여러 기업의 문서를 한꺼번에 만든다.
   createDocs: (type: DocType, language: Language, companies: CompanyRequest[]) =>
     send("POST", "/api/documents/batch", { type, language, companies }),

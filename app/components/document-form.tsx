@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { useSend } from "@/app/components/use-send";
 import { api } from "@/lib/api-client";
 import {
@@ -19,21 +20,29 @@ export function DocForm({ defaultJob }: { defaultJob: string }) {
   const [posting, setPosting] = useState("");
   const [targetJob, setTargetJob] = useState(defaultJob);
   const [company, setCompany] = useState("");
+  const router = useRouter();
   const { busy, error, run } = useSend();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    let id = "";
     run(
-      () => api.createDoc({
+      async () => {
+        const result = await api.createDoc({
           type,
           language,
           targetJob,
           company: company.trim() || null,
           posting: posting.trim() || null,
-        }),
+        });
+        if (result.error === null) id = result.id;
+        return result.error;
+      },
       () => {
         setCompany("");
         setPosting("");
+        // 질문에 바로 답할 수 있게 새 서류를 연다.
+        router.push(`/documents/${id}`);
       },
     );
   }

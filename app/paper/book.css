@@ -71,12 +71,6 @@
 .collage .desk-close{position:absolute;top:14px;right:20px;animation:pressPaper .3s 1s backwards}
 .room:has(.desk [data-phase=closing],.desk [data-phase=shelving]) .desk-close{visibility:hidden}
 
-/* ── 서류함 안내 ── */
-.collage .soon{text-align:center;padding:34px 40px}
-.soon p{margin:12px 0 20px}
-.collage .soon form{display:grid;justify-items:center}
-.collage .soon button{justify-self:center}
-.collage main.soon-page{text-align:center;justify-items:center;padding-top:16vh}
 
 /* ── 책장(서재) ── */
 .collage main.library{max-width:none;padding:0;gap:0;overflow:hidden;background:#3b261b}

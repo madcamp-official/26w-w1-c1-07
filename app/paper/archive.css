@@ -1,0 +1,107 @@
+/* ── 서류첩을 들고 나무 속 서가로 가기 ── */
+/* 검은 장면은 오른쪽에서 들어와 왼쪽으로 나간다. 들어오는 것은 내 방, 나가는 것은 서가가 맡는다. */
+.curtain{position:fixed;inset:0;z-index:50;background:#14110d;translate:100% 0;visibility:hidden;pointer-events:none}
+.room[data-leave=folder] .room-view{animation:leanIn .8s cubic-bezier(.45,0,.2,1) forwards}
+.room[data-leave=folder] .curtain{visibility:visible;animation:curtainIn .5s 1.45s cubic-bezier(.6,0,.4,1) both}
+/* 서류첩이 화면 가운데에 크게 오도록 다가간다. */
+@keyframes leanIn{to{transform:translate(-23.9%,-14%) scale(1.95)}}
+@keyframes curtainIn{from{translate:100% 0}to{translate:0 0}}
+/* 화면이 떠오르는 기본 움직임이 있으면 검은 장면이 메뉴를 덮지 못한다. */
+.collage main.archive{animation:none}
+.archive[data-arrive] .curtain{visibility:visible;animation:curtainOut .6s cubic-bezier(.6,0,.4,1) both}
+@keyframes curtainOut{from{translate:0 0}to{translate:-100% 0}}
+
+/* 방 그림의 서류첩 위에 크게 그린 서류첩을 겹쳐 나타내고, 다 가려지면 밑의 것을 빈 책상으로 덮는다. */
+.empty-desk{position:absolute;inset:0;background:url(./room-back.webp) 0 0/100% 100%;clip-path:inset(69.5% 14.2% .8% 62.6%);filter:var(--tone);animation:emptyDesk .9s step-end both}
+@keyframes emptyDesk{from{visibility:hidden}to{visibility:visible}}
+.carried,.hands,.folder-slot,.folder-art{position:absolute;inset:0;pointer-events:none}
+.folder-art{background:url(./folder.webp) 81.59% 98.94%/23.325% 29.649% no-repeat;filter:var(--tone)}
+.hands{filter:var(--tone)}
+.hands,.folder-art{transform-origin:73.9% 84%}
+.side{position:absolute;left:51.304%;top:83.401%;width:16.077%;height:57.131%}
+.side.right{left:79.031%;transform:scaleX(-1)}
+.hand{position:absolute;inset:0;background:url(./hand-back.webp) 0 0/100% 100%}
+/* 서류꽂이 위에서 손이 작아져도 소매의 끝이 보이지 않게, 아래쪽 4분의 1을 한 번 더 이어 붙인다. */
+.behind .hand::after{content:"";position:absolute;left:-13.4%;top:99.9%;width:116.87%;height:29.2%;background:url(./hand-back.webp) bottom/100% 400%}
+.front .hand{background-image:url(./hand-front.webp)}
+.room[data-leave=folder] .hands{animation:pickUp .55s .95s cubic-bezier(.4,0,.2,1) both}
+.room[data-leave=folder] .folder-art{animation:pickUp .55s .95s cubic-bezier(.4,0,.2,1) both,appear .35s both}
+.room[data-leave=folder] .hand{animation:reach .5s .4s cubic-bezier(.2,.6,.3,1) both}
+@keyframes appear{from{opacity:0}}
+@keyframes reach{from{transform:translate(-46%,81%)}to{transform:none}}
+@keyframes pickUp{to{transform:translateY(-9%) scale(1.1)}}
+/* 그림을 미리 받는다. 손과 서류첩은 방에 들어왔을 때, 서가는 서류첩에 다가갔을 때 받는다. */
+.room:not(.archive)::after{content:"";position:absolute;width:0;height:0;background:url(./folder.webp),url(./hand-back.webp),url(./hand-front.webp)}
+.room:not(.archive):has([data-object=folder]:is(:hover,:focus-visible))::before,.room[data-leave=folder]::before{content:"";position:absolute;width:0;height:0;background:url(./archive-wall.webp),url(./archive-desk.webp),url(./archive-holder.webp),url(./archive-paper.webp),url(./archive-lamp.webp)}
+
+/* ── 나무 속 서가 ── */
+.archive{background:#8a6846}
+.archive svg{width:100%;height:100%}
+.archive svg text{font:bold 34px "Gowun Batang",serif;fill:#3f5138}
+/* 뒤쪽은 확대하고 흐리게 해, 내 방의 책장과 헷갈리지 않고 책상에 눈이 가게 한다. */
+.archive-back{transform:scale(1.34);filter:blur(min(6px,.35vw))}
+.archive-back>*{position:absolute;inset:0}
+.archive-wall{background:url(./archive-wall.webp) 0 0/100% 100%}
+.archive-lamp{background:url(./archive-lamp.webp) 0 0/100% 100%}
+.archive-desk{background:url(./archive-desk.webp) 0 0/100% 100%}
+.paper-peek{background:url(./archive-paper.webp) 0 0/100% 100%}
+.archive-holder{background:url(./archive-holder.webp) 0 0/100% 100%}
+/* 글자와 줄에도 종이 결이 비친다. */
+.archive-screen{mix-blend-mode:multiply}
+.archive-lamp{filter:var(--tone) blur(min(5px,.28vw))}
+/* 책상과 누르는 자리는 함께 커져야 어긋나지 않는다. */
+.archive-things,.archive .room-objects{scale:1.1;transform-origin:50% 85%}
+.archive-back>.archive-outside{inset:0 37% 20% 37%;background:var(--landscape) center/cover no-repeat}
+.archive :is(.archive-wall,.archive-things){filter:var(--tone);transition:filter .65s}
+/* 밤에는 벽만 어두워지고, 책상과 모니터는 따뜻하게 남는다. */
+:root[data-light="2"] .archive-wall{filter:brightness(.56) saturate(.9)}
+:root[data-light="2"] .archive-lamp{filter:brightness(.85) blur(min(5px,.28vw))}
+:root[data-light="2"] .archive-things{filter:brightness(.84) sepia(.1)}
+.archive-things>*{position:absolute;inset:0}
+/* 들고 온 서류첩은 앞판(위에서 66%) 뒤에 꽂힌 채로 있고, 손은 도착할 때만 보인다. */
+.archive .hands{visibility:hidden}
+.archive .folder-art{transform:translate(-5.1%,-31%) scale(.72);translate:0 12%}
+.archive .folder-slot{clip-path:inset(0 0 34.1% 0)}
+.archive :is(.folder-art,.hands){filter:none}
+/* 스스로 움직이는 것은 화면의 은은한 빛과 종이 한 장뿐이다. */
+.screen-light{animation:screenLight 6s ease-in-out infinite}
+@keyframes screenLight{50%{opacity:.25}}
+.paper-peek{animation:paperPeek 7s 3s ease-in-out infinite}
+@keyframes paperPeek{0%,70%,100%{transform:none}84%{transform:translateY(-1.7%)}}
+:root[data-still] :is(.screen-light,.paper-peek){animation:none}
+
+.archive[data-arrive] .archive-back{animation:stepIn 2.2s cubic-bezier(.2,.6,.3,1) both}
+@keyframes stepIn{from{transform:scale(1.46)}}
+.archive[data-arrive] .archive-things{animation:comeNear 1.9s cubic-bezier(.2,.6,.3,1) both}
+@keyframes comeNear{from{transform:translateY(5%)}}
+.archive[data-arrive] .hands{visibility:visible;animation:carryIn 2.5s both}
+.archive[data-arrive] .folder-art{animation:carryIn 2.5s both,dropIn 2.5s both}
+.archive[data-arrive] .folder-slot{animation:intoBox 2.5s step-end both}
+.archive[data-arrive] .hand{animation:letGo 2.5s both}
+/* 방에서 들던 크기 그대로 들어와 서류꽂이 위로 가져간다. */
+@keyframes carryIn{
+  0%,16%{transform:translate(-23.9%,-31%) scale(2.1);animation-timing-function:cubic-bezier(.4,0,.3,1)}
+  56%,100%{transform:translate(-5.1%,-31%) scale(.72)}
+}
+@keyframes letGo{0%,60%{transform:none;animation-timing-function:ease-in-out}70%{transform:translate(-22%,3%);animation-timing-function:ease-in}90%,100%{transform:translate(-81%,141%)}}
+/* 손을 놓으면 서류첩이 서류꽂이에 꽂힌다. */
+@keyframes dropIn{0%,70%{translate:0 0;animation-timing-function:cubic-bezier(.5,0,.6,1)}94%,100%{translate:0 12%}}
+@keyframes intoBox{0%{clip-path:none}60%,100%{clip-path:inset(0 0 34.1% 0)}}
+
+/* ── 내 서류 ── */
+.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin:10px 0 0;padding:0;list-style:none}
+.papers>li{display:flex;align-items:start}
+.collage .papers .actions button{min-height:34px;padding:4px 14px;font-size:14px;box-shadow:none}
+.collage .paper-sheet{display:flex;flex-direction:column;gap:8px;width:100%;min-height:236px;padding:24px 20px 16px;text-align:left;color:var(--ink);text-decoration:none;background:var(--fiber),#fdf8ea;border:1px solid #d6c8a8;border-radius:3px 14px 4px 10px;box-shadow:var(--layer);transition:translate .2s,box-shadow .2s;font-weight:normal}
+.paper-sheet h3{font-size:19px}
+.paper-sheet .written-at{margin-top:auto}
+.collage main .papers .paper-sheet.new{height:236px;color:var(--ink);align-items:center;justify-content:center;border:2px dashed #a9a07f;background:#fdf8eab3;box-shadow:none;cursor:pointer;font-weight:bold}
+.paper-sheet.new b{font-size:40px;line-height:1;color:var(--pine)}
+.paper-sheet:is(:hover,:focus-visible){translate:0 -4px;box-shadow:0 0 0 3px #fff3c4,var(--layer)}
+.papers>.paper-slot{display:grid;gap:8px;width:100%;align-content:start}
+.collage .new-paper{width:min(600px,94vw);max-height:92dvh;overflow:auto}
+.new-paper .document-form{margin-top:12px}
+
+/* 좁은 화면에서는 그림 속 글자가 작으므로 아래에 이름을 따로 둔다. */
+.archive-names{display:none}
+@media(max-width:800px){.archive-names{display:flex;gap:10px;justify-content:center;padding:18px}}

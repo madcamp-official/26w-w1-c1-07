@@ -5,9 +5,10 @@ import { isGuestSql } from "@/lib/ai/limit";
 import { findCurrentUserId } from "@/lib/current-user";
 import { getPool, withTransaction } from "@/lib/db";
 import { hideLoginId } from "@/lib/login-id";
-import { TERMS_VERSION, type Provider } from "@/lib/login-rules";
+import type { Provider } from "@/lib/login-rules";
 import { createNickname } from "@/lib/nicknames";
 import { createToken, endSession, hashToken, setSafeCookie, startSession } from "@/lib/sessions";
+import { TERMS_VERSION } from "@/lib/terms";
 
 const SIGNUP_COOKIE = "choroc_signup";
 const SIGNUP_SECONDS = 60 * 15;
