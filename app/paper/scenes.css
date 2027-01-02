@@ -159,10 +159,27 @@
 .forest .sky span{padding:4px 16px;border-radius:999px;background:#ffffff8c;color:#1d3b48}
 .forest .sky i{position:absolute;top:22%;left:12%;width:110px;height:30px;border-radius:40px;background:#ffffffb8;box-shadow:28px -14px 0 -3px #ffffffb8,54px 4px 0 -6px #ffffffb8}
 .forest .sky i+i{left:auto;right:16%;top:38%;scale:.75}
-.collage .forest .spot{position:absolute;left:0;top:0;min-height:0;padding:1px 12px;border:0;border-radius:999px;box-shadow:none;background:#fffdf475;color:#2a3a24;font-weight:normal;font-size:15px;white-space:nowrap;rotate:none!important;translate:none!important;transition:background-color .2s,box-shadow .2s;visibility:hidden}
-.collage .forest .spot:is([data-hot],:hover,:focus-visible,.mine,[aria-pressed=true]){background:#fffbe3;font-weight:bold}
-.collage .forest .spot:is([data-hot],:hover,:focus-visible){box-shadow:0 0 0 2px #fff3c4,0 0 16px #ffcf52;opacity:1!important}
-.collage .forest .wood-name{font-style:normal;background:#eef3e28f}
+/* 나무의 이름. 칸 없이 글자 둘레에 은은한 빛을 두르고, 계절과 시간대마다 땅과 나뭇잎 위에서 잘 보이는 색을 쓴다.
+   will-change가 없으면 움직일 때마다 빛을 다시 그려 화면이 느려진다. */
+:root{--name:#fffdf2;--name-glow:#9c3a5f}
+:root[data-light="0"][data-season="0"]{--name-glow:#9c3a5f}
+:root[data-light="0"][data-season="1"]{--name-glow:#1f4d2b}
+:root[data-light="0"][data-season="2"]{--name-glow:#7d3312}
+:root[data-light="0"][data-season="3"]{--name-glow:#274b70}
+:root[data-light="1"]{--name:#fff1c9}
+:root[data-light="1"][data-season="0"]{--name-glow:#6d2b4c}
+:root[data-light="1"][data-season="1"]{--name-glow:#2c3f1c}
+:root[data-light="1"][data-season="2"]{--name-glow:#5a2410}
+:root[data-light="1"][data-season="3"]{--name-glow:#33375f}
+:root[data-light="2"]{--name:#ffefb8}
+:root[data-light="2"][data-season="0"]{--name-glow:#8a4a86}
+:root[data-light="2"][data-season="1"]{--name-glow:#2f7a52}
+:root[data-light="2"][data-season="2"]{--name-glow:#a0602a}
+:root[data-light="2"][data-season="3"]{--name-glow:#3d5fa8}
+.collage .forest .spot{position:absolute;left:0;top:0;min-height:0;padding:0 5px;border:0;box-shadow:none;background:none;color:var(--name);font-weight:bold;font-size:17px;line-height:1.35;white-space:nowrap;text-shadow:0 0 2px var(--name-glow),0 0 4px var(--name-glow),0 0 7px var(--name-glow),0 0 12px var(--name-glow);transform-origin:50% 0;will-change:transform;rotate:none!important;translate:none!important;visibility:hidden}
+.collage .forest .spot:is(.mine,[data-spot=me]){color:#ffec8f}
+.collage .forest .wood-name{font-style:normal;font-size:19px}
+.collage .forest .spot:is([data-hot],:hover,:focus-visible,[aria-pressed=true]){color:#ffd84a;z-index:1100!important;filter:drop-shadow(0 0 6px #ffcf52)}
 .forest-message{position:absolute;z-index:1200;left:50%;bottom:14px;translate:-50% 0;white-space:nowrap}
 .forest[data-leave],.pair[data-leave]{pointer-events:none;animation:comeClose .75s cubic-bezier(.6,0,.9,.6) forwards}
 .flat-forest{position:absolute;inset:22% 3% 3%;display:flex;flex-wrap:wrap;justify-content:center;align-content:start;gap:10px;overflow:auto;list-style:none;text-align:center}
@@ -228,7 +245,7 @@
 .forest:not(.corner):after,.pair:after,.ways>section>div:is(.two-trees,.many-trees):after{content:"";position:absolute;inset:0;background:var(--fiber);pointer-events:none}
 .collage .forest .sky,:root[data-light="2"] .collage .forest .sky{background:transparent}
 .collage .forest .sky:is(:hover,:focus-visible){background:linear-gradient(#fff3c457,transparent)}
-.forest .sky span,.collage .forest .spot,.collage .forest .spot.wood-name{opacity:1!important;color:#293925;background:var(--fiber),#fff8e5;border-radius:6px 9px 5px 7px;box-shadow:0 2px 3px #34261340}
+.forest .sky span{opacity:1!important;color:#293925;background:var(--fiber),#fff8e5;border-radius:6px 9px 5px 7px;box-shadow:0 2px 3px #34261340}
 .forest .sky:is(:hover,:focus-visible) span{box-shadow:0 0 0 2px #fff3c4,0 0 18px #ffcf52}
 .forest .sky i{opacity:.38}
 .pair-sign{padding-top:19px;background:repeating-linear-gradient(90deg,#8c6b43 0 1px,transparent 1px 9px) top/100% 8px no-repeat,var(--fiber),#fff0cf}
