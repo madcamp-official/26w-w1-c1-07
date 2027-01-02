@@ -63,7 +63,7 @@ if ! grep -qE "\"fqdn\" *: *\"$name\.madcamp-kaist\.org\"" <<<"$body"; then
 fi
 
 echo "3/4 비밀키를 서버로 옮기기"
-# 로그인 비밀값, DB 주소, AI 모델과 하루 한도는 서버의 것을 그대로 쓴다.
+# 로그인 비밀값, DB 주소, AI 모델은 서버의 것을 그대로 쓴다.
 # 모델을 정한 적이 없으면 모두 Sol로 시작한다.
 names='OPENAI_API_KEY|KAKAO_REST_API_KEY|KAKAO_CLIENT_SECRET|NEXT_PUBLIC_FIREBASE_API_KEY|NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN|NEXT_PUBLIC_FIREBASE_PROJECT_ID'
 {

@@ -1,6 +1,5 @@
 import { logError } from "@/lib/log";
 import { startAnalysis } from "@/lib/analysis";
-import { checkSpending } from "@/lib/ai/budget";
 import { LimitError, withGuestTurns } from "@/lib/ai/limit";
 import { getCurrentUserId } from "@/lib/current-user";
 import { createDiary } from "@/lib/diaries";
@@ -22,9 +21,9 @@ export async function POST(request: Request) {
       createDiary(userId, checked.content),
     );
     // 분석을 시작하지 못해도 일기는 이미 저장됐으므로 성공으로 답한다.
-    await checkSpending(userId)
-      .then(() => startAnalysis(userId, diary.id))
-      .catch((error) => logError("분석 시작 실패", error));
+    await startAnalysis(userId, diary.id).catch((error) =>
+      logError("분석 시작 실패", error),
+    );
     return Response.json({ diary }, { status: 201 });
   } catch (error) {
     if (error instanceof LimitError) return errorResponse(error.message, 429);

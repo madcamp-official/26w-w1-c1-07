@@ -1,9 +1,5 @@
 import "server-only";
-import { checkSpending, hasBudget } from "@/lib/ai/budget";
-import { LimitError, isGuestSql } from "@/lib/ai/guest";
 import { getPool } from "@/lib/db";
-
-export { LimitError, isGuestSql };
 
 // 게스트 한 사람이 시작부터 나갈 때까지 쓸 수 있는 횟수. 날짜가 바뀌거나 지워도 다시 채우지 않는다.
 export const GUEST_LIMITS = {
@@ -18,16 +14,21 @@ type Kind = keyof typeof GUEST_LIMITS;
 // 활동의 특성을 정하는 작은 작업은 따로 센다.
 const GUEST_CLASSIFY = 20;
 
+// 가입은 했지만 로그인 수단이 없는 사람. user는 users 표의 이름이다.
+export const isGuestSql = (user: string) =>
+  `(${user}.agreed_at IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM user_logins login WHERE login.user_id = ${user}.id))`;
+
+export class LimitError extends Error {}
+
 // 게스트의 횟수를 먼저 빼고 일을 시작한다. 시작하지 못했으면 돌려준다.
-// 로그인한 사람은 횟수를 제한하지 않고, 서비스 전체의 하루 한도만 함께 지킨다.
+// 로그인한 사람은 제한하지 않는다.
 export async function withGuestTurns<T>(
   userId: string,
   kind: Kind,
   turns: number,
   start: () => Promise<T>,
 ) {
-  // 일기는 AI를 쓸 수 없는 날에도 저장할 수 있어야 한다.
-  if (kind !== "diary") await checkSpending(userId);
   const taken = await takeTurns(userId, kind, turns);
   let started = false;
   try {
@@ -65,7 +66,6 @@ async function takeTurns(userId: string, kind: Kind, turns: number): Promise<boo
 }
 
 export async function canClassify(userId: string) {
-  if (!(await hasBudget(userId))) return false;
   const result = await getPool().query<{ allowed: boolean }>(
     `SELECT NOT ${isGuestSql("u")} OR (
               SELECT count(*) FROM ai_runs r WHERE r.user_id = u.id AND r.step = 'classify'

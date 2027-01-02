@@ -14,18 +14,3 @@ export function modelOf(env: ModelEnv) {
   const fallback = env === "AI_DIARY_MODEL" ? process.env.AI_ANALYZE_MODEL : undefined;
   return process.env[env] || fallback || "";
 }
-
-// 100만 토큰의 가격(달러). 입력, 출력 순서. https://developers.openai.com/api/docs/pricing
-const PRICES: Record<string, [number, number]> = {
-  "gpt-6-luna": [0.1, 0.5],
-  "gpt-6.1-terra": [1, 5],
-  "gpt-6.2-sol": [2, 10],
-  "gpt-6.3-astra": [8, 40],
-};
-// 모르는 모델은 비싼 쪽으로 계산해, 한도를 넘겨 쓰지 않게 한다.
-const UNKNOWN = PRICES["gpt-6.3-astra"];
-
-export function costOf(model: string, inputTokens: number, outputTokens: number) {
-  const [input, output] = PRICES[model] ?? UNKNOWN;
-  return (inputTokens * input + outputTokens * output) / 1_000_000;
-}
