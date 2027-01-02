@@ -1,0 +1,213 @@
+/* 새로 만든 화면의 임시 모양. 디자인은 나중에 한꺼번에 적용한다. */
+select {
+  padding: 8px 12px;
+  border: 1px solid #b9c5a7;
+  border-radius: 8px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+main input[type="radio"],
+main input[type="file"] {
+  width: auto;
+}
+
+main input[type="radio"] {
+  padding: 0;
+}
+
+fieldset {
+  display: grid;
+  gap: 12px;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+.stack > label,
+.stack > fieldset > label {
+  display: grid;
+  gap: 4px;
+}
+
+.card {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.row > label {
+  display: grid;
+  gap: 4px;
+  min-width: 120px;
+}
+
+.row > label.inline,
+.stack > fieldset > label.inline,
+label.inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tabs a {
+  padding: 6px 16px;
+  border: 1px solid #b9c5a7;
+  border-radius: 999px;
+  color: inherit;
+  background: #fff;
+  text-decoration: none;
+}
+
+.tabs a[aria-current] {
+  border-color: #47703a;
+  color: #fff;
+  background: #47703a;
+}
+
+.between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 책장 */
+.shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  padding: 24px 16px 0;
+  border-bottom: 12px solid #b08a5b;
+  border-radius: 4px;
+}
+
+.shelf a {
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+  width: 60px;
+  height: 130px;
+  padding: 12px 4px;
+  border-radius: 4px 4px 0 0;
+  color: #fff;
+  background: #47703a;
+  text-decoration: none;
+}
+
+.shelf a:nth-child(3n + 2) {
+  background: #7a5c2e;
+}
+
+.shelf a:nth-child(3n) {
+  background: #2f6660;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+
+.calendar > * {
+  min-height: 44px;
+  padding: 8px 4px;
+  border-radius: 8px;
+  color: #66705a;
+}
+
+.calendar .head {
+  min-height: 0;
+}
+
+.calendar a {
+  color: #2f4f25;
+  background: #cfe3bd;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.calendar [aria-current] {
+  color: #fff;
+  background: #47703a;
+}
+
+.calendar .today {
+  outline: 2px solid #47703a;
+}
+
+/* 나무 */
+.tree-stage {
+  display: grid;
+  justify-items: center;
+}
+
+.radar-chart {
+  display: block;
+  width: 320px;
+  height: 300px;
+}
+
+.bar {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dfe5d4;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  background: #47703a;
+}
+
+.trait-trees {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.trait-trees li {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  gap: 4px;
+  padding: 16px 12px;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.trait-trees svg.tree {
+  width: 120px;
+  height: 136px;
+}
+

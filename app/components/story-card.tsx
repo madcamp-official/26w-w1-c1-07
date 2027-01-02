@@ -1,6 +1,5 @@
 "use client";
 
-import { Icon } from "./ui-icon";
 import { useState } from "react";
 import { useSend } from "@/app/components/use-send";
 import { MAX_FIELD_LENGTH, type StoryProposal } from "@/lib/activity-rules";
@@ -8,15 +7,12 @@ import { api } from "@/lib/api-client";
 
 export function StoryCard({ id, proposal }: { id: string; proposal: StoryProposal }) {
   const [value, setValue] = useState(proposal.value);
-  const [open, setOpen] = useState(false);
+  // 근거를 찾지 못했으면 놓치지 않도록 처음부터 펼친다.
+  const [open, setOpen] = useState(proposal.source === null);
   const { busy, error, run } = useSend();
 
   return (
     <section className="proposal" aria-label={`이야기 소재 제안: ${proposal.type}`}>
-      <div className="meta">
-        <Icon name="bookmark" /> 이야기 소재 제안
-        {!open && proposal.source === null && <span className="check">확인 필요 · 고치기에서 근거를 확인하세요</span>}
-      </div>
       {open ? (
         <label>
           <span>
@@ -49,7 +45,7 @@ export function StoryCard({ id, proposal }: { id: string; proposal: StoryProposa
         >
           수집하지 않기
         </button>
-        <button type="button" className="quiet" aria-expanded={open} disabled={busy} onClick={() => setOpen(!open)}>
+        <button type="button" className="quiet" disabled={busy} onClick={() => setOpen(!open)}>
           {open ? "접기" : "고치기"}
         </button>
         <button

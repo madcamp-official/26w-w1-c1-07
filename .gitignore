@@ -54,3 +54,10 @@ DerivedDataCache/
 
 # Godot
 .godot/
+
+# Next.js가 자동으로 만드는 파일
+next-env.d.ts
+*.tsbuildinfo
+
+# 디자인을 맡길 때 전달하는 파일 묶음
+/handoff/

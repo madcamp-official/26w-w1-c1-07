@@ -1,0 +1,45 @@
+{
+  "name": "choroc",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:migrate": "node --env-file=.env.local scripts/migrate.mjs",
+    "db:setup": "node --env-file=.env.local scripts/migrate.mjs --seed",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@expo-google-fonts/nanum-gothic": "^0.4.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "cfb": "^1.2.2",
+    "docx": "^9.24.0",
+    "fflate": "^0.8.4",
+    "firebase": "^13.5.1",
+    "jose": "^6.3.1",
+    "next": "16.5.3",
+    "openai": "^7.83.0",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

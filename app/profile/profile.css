@@ -1,0 +1,36 @@
+/* 내 정보 화면의 임시 모양 */
+.profile-form,
+.profile-form fieldset {
+  display: grid;
+  gap: 16px;
+}
+
+.profile-form fieldset {
+  padding: 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.profile-form legend {
+  float: left;
+  font-weight: 700;
+}
+
+.profile-form label {
+  display: grid;
+  gap: 4px;
+}
+
+.profile-entry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #dfe5d4;
+}
+
+.profile-entry .actions {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
