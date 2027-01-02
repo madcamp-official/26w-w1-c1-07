@@ -1,0 +1,1389 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="4550" viewBox="0 0 2200 4550" font-family="Apple SD Gothic Neo, Pretendard, Noto Sans KR, Malgun Gothic, sans-serif">
+  <title>choroc · 전체 화면 개요도</title>
+  <defs>
+    <marker id="end" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#e75d13" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="2200" height="4550" fill="#ffffff" stroke="none" stroke-width="1" rx="0" />
+  <text x="64" y="65" font-size="40" font-weight="800" text-anchor="start" fill="#20282d">전체 화면 개요도</text>
+  <text x="2136" y="61" font-size="25" font-weight="750" text-anchor="end" fill="#4b575b">choroc    /    화면 설계서</text>
+  <rect x="64" y="94" width="31" height="20" fill="#edf0f0" stroke="#e75d13" stroke-width="3" rx="0" />
+  <text x="109" y="111" font-size="18" font-weight="600" text-anchor="start" fill="#20282d">선택 영역</text>
+  <path d="M229 105h55" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="307" y="111" font-size="18" font-weight="600" text-anchor="start" fill="#20282d">이동 또는 화면 변화</text>
+  <text x="548" y="111" font-size="18" font-weight="500" text-anchor="start" fill="#687278">두 자리 숫자는 연결되는 화면 번호입니다. 같은 주소에서 열리는 창과 탭도 구분했습니다.</text>
+  <rect x="64" y="146" width="2072" height="39" fill="#edf1ef" stroke="none" stroke-width="1" rx="0" />
+  <text x="80" y="173" font-size="21" font-weight="800" text-anchor="start" fill="#355747">A     시작과 가입</text>
+  <text x="64" y="221" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">01.  로그인</text>
+  <g transform="translate(64 238) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="220" y="40" font-size="27" font-weight="800" text-anchor="middle" fill="#20282d">choroc</text>
+    <rect x="82" y="65" width="276" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="86.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">카카오 로그인</text>
+    <rect x="82" y="109" width="160" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="162" y="130.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">전화번호</text>
+    <rect x="250" y="109" width="108" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="304" y="130.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">인증번호 받기</text>
+    <rect x="82" y="149" width="160" height="24" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="162" y="166.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">문자 인증번호</text>
+    <rect x="250" y="149" width="108" height="24" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="304" y="166.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">확인</text>
+    <rect x="82" y="179" width="276" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="198.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">게스트로 시작하기</text>
+    <text x="220" y="246" font-size="14" font-weight="650" text-anchor="middle" fill="#395e50">이용약관 38     ·     개인정보 처리방침 39</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="64" y="524" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/login</text>
+  <text x="64" y="549" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">첫 인증·게스트는 02, 기존 계정은 05로 간다. 38과 39는 공개 문서다.</text>
+  <text x="608" y="221" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">02.  가입 · 필수 동의</text>
+  <g transform="translate(608 238) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="220" y="28" font-size="20" font-weight="750" text-anchor="middle" fill="#20282d">약관 동의</text>
+    <rect x="44" y="40" width="352" height="28" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="54" y="59" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">게스트 이용 안내  (게스트만)</text>
+    <rect x="44" y="74" width="352" height="28" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="54" y="93" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">□   만 14세 이상</text>
+    <rect x="44" y="108" width="352" height="28" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="54" y="127" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">□   서비스 이용약관</text>
+    <rect x="44" y="142" width="352" height="28" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="54" y="161" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">□   개인정보 수집과 이용</text>
+    <rect x="44" y="176" width="352" height="28" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="54" y="195" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">□   AI 분석을 위한 국외 이전</text>
+    <rect x="329" y="41" width="61" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="359.5" y="57.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">보기</text>
+    <rect x="329" y="109" width="61" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="359.5" y="125.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">보기</text>
+    <rect x="329" y="143" width="61" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="359.5" y="159.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">보기</text>
+    <rect x="329" y="177" width="61" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="359.5" y="193.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">보기</text>
+    <rect x="44" y="215" width="352" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="236.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">동의하고 시작하기</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="608" y="524" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/signup · /signup?guest</text>
+  <text x="608" y="549" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">나이 외 3개 동의 항목과 게스트 안내는 ‘보기’로 상세 창을 연다.</text>
+  <text x="1152" y="221" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">03.  첫 등록 · 파일에서 활동 찾기</text>
+  <g transform="translate(1152 238) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">파일에서 활동 찾기</text>
+    <rect x="26" y="77" width="388" height="78" fill="#edf0f0" stroke="#e75d13" stroke-width="3" rx="0" />
+    <text x="220" y="112" font-size="18" font-weight="700" text-anchor="middle" fill="#20282d">파일을 놓거나 선택</text>
+    <text x="220" y="137" font-size="14" font-weight="500" text-anchor="middle" fill="#20282d">워드 · 한글 · PDF · 사진  /  최대 8 MB</text>
+    <rect x="240" y="168" width="174" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="327" y="187.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">활동을 직접 입력</text>
+    <rect x="26" y="211" width="388" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="232.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">건너뛰고 일기 쓰기</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1152" y="524" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/upload · /upload?welcome</text>
+  <text x="1152" y="549" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">등록을 건너뛰면 06으로 간다. 분석 제안은 08에서 확인한다.</text>
+  <text x="1696" y="221" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">04.  활동 직접 추가</text>
+  <g transform="translate(1696 238) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">활동 직접 추가</text>
+    <rect x="26" y="73" width="388" height="22" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="36" y="89" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">활동 이름</text>
+    <rect x="26" y="101" width="388" height="22" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="36" y="117" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">시작일   ~   종료일                     □ 진행 중</text>
+    <rect x="26" y="129" width="388" height="22" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="36" y="145" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">역할 · 상황 · 이유 · 한 일 · 어려움</text>
+    <rect x="26" y="157" width="388" height="22" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="36" y="173" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">결과 · 수상 · 배운 점 · 기술</text>
+    <rect x="26" y="185" width="388" height="22" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="36" y="201" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">종류     ▾    자동으로 정하기</text>
+    <rect x="27" y="215" width="106" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="80" y="236.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">취소</text>
+    <rect x="269" y="215" width="145" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="341.5" y="236.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">저장</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1696" y="524" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/activities/new</text>
+  <text x="1696" y="549" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">이름만 입력해도 저장할 수 있다. 저장 후 09로 이동한다.</text>
+  <circle cx="422" cy="430" r="5" fill="#e75d13" />
+  <path d="M422 430H604" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="556" y="418" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">첫 방문</text>
+  <circle cx="1004" cy="469" r="5" fill="#e75d13" />
+  <path d="M1004 469H1148" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1100" y="457" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">동의</text>
+  <circle cx="1566" cy="421" r="5" fill="#e75d13" />
+  <path d="M1566 421H1692" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1644" y="409" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">직접 입력</text>
+  <path d="M422 319h22v111M422 405h22" fill="none" stroke="#e75d13" stroke-width="2" />
+  <rect x="64" y="586" width="2072" height="39" fill="#edf1ef" stroke="none" stroke-width="1" rx="0" />
+  <text x="80" y="613" font-size="21" font-weight="800" text-anchor="start" fill="#355747">B     내 방과 책장</text>
+  <text x="64" y="661" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">05.  내 방</text>
+  <g transform="translate(64 678) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <rect x="15" y="42" width="200" height="146" fill="#eff4f5" stroke="#687278" stroke-width="1" rx="0" />
+    <path d="M115 42V188M15 109H215" fill="none" stroke="#687278" stroke-width="2" />
+    <rect x="237" y="42" width="188" height="146" fill="#e4e0d7" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="244" y="50" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="257.5" y="52" width="10" height="34" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="271" y="54" width="10" height="32" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="284.5" y="56" width="10" height="30" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="298" y="50" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="311.5" y="52" width="10" height="34" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="325" y="54" width="10" height="32" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="338.5" y="56" width="10" height="30" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="352" y="50" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="365.5" y="52" width="10" height="34" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="379" y="54" width="10" height="32" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="392.5" y="56" width="10" height="30" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="406" y="50" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <path d="M237 90h188" fill="none" stroke="#687278" stroke-width="2" />
+    <rect x="244" y="97" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="257.5" y="99" width="10" height="34" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="271" y="101" width="10" height="32" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="284.5" y="103" width="10" height="30" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="298" y="97" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="311.5" y="99" width="10" height="34" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="325" y="101" width="10" height="32" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="338.5" y="103" width="10" height="30" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="352" y="97" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="365.5" y="99" width="10" height="34" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="379" y="101" width="10" height="32" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="392.5" y="103" width="10" height="30" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="406" y="97" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <path d="M237 137h188" fill="none" stroke="#687278" stroke-width="2" />
+    <rect x="244" y="144" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="257.5" y="146" width="10" height="34" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="271" y="148" width="10" height="32" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="284.5" y="150" width="10" height="30" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="298" y="144" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="311.5" y="146" width="10" height="34" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="325" y="148" width="10" height="32" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="338.5" y="150" width="10" height="30" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="352" y="144" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="365.5" y="146" width="10" height="34" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="379" y="148" width="10" height="32" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <rect x="392.5" y="150" width="10" height="30" fill="#9fafa4" stroke="none" stroke-width="1" rx="0" />
+    <rect x="406" y="144" width="10" height="36" fill="#b8ad99" stroke="none" stroke-width="1" rx="0" />
+    <path d="M237 184h188" fill="none" stroke="#687278" stroke-width="2" />
+    <rect x="0" y="188" width="440" height="72" fill="#eee8dc" stroke="#687278" stroke-width="1" rx="0" />
+    <g transform="translate(94 193) scale(1.02)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(94 193) scale(1.02)">
+      <path d="M-28 0H28L19 33H-19Z" fill="#e2d9cc" stroke="#77695c" stroke-width="1.5" />
+      <rect x="-31" y="-2" width="62" height="8" fill="#b9aa97" stroke="#687278" stroke-width="1" rx="0" />
+    </g>
+    <rect x="170" y="203" width="101" height="39" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220.5" y="227.6" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">일기장</text>
+    <rect x="294" y="203" width="114" height="39" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="351" y="227.6" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">서류 봉투</text>
+    <rect x="15" y="42" width="200" height="146" fill="none" stroke="#e75d13" stroke-width="2" rx="0" />
+    <rect x="237" y="42" width="188" height="146" fill="none" stroke="#e75d13" stroke-width="2" rx="0" />
+    <rect x="42" y="74" width="104" height="156" fill="none" stroke="#e75d13" stroke-width="2" rx="0" />
+    <rect x="294" y="203" width="114" height="39" fill="none" stroke="#e75d13" stroke-width="2" rx="0" />
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="64" y="964" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/</text>
+  <text x="64" y="989" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">화분 17 · 창문 21 · 책장 07 · 서류 봉투 → 14 서가</text>
+  <text x="608" y="661" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">06.  일기 쓰기</text>
+  <g transform="translate(608 678) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="78" y="63" font-size="16" font-weight="700" text-anchor="middle" fill="#20282d">내 방 · 책상</text>
+    <rect x="312" y="41" width="110" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="367" y="60.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">일기장 덮기</text>
+    <rect x="14" y="82" width="412" height="163" fill="#fbfaf5" stroke="#4b575b" stroke-width="3" rx="5" />
+    <path d="M220 82V245" fill="none" stroke="#919a99" stroke-width="3" />
+    <rect x="26" y="96" width="179" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="115.5" y="117.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">쓰는 법과 예시</text>
+    <rect x="26" y="141" width="179" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="115.5" y="162.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">이번 달 기록</text>
+    <rect x="26" y="188" width="179" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="115.5" y="207.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">미수집 제안  08</text>
+    <text x="321" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="#20282d">오늘은 어떤 하루였나요?</text>
+    <rect x="235" y="117" width="173" height="26" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="321.5" y="134.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">작성 힌트 6개</text>
+    <rect x="236" y="157" width="167" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="236" y="173" width="167" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="236" y="189" width="111.89" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="288" y="204" width="120" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="348" y="225.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">일기 저장</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="608" y="964" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/?write=1</text>
+  <text x="608" y="989" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">방 위에서 펼친다. 덮기 또는 Esc로 닫아도 초안이 남는다.</text>
+  <text x="1152" y="661" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">07.  책장 · 월별 일기</text>
+  <g transform="translate(1152 678) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <rect x="9" y="44" width="90" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="54" y="63.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">‹   연도   ›</text>
+    <rect x="108" y="39" width="24" height="39" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="120" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">1</text>
+    <rect x="134.5" y="39" width="24" height="39" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="146.5" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">2</text>
+    <rect x="161" y="39" width="24" height="39" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="173" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">3</text>
+    <rect x="187.5" y="39" width="24" height="39" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="199.5" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">4</text>
+    <rect x="214" y="39" width="24" height="39" fill="#87aa7b" stroke="#e75d13" stroke-width="3" rx="0" />
+    <text x="226" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">5</text>
+    <rect x="240.5" y="39" width="24" height="39" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="252.5" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">6</text>
+    <rect x="267" y="39" width="24" height="39" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="279" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">7</text>
+    <rect x="293.5" y="39" width="24" height="39" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="305.5" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">8</text>
+    <rect x="320" y="39" width="24" height="39" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="332" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">9</text>
+    <rect x="346.5" y="39" width="24" height="39" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="358.5" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">10</text>
+    <rect x="373" y="39" width="24" height="39" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="385" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">11</text>
+    <rect x="399.5" y="39" width="24" height="39" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="411.5" y="64" font-size="13" font-weight="500" text-anchor="middle" fill="#20282d">12</text>
+    <rect x="14" y="82" width="412" height="163" fill="#fbfaf5" stroke="#4b575b" stroke-width="3" rx="5" />
+    <path d="M220 82V245" fill="none" stroke="#919a99" stroke-width="3" />
+    <text x="114" y="110" font-size="16" font-weight="700" text-anchor="middle" fill="#20282d">‹   선택한 날짜   ›</text>
+    <rect x="29" y="128" width="169" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="29" y="144" width="169" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="29" y="160" width="169" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="29" y="176" width="113.23" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="27" y="204" width="81" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="67.5" y="225.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">수정</text>
+    <rect x="117" y="204" width="84" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="159" y="225.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">삭제</text>
+    <rect x="235" y="94" width="175" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="322.5" y="113.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">찾은 활동</text>
+    <rect x="235" y="135" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="260" y="135" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="285" y="135" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="310" y="135" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="335" y="135" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="360" y="135" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="385" y="135" width="22" height="13" fill="#87aa7b" stroke="none" stroke-width="3" rx="0" />
+    <rect x="235" y="151" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="260" y="151" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="285" y="151" width="22" height="13" fill="#87aa7b" stroke="none" stroke-width="3" rx="0" />
+    <rect x="310" y="151" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="335" y="151" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="360" y="151" width="22" height="13" fill="#87aa7b" stroke="#e75d13" stroke-width="3" rx="0" />
+    <rect x="385" y="151" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="235" y="167" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="260" y="167" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="285" y="167" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="310" y="167" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="335" y="167" width="22" height="13" fill="#87aa7b" stroke="none" stroke-width="3" rx="0" />
+    <rect x="360" y="167" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="385" y="167" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="235" y="183" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="260" y="183" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="285" y="183" width="22" height="13" fill="#87aa7b" stroke="none" stroke-width="3" rx="0" />
+    <rect x="310" y="183" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="335" y="183" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="360" y="183" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="385" y="183" width="22" height="13" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <text x="320" y="221" font-size="15" font-weight="500" text-anchor="middle" fill="#20282d">사진 · 파일 첨부</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1152" y="964" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/diaries</text>
+  <text x="1152" y="989" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">날짜와 이전·다음으로 일기를 고른다. 미래 월은 선택할 수 없다.</text>
+  <text x="1696" y="661" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">08.  분석 결과 · 수집</text>
+  <g transform="translate(1696 678) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">찾은 활동</text>
+    <rect x="25" y="78" width="390" height="162" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="46" y="106" font-size="16" font-weight="700" text-anchor="start" fill="#20282d">활동 이름 · 기간</text>
+    <rect x="46" y="126" width="330" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="46" y="142" width="330" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="46" y="158" width="221.10000000000002" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="42" y="189" width="124" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="104" y="210.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">수집하지 않기</text>
+    <rect x="178" y="190" width="92" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="224" y="209.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">고치기</text>
+    <rect x="282" y="189" width="116" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="340" y="210.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">수집하기</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1696" y="964" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/?write=1 · /diaries · /diary/[id] · /upload</text>
+  <text x="1696" y="989" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">수집한 활동은 09에 추가한다. 보류한 제안은 06에서 다시 본다.</text>
+  <circle cx="335" cy="899" r="5" fill="#e75d13" />
+  <path d="M335 899h12V929H604" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="556" y="914" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">일기장</text>
+  <circle cx="1016" cy="898" r="5" fill="#e75d13" />
+  <path d="M1016 898H1148" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1100" y="886" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">저장</text>
+  <circle cx="1562" cy="787" r="5" fill="#e75d13" />
+  <path d="M1562 787H1692" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1644" y="775" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">제안 확인</text>
+  <rect x="64" y="1026" width="2072" height="39" fill="#edf1ef" stroke="none" stroke-width="1" rx="0" />
+  <text x="80" y="1053" font-size="21" font-weight="800" text-anchor="start" fill="#355747">C     활동의 조회와 수정</text>
+  <text x="64" y="1101" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">09.  모은 활동</text>
+  <g transform="translate(64 1118) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">모은 활동</text>
+    <path d="M220 203V101M220 187L101 140M220 187L341 140M220 151L147 93M220 151L293 93" fill="none" stroke="#8a7861" stroke-width="6" />
+    <g transform="translate(100 139) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(135 154) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(168 167) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(146 92) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(181 121) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(220 93) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(220 126) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(292 94) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(266 118) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(340 140) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#e75d13" stroke-width="4" />
+    </g>
+    <g transform="translate(295 159) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(264 169) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <rect x="15" y="212" width="130" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="80" y="233.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">직접 추가  04</text>
+    <rect x="154" y="212" width="132" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="220" y="233.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">파일  03</text>
+    <rect x="295" y="213" width="130" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="360" y="232.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">활동 찾기  12</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="64" y="1404" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/activities</text>
+  <text x="64" y="1429" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">한 활동당 잎 하나. 가지 5개에 분류하고 아래에서 검색한다.</text>
+  <text x="608" y="1101" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">10.  잎 상세</text>
+  <g transform="translate(608 1118) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <path d="M220 203V101M220 187L101 140M220 187L341 140M220 151L147 93M220 151L293 93" fill="none" stroke="#8a7861" stroke-width="6" />
+    <g transform="translate(100 139) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(135 154) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(168 167) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(146 92) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(181 121) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(220 93) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(220 126) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(292 94) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(266 118) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(340 140) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#e75d13" stroke-width="4" />
+    </g>
+    <g transform="translate(295 159) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <g transform="translate(264 169) scale(1)">
+      <path d="M-18 0Q0 -22 18 0Q0 22 -18 0" fill="#87aa7b" stroke="#678962" stroke-width="1" />
+    </g>
+    <rect x="156" y="70" width="253" height="143" fill="#ffffff" stroke="#20282d" stroke-width="2" rx="0" />
+    <text x="176" y="99" font-size="18" font-weight="750" text-anchor="start" fill="#20282d">활동 이름</text>
+    <rect x="315" y="78" width="79" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="354.5" y="97.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">깃펜</text>
+    <text x="176" y="131" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">분류 · 기간 · 기술</text>
+    <rect x="176" y="150" width="202" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="176" y="166" width="202" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="176" y="182" width="135.34" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="608" y="1404" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/activities  ·  작은 탭</text>
+  <text x="608" y="1429" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">같은 화면에서 활동명과 기록을 열고 깃펜으로 수정한다.</text>
+  <text x="1152" y="1101" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">11.  활동 고치기</text>
+  <g transform="translate(1152 1118) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">활동 고치기</text>
+    <rect x="26" y="73" width="388" height="22" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="36" y="89" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">활동 이름</text>
+    <rect x="26" y="101" width="388" height="22" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="36" y="117" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">시작일   ~   종료일                     □ 진행 중</text>
+    <rect x="26" y="129" width="388" height="22" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="36" y="145" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">역할 · 상황 · 이유 · 한 일 · 어려움</text>
+    <rect x="26" y="157" width="388" height="22" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="36" y="173" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">결과 · 수상 · 배운 점 · 기술</text>
+    <rect x="26" y="185" width="388" height="22" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="36" y="201" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">종류     ▾    자동으로 정하기</text>
+    <rect x="27" y="215" width="106" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="80" y="236.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">취소</text>
+    <rect x="269" y="215" width="145" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="341.5" y="236.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">저장</text>
+    <rect x="147" y="216" width="106" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="200" y="235.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">삭제</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1152" y="1404" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/activities/[id]  ·  또는 편집 창</text>
+  <text x="1152" y="1429" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">기존 종류가 있으면 그 값을 표시하고 없으면 자동으로 정한다.</text>
+  <text x="1696" y="1101" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">12.  활동 검색 · 목록</text>
+  <g transform="translate(1696 1118) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">활동 찾기</text>
+    <rect x="23" y="76" width="394" height="29" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="33" y="95.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">검색어       /       종류       /       기술</text>
+    <rect x="23" y="111" width="394" height="29" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="33" y="130.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">시작 월      ~      종료 월</text>
+    <rect x="300" y="147" width="117" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="358.5" y="168.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">찾기</text>
+    <rect x="23" y="187" width="394" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="206.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">목록으로 보기   ›   활동 이름</text>
+    <rect x="24" y="230" width="252.59" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1696" y="1404" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/activities  ·  검색 조건</text>
+  <text x="1696" y="1429" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">검색 결과는 잎과 목록에 함께 반영한다. 제목을 눌러 수정한다.</text>
+  <circle cx="422" cy="1258" r="5" fill="#e75d13" />
+  <path d="M422 1258H604" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="556" y="1246" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">잎 선택</text>
+  <circle cx="1002" cy="1211" r="5" fill="#e75d13" />
+  <path d="M1002 1211H1148" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1100" y="1199" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">깃펜</text>
+  <circle cx="1719" cy="1320" r="5" fill="#e75d13" />
+  <path d="M1719 1320H1596" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1644" y="1308" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">제목 선택</text>
+  <rect x="64" y="1466" width="2072" height="39" fill="#edf1ef" stroke="none" stroke-width="1" rx="0" />
+  <text x="80" y="1493" font-size="21" font-weight="800" text-anchor="start" fill="#355747">D     전체 메뉴와 개별 화면</text>
+  <text x="64" y="1541" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">13.  전체 메뉴</text>
+  <g transform="translate(64 1558) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <rect x="0" y="32" width="440" height="228" fill="#dce0e0" stroke="none" stroke-width="1" rx="0" />
+    <rect x="36" y="48" width="368" height="195" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="220" y="78" font-size="18" font-weight="750" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="384" y="75" font-size="20" font-weight="500" text-anchor="middle" fill="#20282d">×</text>
+    <rect x="50" y="85" width="166" height="22" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="133" y="100.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">내 방</text>
+    <rect x="224" y="85" width="166" height="22" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="307" y="100.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">일기</text>
+    <rect x="50" y="111" width="166" height="22" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="133" y="126.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">책장</text>
+    <rect x="224" y="111" width="166" height="22" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="307" y="126.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">파일</text>
+    <rect x="50" y="137" width="166" height="22" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="133" y="152.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">활동</text>
+    <rect x="224" y="137" width="166" height="22" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="307" y="152.76" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">서가</text>
+    <rect x="50" y="163" width="166" height="22" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="133" y="178.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">나무</text>
+    <rect x="224" y="163" width="166" height="22" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="307" y="178.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">둘러보기</text>
+    <rect x="50" y="189" width="166" height="22" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="133" y="204.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">계획</text>
+    <rect x="224" y="189" width="166" height="22" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="307" y="204.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">내 정보</text>
+    <rect x="50" y="215" width="166" height="22" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="133" y="230.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">설정</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="64" y="1844" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">공통 메뉴 창</text>
+  <text x="64" y="1869" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">서가는 14로 이어진다. 1060px 이하에서는 전체 메뉴로 이동한다.</text>
+  <text x="608" y="1541" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">14.  서가</text>
+  <g transform="translate(608 1558) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <path d="M166 196V105C166 32 274 32 274 105V196Z" fill="#e9f1ec" stroke="#687278" stroke-width="2" />
+    <rect x="12" y="195" width="416" height="25" fill="#eee6d6" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="26" y="95" width="161" height="85" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="6" />
+    <rect x="34" y="103" width="145" height="69" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="106" y="143" font-size="16" font-weight="700" text-anchor="middle" fill="#20282d">활동 지원 31</text>
+    <rect x="99" y="180" width="16" height="12" fill="#4b575b" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="75" y="190" width="64" height="5" fill="#4b575b" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="281" y="124" width="94" height="54" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="263" y="143" width="127" height="44" fill="#decfb6" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="251" y="161" width="161" height="44" fill="#e8d8c1" stroke="#e75d13" stroke-width="3" rx="0" />
+    <text x="332" y="189" font-size="16" font-weight="700" text-anchor="middle" fill="#20282d">내 서류 15</text>
+    <text x="106" y="244" font-size="15" font-weight="500" text-anchor="middle" fill="#20282d">모니터</text>
+    <text x="330" y="244" font-size="15" font-weight="500" text-anchor="middle" fill="#20282d">서류꽂이</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="608" y="1844" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/documents</text>
+  <text x="608" y="1869" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">방의 서류 봉투에서 진입한다. 모니터는 31, 서류꽂이는 15를 연다.</text>
+  <text x="1152" y="1541" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">15.  내 서류</text>
+  <g transform="translate(1152 1558) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">내 서류</text>
+    <rect x="289" y="42" width="135" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="356.5" y="58.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">서가로 돌아가기 14</text>
+    <rect x="16" y="78" width="127" height="64" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="79.5" y="115.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">새로 만들기 33</text>
+    <rect x="155" y="78" width="269" height="64" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="289" y="102" font-size="15" font-weight="700" text-anchor="middle" fill="#20282d">만든 서류 · 상태</text>
+    <rect x="167" y="111" width="243" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="288.5" y="127.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">서류 제목 35    /    삭제</text>
+    <rect x="16" y="153" width="408" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="172.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">여러 기업의 서류 한꺼번에 만들기 34</text>
+    <rect x="16" y="191" width="408" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="210.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">가지고 있는 양식 채우기 36</text>
+    <text x="220" y="246" font-size="14" font-weight="500" text-anchor="middle" fill="#20282d">비슷한 활동 안내   ·   활동 제목 11</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1152" y="1844" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/documents/papers</text>
+  <text x="1152" y="1869" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">새 서류는 33, 목록의 서류는 35로 간다. 비슷한 활동은 11로 연결된다.</text>
+  <text x="1696" y="1541" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">16.  일기 한 편</text>
+  <g transform="translate(1696 1558) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">일기</text>
+    <text x="91" y="95" font-size="15" font-weight="700" text-anchor="middle" fill="#20282d">작성 일시</text>
+    <rect x="39" y="112" width="358" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="39" y="128" width="358" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="39" y="144" width="239.86" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="39" y="169" width="88" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="83" y="190.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">수정</text>
+    <rect x="135" y="169" width="88" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="179" y="190.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">삭제</text>
+    <rect x="235" y="170" width="164" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="317" y="189.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">분석 결과  08</text>
+    <text x="80" y="232" font-size="15" font-weight="500" text-anchor="middle" fill="#20282d">첨부 파일</text>
+    <rect x="236" y="213" width="163" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="317.5" y="234.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">책장으로 가기</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1696" y="1844" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/diary/[id]</text>
+  <text x="1696" y="1869" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">20의 일기 항목에서 진입한다. 책장으로 돌아갈 수 있다.</text>
+  <circle cx="454" cy="1706" r="5" fill="#e75d13" />
+  <path d="M454 1706H604" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="556" y="1694" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">서가</text>
+  <circle cx="1020" cy="1749" r="5" fill="#e75d13" />
+  <path d="M1020 1749H1148" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1100" y="1737" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">서류꽂이</text>
+  <rect x="64" y="1906" width="2072" height="39" fill="#edf1ef" stroke="none" stroke-width="1" rx="0" />
+  <text x="80" y="1933" font-size="21" font-weight="800" text-anchor="start" fill="#355747">E     나무와 기록</text>
+  <text x="64" y="1981" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">17.  나의 나무</text>
+  <g transform="translate(64 1998) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <rect x="10" y="51" width="133" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="76.5" y="70.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">활동 모아보기 09</text>
+    <rect x="303" y="51" width="127" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="366.5" y="70.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">둘러보기  21</text>
+    <g transform="translate(220 155) scale(0.8)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(220 155) scale(0.8)">
+      <path d="M-28 0H28L19 33H-19Z" fill="#e2d9cc" stroke="#77695c" stroke-width="1.5" />
+      <rect x="-31" y="-2" width="62" height="8" fill="#b9aa97" stroke="#687278" stroke-width="1" rx="0" />
+    </g>
+    <rect x="176" y="57" width="88" height="125" fill="none" stroke="#e75d13" stroke-width="3" rx="0" />
+    <rect x="10" y="209" width="133" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="76.5" y="228.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">기록 요약  20</text>
+    <rect x="303" y="209" width="127" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="366.5" y="228.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">환경 설정  25</text>
+    <text x="220" y="209" font-size="15" font-weight="700" text-anchor="middle" fill="#20282d">단계 · 길이</text>
+    <rect x="161" y="217" width="118" height="7" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="161" y="217" width="70" height="7" fill="#87aa7b" stroke="none" stroke-width="1" rx="0" />
+    <text x="220" y="244" font-size="14" font-weight="500" text-anchor="middle" fill="#20282d">누적 작성 일수</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="64" y="2284" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/?tree=1</text>
+  <text x="64" y="2309" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">나무를 다시 누르면 18이 열린다. 물러서면 05로 돌아간다.</text>
+  <text x="608" y="1981" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">18.  특성 레이더</text>
+  <g transform="translate(608 1998) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <path d="M220 49L285.8179306876173 87L285.8179306876174 163L220 201L154.18206931238268 163.00000000000003L154.18206931238268 87Z" fill="#f6f8f6" stroke="#e75d13" stroke-width="3" />
+    <path d="M220 77L261.56921938165306 101L261.56921938165306 149L220 173L178.43078061834694 149.00000000000003L178.43078061834694 101Z" fill="none" stroke="#687278" stroke-width="2" />
+    <path d="M220 64L269 97L251 143L220 179L185 145L178 101Z" fill="#c6ddbf" stroke="#608a64" stroke-width="2" />
+    <circle cx="220" cy="161" r="4" fill="#87aa7b" />
+    <circle cx="188.0003133903775" cy="157.66808413220707" r="4" fill="#87aa7b" />
+    <circle cx="219.71675810270708" cy="148.28909560383104" r="4" fill="#87aa7b" />
+    <circle cx="251.99717952343255" cy="134.59914556495775" r="4" fill="#87aa7b" />
+    <circle cx="220.56646160337323" cy="119.1323318913546" r="4" fill="#87aa7b" />
+    <circle cx="188.00783445252415" cy="104.75166135542581" r="4" fill="#87aa7b" />
+    <circle cx="219.15036307123307" cy="94.11908864318045" r="4" fill="#87aa7b" />
+    <circle cx="251.9846450745834" cy="89.20277140658474" r="4" fill="#87aa7b" />
+    <circle cx="221.13274568747715" cy="90.91275161295636" r="4" fill="#87aa7b" />
+    <text x="81" y="104" font-size="16" font-weight="600" text-anchor="middle" fill="#20282d">특성 6축</text>
+    <text x="83" y="135" font-size="16" font-weight="600" text-anchor="middle" fill="#20282d">활동별 잎</text>
+    <rect x="241" y="213" width="181" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="331.5" y="232.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">특성 자세히 보기</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="608" y="2284" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/?tree=1  ·  레이더와 잎</text>
+  <text x="608" y="2309" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">묘목 이상이면서 가장 높은 특성이 있을 때만 19 링크가 보인다.</text>
+  <text x="1152" y="1981" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">19.  특성별 활동</text>
+  <g transform="translate(1152 1998) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">특성</text>
+    <g transform="translate(77 31) scale(0.65)">
+      <path d="M220 49L285.8179306876173 87L285.8179306876174 163L220 201L154.18206931238268 163.00000000000003L154.18206931238268 87Z" fill="#f6f8f6" stroke="#687278" stroke-width="2" />
+      <path d="M220 80L258.97114317029974 102.5L258.97114317029974 147.5L220 170L181.02885682970026 147.50000000000003L181.02885682970026 102.5Z" fill="none" stroke="#687278" stroke-width="2" />
+      <path d="M220 64L269 97L251 143L220 179L185 145L178 101Z" fill="#c6ddbf" stroke="#608a64" stroke-width="2" />
+    </g>
+    <text x="81" y="114" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">특성 6축</text>
+    <text x="351" y="114" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">활동 수</text>
+    <rect x="18" y="169" width="404" height="25" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="28" y="186.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">특성별 나무 · 활동 수</text>
+    <rect x="18" y="200" width="404" height="25" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="28" y="217.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">활동 제목 11   /   희망 직무 설정 28</text>
+    <rect x="286" y="169" width="132" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="352" y="185.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">활동 보기</text>
+    <text x="220" y="249" font-size="14" font-weight="500" text-anchor="middle" fill="#20282d">나무로 돌아가기 17</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1152" y="2284" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/tree/traits</text>
+  <text x="1152" y="2309" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">위쪽 레이더 아래에 특성별 활동을 표시한다. 직무 설정 28 · 활동 11</text>
+  <text x="1696" y="1981" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">20.  기록 요약</text>
+  <g transform="translate(1696 1998) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">기록 요약</text>
+    <rect x="40" y="75" width="115" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="97.5" y="96.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">일간</text>
+    <rect x="162" y="75" width="115" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="219.5" y="96.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">주간</text>
+    <rect x="284" y="75" width="115" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="341.5" y="96.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">월간</text>
+    <text x="220" y="135" font-size="16" font-weight="650" text-anchor="middle" fill="#20282d">‹    집계 기간    ›</text>
+    <rect x="25" y="151" width="185" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="117.5" y="170.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">활동 목록  11</text>
+    <rect x="230" y="151" width="185" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="322.5" y="170.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">일기 목록  16</text>
+    <rect x="25" y="196" width="180" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="25" y="212" width="180" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="25" y="228" width="120.60000000000001" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="230" y="196" width="180" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="230" y="212" width="180" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="230" y="228" width="120.60000000000001" height="5" fill="#c6cdce" stroke="none" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1696" y="2284" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/tree/summary</text>
+  <text x="1696" y="2309" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">17에서 진입한다. 활동은 11로, 일기는 16으로 이동한다.</text>
+  <circle cx="328" cy="2125" r="5" fill="#e75d13" />
+  <path d="M328 2125H604" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="556" y="2113" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">나무 선택</text>
+  <circle cx="1030" cy="2226" r="5" fill="#e75d13" />
+  <path d="M1030 2226H1148" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1100" y="2214" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">상세</text>
+  <rect x="64" y="2346" width="2072" height="39" fill="#edf1ef" stroke="none" stroke-width="1" rx="0" />
+  <text x="80" y="2373" font-size="21" font-weight="800" text-anchor="start" fill="#355747">F     친구와 그룹</text>
+  <text x="64" y="2421" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">21.  둘러보기</text>
+  <g transform="translate(64 2438) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <rect x="1" y="33" width="438" height="226" fill="#f0f4e9" stroke="none" stroke-width="1" rx="0" />
+    <rect x="1" y="33" width="438" height="63" fill="#dcebf0" stroke="none" stroke-width="1" rx="0" />
+    <g transform="translate(56 168) scale(0.54)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(125 131) scale(0.39)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(220 182) scale(0.79)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(220 182) scale(0.79)">
+      <path d="M-28 0H28L19 33H-19Z" fill="#e2d9cc" stroke="#77695c" stroke-width="1.5" />
+      <rect x="-31" y="-2" width="62" height="8" fill="#b9aa97" stroke="#687278" stroke-width="1" rx="0" />
+    </g>
+    <g transform="translate(305 157) scale(0.54)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(271 233) scale(0.51)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(119 227) scale(0.41)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(360 110) scale(0.26)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(377 102) scale(0.26)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(394 110) scale(0.26)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(411 102) scale(0.26)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <rect x="73" y="44" width="294" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="63.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">하늘 · 친구와 그룹 추가</text>
+    <rect x="346" y="80" width="85" height="50" fill="none" stroke="#e75d13" stroke-width="2" rx="0" />
+    <rect x="275" y="99" width="60" height="60" fill="none" stroke="#e75d13" stroke-width="2" rx="0" />
+    <rect x="300" y="211" width="127" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="363.5" y="230.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">물뿌리개</text>
+    <rect x="10" y="220" width="213" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="116.5" y="239.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">친구와 그룹 관리  25 · 26</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="64" y="2724" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/forest</text>
+  <text x="64" y="2749" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">창문이나 17에서 진입한다. 그룹 23 · 친구 24 · 관리 25, 26</text>
+  <text x="608" y="2421" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">22.  친구 추가 · 그룹 참여</text>
+  <g transform="translate(608 2438) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <rect x="0" y="32" width="440" height="228" fill="#dce0e0" stroke="none" stroke-width="1" rx="0" />
+    <rect x="36" y="48" width="368" height="195" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="220" y="78" font-size="18" font-weight="750" text-anchor="middle" fill="#20282d">함께 나무를 키울 사람이 있나요?</text>
+    <text x="384" y="75" font-size="20" font-weight="500" text-anchor="middle" fill="#20282d">×</text>
+    <rect x="50" y="99" width="159" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="129.5" y="120.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">친구 코드</text>
+    <rect x="230" y="99" width="159" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="309.5" y="120.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">그룹 코드</text>
+    <rect x="50" y="142" width="159" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="129.5" y="163.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">추가하기</text>
+    <rect x="230" y="142" width="159" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="309.5" y="163.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">참여하기</text>
+    <text x="310" y="198" font-size="14" font-weight="650" text-anchor="middle" fill="#20282d">새 그룹 만들기</text>
+    <text x="146" y="221" font-size="14" font-weight="500" text-anchor="middle" fill="#20282d">내 친구 코드 복사</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="608" y="2724" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/forest  ·  하늘 대화상자</text>
+  <text x="608" y="2749" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">친구는 단방향으로 추가한다. 그룹은 코드로 참여하거나 만든다.</text>
+  <text x="1152" y="2421" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">23.  그룹의 숲</text>
+  <g transform="translate(1152 2438) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">그룹 이름 · 오늘 기록 인원</text>
+    <g transform="translate(60 145) scale(0.48)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(141 178) scale(0.48)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(222 145) scale(0.68)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(303 178) scale(0.48)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(384 145) scale(0.48)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <rect x="274" y="115" width="59" height="74" fill="none" stroke="#e75d13" stroke-width="3" rx="0" />
+    <rect x="30" y="209" width="380" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="228.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">공동 목표 · 날짜 선택 · 추가 / 삭제</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1152" y="2724" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/forest/groups/[id]</text>
+  <text x="1152" y="2749" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">오늘 기록 인원과 공동 목표를 확인한다. 구성원의 일기는 보이지 않는다.</text>
+  <text x="1696" y="2421" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">24.  나무 비교</text>
+  <g transform="translate(1696 2438) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <path d="M26 67H414M26 107H414" fill="none" stroke="#687278" stroke-width="1.8" stroke-dasharray="6 5" />
+    <g transform="translate(121 157) scale(0.8)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(121 157) scale(0.8)">
+      <path d="M-28 0H28L19 33H-19Z" fill="#e2d9cc" stroke="#77695c" stroke-width="1.5" />
+      <rect x="-31" y="-2" width="62" height="8" fill="#b9aa97" stroke="#687278" stroke-width="1" rx="0" />
+    </g>
+    <g transform="translate(317 157) scale(0.45)">
+      <path d="M0 0V-64M0 -26L-27 -51M0 -33L22 -59" fill="none" stroke="#826d58" stroke-width="6" />
+      <circle cx="-20" cy="-62" r="26" fill="#87aa7b" />
+      <circle cx="22" cy="-64" r="24" fill="#87aa7b" />
+      <circle cx="1" cy="-85" r="29" fill="#87aa7b" />
+      <circle cx="7" cy="-68" r="15" fill="#ffffff28" />
+    </g>
+    <g transform="translate(317 157) scale(0.45)">
+      <path d="M-28 0H28L19 33H-19Z" fill="#e2d9cc" stroke="#77695c" stroke-width="1.5" />
+      <rect x="-31" y="-2" width="62" height="8" fill="#b9aa97" stroke="#687278" stroke-width="1" rx="0" />
+    </g>
+    <text x="121" y="209" font-size="16" font-weight="700" text-anchor="middle" fill="#20282d">나 · 길이</text>
+    <rect x="246" y="188" width="147" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="319.5" y="207.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">별칭 · 길이</text>
+    <text x="102" y="244" font-size="14" font-weight="650" text-anchor="middle" fill="#20282d">물 주기  /  비료 주기</text>
+    <rect x="208" y="222" width="213" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="314.5" y="241.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">둘러보기에서 빼기 · 친구만</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1696" y="2724" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/forest/[id]</text>
+  <text x="1696" y="2749" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">빈 곳을 누르면 21로 돌아간다. 별칭은 나에게만 보인다.</text>
+  <circle cx="431" cy="2497" r="5" fill="#e75d13" />
+  <path d="M431 2497H604" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="556" y="2485" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">하늘</text>
+  <circle cx="1485" cy="2589" r="5" fill="#e75d13" />
+  <path d="M1485 2589H1692" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1644" y="2577" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">다른 나무</text>
+  <rect x="64" y="2786" width="2072" height="39" fill="#edf1ef" stroke="none" stroke-width="1" rx="0" />
+  <text x="80" y="2813" font-size="21" font-weight="800" text-anchor="start" fill="#355747">G     환경 설정과 내 정보</text>
+  <text x="64" y="2861" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">25.  환경 설정</text>
+  <g transform="translate(64 2878) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">환경 설정</text>
+    <rect x="24" y="76" width="187" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="117.5" y="95.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">내 정보와 계정  28</text>
+    <rect x="224" y="75" width="191" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="319.5" y="96.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">소리 · 동작 줄이기</text>
+    <rect x="24" y="117" width="391" height="32" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="34" y="138" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">장식 선택  /  모양 비공개  /  표시 수</text>
+    <rect x="24" y="160" width="391" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="219.5" y="179.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">친구와 그룹</text>
+    <rect x="24" y="204" width="391" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="219.5" y="223.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">기록 가져오기와 내보내기  27</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="64" y="3164" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/settings</text>
+  <text x="64" y="3189" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">화면·소리 설정은 브라우저에, 나무 설정은 계정에 저장한다.</text>
+  <text x="608" y="2861" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">26.  친구와 그룹 관리</text>
+  <g transform="translate(608 2878) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">친구와 그룹</text>
+    <rect x="22" y="79" width="394" height="34" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="32" y="101" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">내 친구 코드    /    복사</text>
+    <rect x="22" y="119" width="394" height="34" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="32" y="141" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">친구 추가   ·   그룹 참여   ·   새 그룹 만들기</text>
+    <rect x="22" y="164" width="284" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="164" y="183.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">그룹 이름   23</text>
+    <rect x="315" y="164" width="101" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="365.5" y="185.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">나가기</text>
+    <rect x="22" y="206" width="284" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="164" y="225.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">친구 이름   24</text>
+    <rect x="315" y="206" width="101" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="365.5" y="227.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">빼기</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="608" y="3164" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/settings  ·  친구와 그룹</text>
+  <text x="608" y="3189" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">그룹은 나가기, 친구는 빼기를 선택한다. 그룹 주인은 코드를 본다.</text>
+  <text x="1152" y="2861" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">27.  기록 가져오기 · 내보내기</text>
+  <g transform="translate(1152 2878) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">기록 가져오기와 내보내기</text>
+    <rect x="39" y="85" width="362" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="104.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">파일에서 기록 가져오기   03</text>
+    <text x="220" y="149" font-size="16" font-weight="650" text-anchor="middle" fill="#20282d">내 기록 내려받기</text>
+    <rect x="36" y="170" width="117" height="48" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="94.5" y="199.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">워드</text>
+    <rect x="161" y="170" width="117" height="48" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="219.5" y="199.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">한글</text>
+    <rect x="286" y="170" width="117" height="48" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="344.5" y="199.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">PDF</text>
+    <text x="220" y="243" font-size="14" font-weight="500" text-anchor="middle" fill="#20282d">브라우저에만 있는 이름과 연락처 제외</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1152" y="3164" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/settings  ·  기록</text>
+  <text x="1152" y="3189" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">문서 생성과 별개다. 일기·활동·내 정보를 한 파일로 저장한다.</text>
+  <text x="1696" y="2861" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">28.  내 정보 · 계정</text>
+  <g transform="translate(1696 2878) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">내 정보</text>
+    <rect x="25" y="76" width="390" height="33" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="35" y="97.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">이름 · 이메일 · 전화번호 · 링크</text>
+    <rect x="25" y="115" width="390" height="33" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="35" y="136.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">희망 직무</text>
+    <rect x="25" y="154" width="390" height="33" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="35" y="175.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">학력 · 경력 · 자격증 · 어학 · 수상</text>
+    <rect x="277" y="81" width="127" height="24" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="340.5" y="97.42" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">브라우저 저장</text>
+    <rect x="25" y="190" width="225" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="137.5" y="209.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">로그인 수단 · 계정 관리</text>
+    <rect x="264" y="189" width="150" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="339" y="210.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">저장</text>
+    <text x="220" y="246" font-size="14" font-weight="650" text-anchor="middle" fill="#395e50">이용약관 38     ·     개인정보 처리방침 39</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1696" y="3164" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/profile</text>
+  <text x="1696" y="3189" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">연락처는 브라우저에 저장한다. 게스트도 로그인 수단을 연결할 수 있다.</text>
+  <circle cx="479" cy="3053" r="5" fill="#e75d13" />
+  <path d="M479 3053H604" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="556" y="3041" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">관리</text>
+  <rect x="64" y="3226" width="2072" height="39" fill="#edf1ef" stroke="none" stroke-width="1" rx="0" />
+  <text x="80" y="3253" font-size="21" font-weight="800" text-anchor="start" fill="#355747">H     계획과 지원</text>
+  <text x="64" y="3301" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">29.  계획 달력</text>
+  <g transform="translate(64 3318) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">‹    연도와 월    ›</text>
+    <rect x="23" y="77" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="58" y="77" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="93" y="77" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="128" y="77" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="163" y="77" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="198" y="77" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="233" y="77" width="32" height="23" fill="#87aa7b" stroke="none" stroke-width="3" rx="0" />
+    <rect x="23" y="103" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="58" y="103" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="93" y="103" width="32" height="23" fill="#87aa7b" stroke="none" stroke-width="3" rx="0" />
+    <rect x="128" y="103" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="163" y="103" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="198" y="103" width="32" height="23" fill="#87aa7b" stroke="#e75d13" stroke-width="3" rx="0" />
+    <rect x="233" y="103" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="23" y="129" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="58" y="129" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="93" y="129" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="128" y="129" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="163" y="129" width="32" height="23" fill="#87aa7b" stroke="none" stroke-width="3" rx="0" />
+    <rect x="198" y="129" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="233" y="129" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="23" y="155" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="58" y="155" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="93" y="155" width="32" height="23" fill="#87aa7b" stroke="none" stroke-width="3" rx="0" />
+    <rect x="128" y="155" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="163" y="155" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="198" y="155" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="233" y="155" width="32" height="23" fill="#edf0f0" stroke="none" stroke-width="3" rx="0" />
+    <rect x="284" y="86" width="134" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="351" y="107.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">예정일 · 목표</text>
+    <rect x="284" y="131" width="134" height="32" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="351" y="152.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">D-day</text>
+    <rect x="22" y="204" width="396" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="223.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">활동 추천받기, 지원 관리  31</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="64" y="3604" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/plans</text>
+  <text x="64" y="3629" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">표시된 날짜를 선택한다. 활동 지원은 31로 연결된다.</text>
+  <text x="608" y="3301" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">30.  날짜별 계획</text>
+  <g transform="translate(608 3318) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">선택한 날짜</text>
+    <rect x="22" y="80" width="395" height="34" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="32" y="102" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">예정일     /    날짜    /    삭제</text>
+    <rect x="22" y="120" width="395" height="34" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="32" y="142" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">□  목표        /    날짜    /    완료 · 삭제</text>
+    <rect x="22" y="164" width="395" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="219.5" y="183.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">지원 마감   31</text>
+    <rect x="246" y="208" width="171" height="32" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="331.5" y="229.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">모두 보기</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="608" y="3604" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/plans?day=YYYY-MM-DD</text>
+  <text x="608" y="3629" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">모두 보기로 돌아간다. 지원 마감은 31에서 확인한다.</text>
+  <text x="1152" y="3301" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">31.  활동 지원</text>
+  <g transform="translate(1152 3318) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">활동 지원</text>
+    <text x="24" y="85" font-size="16" font-weight="700" text-anchor="start" fill="#20282d">활동 추천</text>
+    <rect x="23" y="94" width="249" height="27" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="147.5" y="112.6" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">원하는 활동 입력</text>
+    <rect x="284" y="94" width="132" height="27" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="350" y="112.6" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">추천받기</text>
+    <rect x="23" y="131" width="393" height="61" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="35" y="151" font-size="14" font-weight="600" text-anchor="start" fill="#20282d">추천 결과   ·   주최   /   마감일   /   추천 이유</text>
+    <rect x="32" y="160" width="174" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="119" y="176.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">공고 제목 ↗</text>
+    <rect x="226" y="160" width="190" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="321" y="176.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">지원 관리에 담기</text>
+    <text x="220" y="214" font-size="15" font-weight="700" text-anchor="middle" fill="#20282d">내 지원 현황 32</text>
+    <rect x="23" y="225" width="192" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="119" y="241.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">서가로 돌아가기 14</text>
+    <rect x="223" y="225" width="193" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="319.5" y="241.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">계획 보기 29</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1152" y="3604" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/plans/activities</text>
+  <text x="1152" y="3629" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">제목은 새 탭에서 열린다. 담으면 ‘담았어요’로 바뀌고 32에 추가된다.</text>
+  <text x="1696" y="3301" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">32.  내 지원 현황</text>
+  <g transform="translate(1696 3318) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">내 지원 현황</text>
+    <rect x="240" y="72" width="181" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="330.5" y="88.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">지원 내역 직접 추가</text>
+    <rect x="20" y="106" width="401" height="58" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="29" y="126" font-size="14" font-weight="700" text-anchor="start" fill="#20282d">활동 이름 · 주최 · 마감일 · 상태</text>
+    <text x="30" y="151" font-size="14" font-weight="500" text-anchor="start" fill="#20282d">공고 링크 ↗   /   메모</text>
+    <rect x="258" y="133" width="72" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="294" y="149.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">삭제</text>
+    <rect x="338" y="133" width="72" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="374" y="149.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">고치기</text>
+    <rect x="20" y="173" width="401" height="77" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="34" y="196" font-size="14" font-weight="600" text-anchor="start" fill="#20282d">활동 이름 · 주최 · 마감일 · 상태</text>
+    <text x="34" y="230" font-size="14" font-weight="500" text-anchor="start" fill="#20282d">웹 주소 · 메모</text>
+    <rect x="238" y="213" width="80" height="27" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="278" y="231.6" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">취소</text>
+    <rect x="329" y="213" width="80" height="27" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="369" y="231.6" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">저장</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1696" y="3604" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/plans/activities</text>
+  <text x="1696" y="3629" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">고치면 카드가 입력란으로 바뀐다. ‘삭제’ 다음 ‘정말 삭제’로 확인한다.</text>
+  <circle cx="294" cy="3433" r="5" fill="#e75d13" />
+  <path d="M294 3433H337V3444H604" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="556" y="3429" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">날짜</text>
+  <circle cx="1025" cy="3497" r="5" fill="#e75d13" />
+  <path d="M1025 3497H1148" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1100" y="3485" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">지원 마감</text>
+  <circle cx="1568" cy="3490" r="5" fill="#e75d13" />
+  <path d="M1568 3490H1692" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1644" y="3478" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">담기</text>
+  <rect x="64" y="3666" width="2072" height="39" fill="#edf1ef" stroke="none" stroke-width="1" rx="0" />
+  <text x="80" y="3693" font-size="21" font-weight="800" text-anchor="start" fill="#355747">I     서류 작성과 양식</text>
+  <text x="64" y="3741" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">33.  새 서류 만들기</text>
+  <g transform="translate(64 3758) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <rect x="0" y="32" width="440" height="228" fill="#dce0e0" stroke="none" stroke-width="1" rx="0" />
+    <rect x="36" y="48" width="368" height="195" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="220" y="78" font-size="18" font-weight="750" text-anchor="middle" fill="#20282d">새 서류 만들기</text>
+    <text x="384" y="75" font-size="20" font-weight="500" text-anchor="middle" fill="#20282d">×</text>
+    <rect x="52" y="88" width="336" height="23" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="62" y="104.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">종류 선택   /   언어 선택</text>
+    <rect x="52" y="117" width="336" height="23" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="62" y="133.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">희망 직무</text>
+    <rect x="52" y="146" width="336" height="23" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="62" y="162.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">지원 회사 (선택)</text>
+    <rect x="52" y="175" width="336" height="23" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="62" y="191.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">채용 공고 (선택)</text>
+    <rect x="52" y="206" width="113" height="26" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="108.5" y="224.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">닫기</text>
+    <rect x="243" y="206" width="145" height="26" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="315.5" y="224.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">만들기 35</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="64" y="4044" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/documents/papers</text>
+  <text x="64" y="4069" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">15에서 여는 창이다. 희망 직무를 입력하고 만들기를 누르면 35로 간다.</text>
+  <text x="608" y="3741" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">34.  여러 기업의 문서 만들기</text>
+  <g transform="translate(608 3758) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">여러 기업의 문서 만들기</text>
+    <rect x="20" y="75" width="400" height="27" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="30" y="93.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">종류   /   언어</text>
+    <rect x="20" y="108" width="400" height="27" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="30" y="126.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">1번째 기업    회사 · 직무 · 채용 공고 (선택)</text>
+    <rect x="20" y="141" width="400" height="27" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="30" y="159.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">2번째 기업    회사 · 직무 · 채용 공고 (선택)</text>
+    <rect x="20" y="177" width="124" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="82" y="193.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">기업 더하기</text>
+    <rect x="196" y="177" width="224" height="27" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="308" y="195.6" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">2곳의 문서 만들기</text>
+    <text x="220" y="238" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">내 서류로 돌아가기 15</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="608" y="4044" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/documents/companies</text>
+  <text x="608" y="4069" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">기업별 회사와 직무를 입력한다. 일괄 생성 요청 후 15로 돌아간다.</text>
+  <text x="1152" y="3741" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">35.  서류 상세</text>
+  <g transform="translate(1152 3758) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">서류 제목 · 진행 상태</text>
+    <rect x="17" y="74" width="406" height="24" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="27" y="91" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">추가 질문  /  답변 입력</text>
+    <rect x="17" y="104" width="406" height="24" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="27" y="121" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">문장별 근거 보기  /  확인할 문장</text>
+    <rect x="17" y="134" width="406" height="24" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="27" y="151" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">이력서 핵심 역량</text>
+    <rect x="18" y="168" width="90" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="63" y="184.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">수정</text>
+    <rect x="118" y="168" width="102" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="169" y="184.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">다시 쓰기</text>
+    <rect x="229" y="168" width="192" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="325" y="184.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">동기화 미리 보기</text>
+    <rect x="18" y="201" width="127" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="81.5" y="217.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">워드로 저장</text>
+    <rect x="156" y="201" width="127" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="219.5" y="217.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">한글로 저장</text>
+    <rect x="294" y="201" width="127" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="357.5" y="217.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">PDF로 저장</text>
+    <text x="220" y="247" font-size="14" font-weight="500" text-anchor="middle" fill="#20282d">내 서류로 돌아가기 15</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1152" y="4044" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/documents/[id]</text>
+  <text x="1152" y="4069" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">상태별로 질문 또는 본문을 표시한다. 핵심 역량은 이력서에서 다룬다.</text>
+  <text x="1696" y="3741" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">36.  가지고 있는 양식 채우기</text>
+  <g transform="translate(1696 3758) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">가지고 있는 양식 채우기</text>
+    <rect x="20" y="76" width="400" height="26" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="30" y="94" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">양식 파일 선택   /   워드 · 한글 HWPX</text>
+    <rect x="20" y="108" width="400" height="26" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="30" y="126" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">희망 직무   /   지원 회사 (선택)</text>
+    <rect x="284" y="141" width="136" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="352" y="157.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내용 채우기</text>
+    <text x="23" y="162" font-size="15" font-weight="700" text-anchor="start" fill="#20282d">올린 양식</text>
+    <rect x="20" y="186" width="400" height="30" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="220" y="205.76" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">양식 이름  ·  처리 상태  37</text>
+    <text x="220" y="244" font-size="14" font-weight="500" text-anchor="middle" fill="#20282d">내 서류로 돌아가기 15</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1696" y="4044" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/documents/forms</text>
+  <text x="1696" y="4069" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">올린 양식의 처리 상태를 확인한다. 양식 이름을 누르면 37로 간다.</text>
+  <rect x="64" y="4106" width="2072" height="39" fill="#edf1ef" stroke="none" stroke-width="1" rx="0" />
+  <text x="80" y="4133" font-size="21" font-weight="800" text-anchor="start" fill="#355747">J     양식 상세와 공개 문서</text>
+  <text x="64" y="4181" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">37.  양식 상세</text>
+  <g transform="translate(64 4198) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <rect x="0" y="0" width="440" height="32" fill="#f0f2f2" stroke="#a6afb1" stroke-width="1" rx="0" />
+    <text x="12" y="21" font-size="15" font-weight="800" text-anchor="start" fill="#20282d">choroc</text>
+    <text x="218" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">내 방     일기     활동     서가     나무     내 정보</text>
+    <text x="396" y="21" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">전체 메뉴</text>
+    <text x="220" y="62" font-size="19" font-weight="750" text-anchor="middle" fill="#20282d">양식 이름 · 처리 상태</text>
+    <rect x="20" y="72" width="400" height="25" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="30" y="89.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">찾은 칸   /   내용 수정</text>
+    <rect x="20" y="103" width="400" height="25" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="30" y="120.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">확인할 칸   /   확인 사유</text>
+    <text x="23" y="153" font-size="14" font-weight="600" text-anchor="start" fill="#20282d">변경 사항 있음</text>
+    <rect x="172" y="135" width="248" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="296" y="151.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">고친 1칸 저장</text>
+    <text x="23" y="188" font-size="14" font-weight="600" text-anchor="start" fill="#20282d">변경 사항 없음</text>
+    <rect x="172" y="169" width="248" height="26" fill="#4b575b" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="296" y="187.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">채운 양식 내려받기</text>
+    <rect x="20" y="218" width="233" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="136.5" y="234.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">양식 목록으로 가기 36</text>
+    <rect x="303" y="218" width="117" height="26" fill="#edf0f0" stroke="#b7c0c1" stroke-width="1" rx="2" />
+    <text x="361.5" y="236.1" font-size="15" font-weight="600" text-anchor="middle" fill="#20282d">삭제</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="64" y="4484" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/documents/forms/[id]</text>
+  <text x="64" y="4509" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">변경 여부에 따라 저장과 내려받기 중 한 버튼만 표시한다.</text>
+  <text x="608" y="4181" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">38.  이용약관</text>
+  <g transform="translate(608 4198) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="220" y="30" font-size="21" font-weight="750" text-anchor="middle" fill="#20282d">이용약관</text>
+    <text x="220" y="53" font-size="14" font-weight="500" text-anchor="middle" fill="#20282d">적용일</text>
+    <rect x="22" y="72" width="396" height="27" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="32" y="90.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">1. 목적</text>
+    <rect x="22" y="105" width="396" height="27" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="32" y="123.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">2. 이용자</text>
+    <rect x="22" y="138" width="396" height="27" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="32" y="156.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">3. 서비스의 내용</text>
+    <rect x="22" y="171" width="396" height="27" fill="#edf0f0" stroke="none" stroke-width="1" rx="0" />
+    <text x="32" y="189.5" font-size="15" font-weight="500" text-anchor="start" fill="#20282d">4. AI가 만든 결과   …</text>
+    <text x="101" y="229" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">초록으로 가기</text>
+    <rect x="210" y="212" width="208" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="314" y="228.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">개인정보 처리방침 39</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="608" y="4484" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/terms</text>
+  <text x="608" y="4509" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">로그인 없이 열 수 있다. 가입 동의 창에서 전문은 새 탭에 열린다.</text>
+  <text x="1152" y="4181" font-size="23" font-weight="750" text-anchor="start" fill="#20282d">39.  개인정보 처리방침</text>
+  <g transform="translate(1152 4198) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#ffffff" stroke="#687278" stroke-width="1" rx="0" />
+    <text x="220" y="30" font-size="21" font-weight="750" text-anchor="middle" fill="#20282d">개인정보 처리방침</text>
+    <text x="220" y="53" font-size="14" font-weight="500" text-anchor="middle" fill="#20282d">적용일</text>
+    <text x="25" y="80" font-size="15" font-weight="700" text-anchor="start" fill="#20282d">1. 모으는 정보와 이유</text>
+    <rect x="23" y="90" width="394" height="63" fill="#edf0f0" stroke="#687278" stroke-width="1" rx="0" />
+    <path d="M23 111H417M23 132H417M146 90V153M270 90V153" fill="none" stroke="#687278" stroke-width="1" />
+    <text x="25" y="175" font-size="14" font-weight="600" text-anchor="start" fill="#20282d">4. 처리를 맡기는 곳과 국외 이전</text>
+    <text x="25" y="197" font-size="14" font-weight="600" text-anchor="start" fill="#20282d">12. 개인정보 문의</text>
+    <text x="101" y="229" font-size="14" font-weight="600" text-anchor="middle" fill="#20282d">초록으로 가기</text>
+    <rect x="210" y="212" width="208" height="25" fill="#fff7ed" stroke="#e75d13" stroke-width="3" rx="2" />
+    <text x="314" y="228.92" font-size="13" font-weight="600" text-anchor="middle" fill="#20282d">이용약관 38</text>
+    <rect x="0" y="0" width="440" height="260" fill="none" stroke="#20282d" stroke-width="2" rx="0" />
+  </g>
+  <text x="1152" y="4484" font-size="17" font-weight="650" text-anchor="start" fill="#3f5d56">/privacy</text>
+  <text x="1152" y="4509" font-size="15" font-weight="500" text-anchor="start" fill="#42494d">공통 메뉴 없이 항목별 설명과 표를 읽고, 38 또는 홈으로 이동한다.</text>
+  <text x="1696" y="4181" font-size="23" font-weight="750" text-anchor="start" fill="#355747">주요 연결 경로</text>
+  <g transform="translate(1696 4198) scale(1)">
+    <rect x="0" y="0" width="440" height="260" fill="#f3f7f4" stroke="#d3dfd7" stroke-width="1" rx="0" />
+    <text x="18" y="32" font-size="15" font-weight="600" text-anchor="start" fill="#355747">05  내 방  →  14  서가</text>
+    <text x="18" y="66" font-size="15" font-weight="600" text-anchor="start" fill="#355747">14  모니터  →  31  활동 지원  →  32  내 지원 현황</text>
+    <text x="18" y="100" font-size="15" font-weight="600" text-anchor="start" fill="#355747">14  서류꽂이  →  15  내 서류</text>
+    <text x="18" y="134" font-size="15" font-weight="600" text-anchor="start" fill="#355747">15  새로 만들기  →  33  작성 창  →  35  서류 상세</text>
+    <text x="18" y="168" font-size="15" font-weight="600" text-anchor="start" fill="#355747">15  →  34  여러 기업의 문서 만들기  →  15  내 서류</text>
+    <text x="18" y="202" font-size="15" font-weight="600" text-anchor="start" fill="#355747">15  →  36  가지고 있는 양식 채우기  →  37  양식 상세</text>
+    <text x="18" y="236" font-size="15" font-weight="600" text-anchor="start" fill="#355747">01 · 02 · 28  →  38  이용약관  ↔  39  개인정보 처리방침</text>
+  </g>
+  <circle cx="1026" cy="4422" r="5" fill="#e75d13" />
+  <path d="M1026 4422H1148" fill="none" stroke="#e75d13" stroke-width="3" marker-end="url(#end)" />
+  <text x="1100" y="4410" font-size="16" font-weight="750" text-anchor="middle" fill="#bd4409">방침</text>
+</svg>
