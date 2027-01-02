@@ -817,12 +817,208 @@ erDiagram
 
 ## API 문서
 
+[API 코드](app/api) · [화면에서 부르는 함수](lib/api-client.ts) · [요청 검사와 오류 응답](lib/http.ts) · [로그인 확인](proxy.ts)
+
+화면에 보이는 기록은 서버 컴포넌트가 DB에서 직접 읽는다. 그래서 목록이나 상세를 조회하는 API는 없고, 기록을 바꾸거나 파일을 주고받는 일에만 API를 쓴다.
+
+### 공통 규칙
+
+- **요청** · 본문은 JSON(`application/json`)으로 보낸다. 표에 `파일`이라고 적은 곳만 `multipart/form-data`를 쓴다. 값 뒤의 `?`는 생략할 수 있음을, `null 가능`은 키를 보내되 값을 비울 수 있음을 뜻한다.
+- **응답** · 성공했을 때 돌려줄 내용이 없으면 본문을 비운다. 실패하면 `{ "error": "사용자에게 보여 줄 문구" }`를 보낸다.
+- **인증** · `choroc_session` 쿠키로 로그인을 확인한다. 쿠키는 브라우저의 코드가 읽을 수 없고(`httpOnly`) 30일 동안 유효하다. 남은 기간이 절반보다 짧으면 다시 30일로 늘린다.
+- **권한** · 내 기록에만 접근할 수 있다. 없는 기록과 다른 사람의 기록에는 같은 답을 보내, 그 번호의 기록이 있는지 알 수 없게 한다.
+- **AI 작업** · 시간이 걸리는 일은 끝날 때까지 기다리지 않고 `202`로 먼저 답한 뒤 서버에서 이어서 처리한다. 진행 상태와 결과는 화면에서 확인한다.
+- **날짜와 기간** · 날짜는 `2026-10-05`로 쓴다. 활동과 이력의 기간은 `2026`, `2026-10`, `2026-10-05`를 모두 받는다.
+
+| 상태 코드 | 뜻 |
+|:---:|---|
+| 200 | 성공. 본문에 결과나 파일이 있음 |
+| 201 | 새로 저장함 |
+| 202 | 작업을 시작함. 결과는 나중에 나옴 |
+| 204 | 성공. 본문 없음 |
+| 307 | 다른 주소로 이동 |
+| 400 | 보낸 내용이나 파일의 형식이 맞지 않음 |
+| 401 | 로그인이 필요하거나 인증에 실패함 |
+| 404 | 기록이 없거나 내 기록이 아님 |
+| 409 | 지금 상태에서는 할 수 없음 (이미 처리함, 진행 중, 개수 제한) |
+| 429 | 게스트의 사용 횟수를 모두 씀 |
+| 500 | 서버 오류 |
+| 503 | 로그인을 확인하지 못함 (DB 연결 오류) |
+
+표의 응답 칸에는 성공 응답과 그 API에서 따로 살펴볼 오류만 적었다. 인증이 필요한 API의 `401`, `503`과 모든 API의 `500`은 생략했다.
+
+**게스트 횟수** · `[일기]`, `[문서]`, `[기타]`로 표시한 API는 게스트의 횟수를 1번 쓴다. 게스트 한 사람이 일기 10번, 문서 3번, 기타 5번까지 쓸 수 있고, 넘으면 `429`를 보낸다. 작업을 시작하지 못하면 횟수를 돌려준다. 로그인 수단을 연결하면 제한이 없다. [게스트 한도](lib/ai/limit.ts)
+
+### 로그인과 계정
+
 | Method | Endpoint | 설명 | 요청 | 응답 | 인증 |
 |:---:|---|---|---|---|:---:|
-| GET | | | | | |
-| POST | | | | | |
-| PUT | | | | | |
-| DELETE | | | | | |
+| GET | [`/api/auth/kakao`](app/api/auth/kakao/route.ts) | 카카오 로그인 화면으로 이동 | - | 307 카카오 로그인 화면. 카카오 키가 없으면 `/login?message=failed` | 불필요 |
+| GET | [`/api/auth/kakao/callback`](app/api/auth/kakao/callback/route.ts) | 카카오에서 돌아온 사용자를 확인해 로그인 | 쿼리 `code`, `state`, `error?` | 307 가입한 사람은 `/`, 처음이면 `/signup`, 로그인 수단을 연결하던 중이면 `/profile?message=`, 실패하면 `/login?message=` | 불필요 |
+| POST | [`/api/auth/phone`](app/api/auth/phone/route.ts) | Firebase에서 확인한 전화번호로 로그인 | `idToken` | 200 `{ next }` 다음에 열 주소 · 401 인증 실패 | 불필요 |
+| POST | [`/api/auth/signup`](app/api/auth/signup/route.ts) | 본인 확인 뒤 약관에 동의하고 가입 | `agreed: true` | 201 · 409 본인 확인 후 15분이 지남 | 불필요 |
+| POST | [`/api/auth/guest`](app/api/auth/guest/route.ts) | 약관에 동의하고 게스트로 시작 | `agreed: true` | 201 | 불필요 |
+| POST | [`/api/auth/dev`](app/api/auth/dev/route.ts) | 시험용 사용자로 로그인. `npm run dev`에서만 작동 | - | 204 · 404 개발 서버가 아니거나 시험용 사용자가 없음 | 불필요 |
+| POST | [`/api/auth/logout`](app/api/auth/logout/route.ts) | 로그아웃. 게스트는 기록도 함께 삭제 | - | 204 | 필요 |
+| DELETE | [`/api/auth/account`](app/api/auth/account/route.ts) | 탈퇴. 모든 기록 삭제 | - | 204 | 필요 |
+
+이미 로그인한 상태에서 카카오나 전화번호를 인증하면 새로 가입하지 않고 지금 계정에 로그인 수단을 연결한다.
+
+### 일기와 첨부
+
+| Method | Endpoint | 설명 | 요청 | 응답 | 인증 |
+|:---:|---|---|---|---|:---:|
+| POST | [`/api/diaries`](app/api/diaries/route.ts) | 일기를 저장하고 분석 시작 `[일기]` | `content` 10,000자까지 | 201 `{ diary }` | 필요 |
+| PATCH | [`/api/diaries/[id]`](app/api/diaries/[id]/route.ts) | 일기를 고치고 다시 분석 `[기타]`. 횟수를 다 써도 고친 내용은 저장 | `content` | 200 `{ diary }` · 404 | 필요 |
+| DELETE | [`/api/diaries/[id]`](app/api/diaries/[id]/route.ts) | 일기와 연결된 활동 삭제 | - | 204 · 404 | 필요 |
+| POST | [`/api/diaries/[id]/analysis`](app/api/diaries/[id]/analysis/route.ts) | 일기를 다시 분석 `[기타]` | - | 202 · 409 분석할 수 없는 상태 | 필요 |
+| POST | [`/api/diaries/[id]/attachments`](app/api/diaries/[id]/attachments/route.ts) | 일기에 파일 첨부 | 파일 `file` | 201 · 404 · 409 일기 하나에 5개 초과 | 필요 |
+| GET | [`/api/attachments/[id]`](app/api/attachments/[id]/route.ts) | 첨부 파일 내려받기 | - | 200 파일 · 404 | 필요 |
+| DELETE | [`/api/attachments/[id]`](app/api/attachments/[id]/route.ts) | 첨부 파일 삭제 | - | 204 · 404 | 필요 |
+
+`diary`는 `{ id, content, createdAt, updatedAt }`이다.
+
+### 파일 업로드와 활동 수집
+
+| Method | Endpoint | 설명 | 요청 | 응답 | 인증 |
+|:---:|---|---|---|---|:---:|
+| POST | [`/api/uploads`](app/api/uploads/route.ts) | 파일을 올려 활동 찾기 시작 `[기타]` | 파일 `file` | 202 · 409 이미 5개를 읽는 중 | 필요 |
+| POST | [`/api/uploads/[id]`](app/api/uploads/[id]/route.ts) | 읽지 못한 파일을 다시 읽기 `[기타]` | - | 202 · 404 · 409 다시 읽을 수 없음 | 필요 |
+| DELETE | [`/api/uploads/[id]`](app/api/uploads/[id]/route.ts) | 목록에서 삭제. 수집한 활동은 유지 | - | 204 · 404 | 필요 |
+| POST | [`/api/proposals/[id]`](app/api/proposals/[id]/route.ts) | AI가 찾은 제안을 승인해 저장(수집) | 활동: `title`, `periodStart`, `periodEnd`, `ongoing`, `skills`, `fields` · 이야기: `value` · 내 정보: 없음 | 201 · 404 이미 처리했거나 없음 | 필요 |
+| DELETE | [`/api/proposals/[id]`](app/api/proposals/[id]/route.ts) | 제안을 수집하지 않고 넘기기 | - | 204 · 404 이미 처리했거나 없음 | 필요 |
+| POST | [`/api/activities`](app/api/activities/route.ts) | 활동 직접 추가 | 활동 형식 | 201 | 필요 |
+| PATCH | [`/api/activities/[id]`](app/api/activities/[id]/route.ts) | 활동 수정 | 활동 형식 | 204 · 404 | 필요 |
+| DELETE | [`/api/activities/[id]`](app/api/activities/[id]/route.ts) | 활동 삭제. 일기와 만든 문서는 유지 | - | 204 · 404 | 필요 |
+| POST | [`/api/traits`](app/api/traits/route.ts) | 특성을 정하지 못한 활동을 다시 분류 | - | 202 | 필요 |
+
+올릴 수 있는 파일은 8MB까지의 워드(DOCX), 한글(HWP, HWPX), PDF, 사진(JPG, PNG, WEBP)이다. 확장자가 아니라 파일의 내용으로 형식을 확인한다.
+
+**활동 형식** · 추가와 수정에 같은 형식을 쓴다.
+
+```json
+{
+  "title": "파이썬 모델링 대회",
+  "periodStart": "2026-09",
+  "periodEnd": "2026-10-05",
+  "ongoing": false,
+  "skills": ["Python", "pandas"],
+  "category": "대회·공모전",
+  "fields": [{ "id": null, "field": "role", "value": "데이터 전처리" }],
+  "removedFieldIds": []
+}
+```
+
+- `periodStart`, `periodEnd`, `category`는 null 가능. `category`가 null이면 AI가 종류를 정한다.
+- `category`는 `대회·공모전`, `프로젝트`, `인턴·아르바이트`, `동아리·학회`, `수업·교육`, `봉사`, `자격·어학`, `기타` 중 하나다.
+- `field`는 `role`(역할), `situation`(상황), `reason`(이유), `action`(한 일), `difficulty`(어려움), `result`(결과), `award`(수상), `learned`(배운 점) 중 하나다.
+- 새 항목의 `id`는 null, 이미 있는 항목은 그 번호를 보낸다. 지울 항목의 번호는 `removedFieldIds`에 담는다.
+- 제안을 수집할 때의 `fields`에는 `field`와 `value`만 보낸다.
+
+### 문서
+
+| Method | Endpoint | 설명 | 요청 | 응답 | 인증 |
+|:---:|---|---|---|---|:---:|
+| POST | [`/api/documents`](app/api/documents/route.ts) | 문서 만들기 시작 `[문서]` | `type`, `language`, `targetJob`, `company`(null 가능), `posting`(null 가능) | 202 `{ id }` · 409 모은 활동이 없거나 만드는 중 | 필요 |
+| POST | [`/api/documents/batch`](app/api/documents/batch/route.ts) | 여러 기업의 문서를 한꺼번에 만들기 `[문서]`. 기업마다 1번 | `type`, `language`, `companies` 1~10곳. 곳마다 `company`, `targetJob`, `posting`(null 가능) | 202 · 409 모은 활동이 없거나 만드는 중 | 필요 |
+| PATCH | [`/api/documents/[id]`](app/api/documents/[id]/route.ts) | 이력서에 넣을 핵심 역량 선택 | `keywords` 3개까지 | 204 · 404 | 필요 |
+| DELETE | [`/api/documents/[id]`](app/api/documents/[id]/route.ts) | 문서 삭제. 답변으로 채운 활동은 유지 | - | 204 · 404 | 필요 |
+| POST | [`/api/documents/[id]/answers`](app/api/documents/[id]/answers/route.ts) | 추가 질문에 답하고 글쓰기 시작 | `answers: [{ id, answer }]`. 빈 답은 건너뛴 것으로 처리 | 202 · 409 답을 받는 단계가 아님 | 필요 |
+| POST | [`/api/documents/[id]/retry`](app/api/documents/[id]/retry/route.ts) | 실패한 단계부터 다시 시작 | - | 202 · 409 다시 시작할 작업 없음 | 필요 |
+| POST | [`/api/documents/[id]/sync`](app/api/documents/[id]/sync/route.ts) | 고친 활동에 맞춰 새 글을 미리 보기로 작성 `[기타]` | - | 202 · 409 동기화할 내용 없음 | 필요 |
+| POST | [`/api/documents/[id]/file`](app/api/documents/[id]/file/route.ts) | 완성한 문서 내려받기 | 쿼리 `format`, 본문 연락처 형식 | 200 파일 · 404 · 409 아직 완성되지 않음 | 필요 |
+| PATCH | [`/api/document-items/[id]`](app/api/document-items/[id]/route.ts) | 항목의 글을 직접 수정 | `content` 5,000자까지. null이면 AI가 쓴 글로 복원 | 204 · 404 | 필요 |
+| POST | [`/api/document-items/[id]/rewrite`](app/api/document-items/[id]/rewrite/route.ts) | 항목 하나를 다시 쓰기 `[기타]` | `activityId`(null 가능). 번호를 보내면 대표 활동을 교체 | 202 · 409 지금은 다시 쓸 수 없음 | 필요 |
+| POST | [`/api/document-items/[id]/draft`](app/api/document-items/[id]/draft/route.ts) | 미리 보기로 쓴 새 글 반영 | - | 204 · 409 이미 처리함 | 필요 |
+| DELETE | [`/api/document-items/[id]/draft`](app/api/document-items/[id]/draft/route.ts) | 새 글을 버리고 지금 글 유지 | - | 204 · 409 이미 처리함 | 필요 |
+
+- `type`은 `resume`(이력서), `portfolio`(포트폴리오), `essay`(자기소개서), `language`는 `ko`, `en`이다. `posting`은 채용 공고이며 8,000자까지 쓸 수 있다.
+- `keywords`는 `직무 적합성`, `문제 해결`, `의사소통`, `협업·리더십`, `자기주도성`, `디지털·AI 활용` 중에서 고른다.
+- `format`은 `docx`, `hwpx`, `pdf`이다.
+
+**연락처 형식** · `{ "name": "", "email": "", "phone": "", "link": "" }`. 이름과 연락처는 서버에 저장하지 않으므로 내려받을 때마다 브라우저가 보내고, 서버는 파일에 넣은 뒤 남기지 않는다. 주소에는 기록이 남을 수 있어 `GET`이 아니라 `POST` 본문으로 받는다. 네 키를 모두 보내되 값은 비워도 된다.
+
+### 가져온 양식과 내보내기
+
+| Method | Endpoint | 설명 | 요청 | 응답 | 인증 |
+|:---:|---|---|---|---|:---:|
+| POST | [`/api/forms`](app/api/forms/route.ts) | 지원서 양식을 올려 내용 채우기 시작 `[문서]` | 파일 `file`(DOCX, HWPX), `targetJob`, `company`(빈 값 가능) | 202 · 409 채우고 있는 양식이 있음 | 필요 |
+| PATCH | [`/api/forms/[id]`](app/api/forms/[id]/route.ts) | 고친 칸 저장 | `fields: [{ id, value }]` | 204 · 404 | 필요 |
+| DELETE | [`/api/forms/[id]`](app/api/forms/[id]/route.ts) | 양식 삭제 | - | 204 · 404 | 필요 |
+| POST | [`/api/forms/[id]/retry`](app/api/forms/[id]/retry/route.ts) | 채우지 못한 양식을 다시 채우기 | - | 202 · 409 다시 시도할 수 없음 | 필요 |
+| POST | [`/api/forms/[id]/file`](app/api/forms/[id]/file/route.ts) | 내용을 채운 양식 내려받기 | 연락처 형식 | 200 파일 · 404 | 필요 |
+| GET | [`/api/export`](app/api/export/route.ts) | 전체 기록 내려받기 | 쿼리 `format` | 200 파일 | 필요 |
+
+### 친구와 그룹
+
+| Method | Endpoint | 설명 | 요청 | 응답 | 인증 |
+|:---:|---|---|---|---|:---:|
+| POST | [`/api/friends`](app/api/friends/route.ts) | 친구 코드로 나무 추가 | `code` 8자리 | 204 · 404 맞는 코드 없음 · 409 내 코드, 이미 추가함, 100명 초과 | 필요 |
+| DELETE | [`/api/friends/[id]`](app/api/friends/[id]/route.ts) | 내 둘러보기에서 친구 빼기 | - | 204 · 404 | 필요 |
+| PUT | [`/api/trees/[id]/alias`](app/api/trees/[id]/alias/route.ts) | 나에게만 보이는 별칭 저장 | `alias` 20자까지. 비우면 삭제 | 204 · 404 | 필요 |
+| POST | [`/api/trees/[id]/cheers`](app/api/trees/[id]/cheers/route.ts) | 물이나 비료로 응원 | `kind`: `water`, `fertilizer` | 204 · 404 · 409 같은 응원을 오늘 이미 함 | 필요 |
+| POST | [`/api/groups`](app/api/groups/route.ts) | 그룹을 만들고 참여 | `name` 30자까지 | 204 · 409 그룹 10개 초과 | 필요 |
+| POST | [`/api/groups/join`](app/api/groups/join/route.ts) | 그룹 코드로 참여 | `code` 8자리 | 204 · 404 맞는 코드 없음 · 409 이미 참여함, 그룹 10개나 인원 30명 초과 | 필요 |
+| DELETE | [`/api/groups/[id]`](app/api/groups/[id]/route.ts) | 그룹 탈퇴. 마지막 사람이 나가면 그룹 삭제 | - | 204 · 404 | 필요 |
+| POST | [`/api/groups/[id]/goals`](app/api/groups/[id]/goals/route.ts) | 그룹 공동 목표 추가 | `title` 60자까지, `date`(null 가능) | 204 · 404 · 409 목표 10개 초과 | 필요 |
+| DELETE | [`/api/group-goals/[id]`](app/api/group-goals/[id]/route.ts) | 그룹 공동 목표 삭제 | - | 204 · 404 | 필요 |
+
+나무의 `[id]`는 그 나무를 키우는 사용자의 번호다. 친구 코드와 그룹 코드는 빈칸과 `-`를 빼고, 소문자는 대문자로 바꿔 확인한다.
+
+### 계획과 지원
+
+| Method | Endpoint | 설명 | 요청 | 응답 | 인증 |
+|:---:|---|---|---|---|:---:|
+| POST | [`/api/plans`](app/api/plans/route.ts) | 달력에 예정일이나 목표 추가 | `kind`: `event`, `goal` · `title` 100자까지 · `date` | 204 | 필요 |
+| PATCH | [`/api/plans/[id]`](app/api/plans/[id]/route.ts) | 목표의 완료 여부 변경 | `done` | 204 · 404 | 필요 |
+| DELETE | [`/api/plans/[id]`](app/api/plans/[id]/route.ts) | 계획 삭제 | - | 204 · 404 | 필요 |
+| POST | [`/api/applications`](app/api/applications/route.ts) | 지원 내역 추가 | 지원 형식 | 204 | 필요 |
+| PUT | [`/api/applications/[id]`](app/api/applications/[id]/route.ts) | 지원 내역 수정 | 지원 형식 | 204 · 404 | 필요 |
+| DELETE | [`/api/applications/[id]`](app/api/applications/[id]/route.ts) | 지원 내역 삭제 | - | 204 · 404 | 필요 |
+| POST | [`/api/recommendations`](app/api/recommendations/route.ts) | 어울리는 활동을 웹에서 찾기 시작 `[기타]` | `prompt` 500자까지 | 202 · 409 이미 찾는 중 | 필요 |
+
+**지원 형식** · `title`, `organizer`, `url`(null 가능), `deadline`(null 가능), `status`, `note`. `status`는 `interested`(관심 있음), `applied`(지원함), `accepted`(합격), `rejected`(불합격) 중 하나다. `organizer`와 `note`는 빈 문자열로 둘 수 있다.
+
+### 내 정보와 설정
+
+| Method | Endpoint | 설명 | 요청 | 응답 | 인증 |
+|:---:|---|---|---|---|:---:|
+| PUT | [`/api/profile`](app/api/profile/route.ts) | 희망 직무와 이력 전체를 보낸 내용으로 교체 | `targetJob` · `entries: [{ kind, title, detail, periodStart, periodEnd }]` 50개까지 | 204 | 필요 |
+| PATCH | [`/api/settings`](app/api/settings/route.ts) | 보낸 설정만 변경 | `shapePrivate?` · `treeCount?` 1~30 · `decorations?` | 204 · 409 아직 열리지 않은 장식 | 필요 |
+
+- `kind`는 `education`(학력), `career`(경력), `certificate`(자격증), `language`(어학), `award`(수상) 중 하나다. 기간은 null 가능.
+- `decorations`는 모은 활동 수에 따라 열린다. `ribbon` 1개, `bird` 3개, `lamp` 5개, `nest` 10개, `bench` 20개부터 쓸 수 있다.
+
+### 요청 예시
+
+일기를 저장하는 요청이다.
+
+```http
+POST /api/diaries
+Content-Type: application/json
+Cookie: choroc_session=...
+
+{ "content": "축제 부스 회의를 내가 진행했다. 장단점을 표로 정리했더니 금방 정해졌다." }
+```
+
+성공하면 `201`로 답하고, 활동 찾기는 서버에서 이어진다.
+
+```json
+{
+  "diary": {
+    "id": "12",
+    "content": "축제 부스 회의를 내가 진행했다. 장단점을 표로 정리했더니 금방 정해졌다.",
+    "createdAt": "2026-10-05T11:20:00.000Z",
+    "updatedAt": "2026-10-05T11:20:00.000Z"
+  }
+}
+```
+
+내용이 비어 있으면 `400`으로 답한다.
+
+```json
+{ "error": "일기 내용을 입력해 주세요." }
+```
 
 ---
 
