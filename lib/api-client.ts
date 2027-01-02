@@ -170,6 +170,11 @@ export const api = {
   },
   loginForDev: () => send("POST", "/api/auth/dev"),
   startAsGuest: () => send("POST", "/api/auth/guest", { agreed: true }),
+  // 예시 이름과 연락처를 함께 돌려준다.
+  startAsDemo: async (): Promise<{ error: string | null; contact: Contact | null }> => {
+    const { error, data } = await request("POST", "/api/auth/demo", { agreed: true });
+    return { error, contact: data?.contact ?? null };
+  },
   signUp: () => send("POST", "/api/auth/signup", { agreed: true }),
   logout: () => send("POST", "/api/auth/logout"),
   deleteAccount: () => send("DELETE", "/api/auth/account"),

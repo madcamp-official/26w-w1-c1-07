@@ -3,17 +3,28 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useSend } from "@/app/components/use-send";
 import { api } from "@/lib/api-client";
+import { saveContact } from "@/lib/contact-store";
 import { openPage } from "@/lib/open-page";
 import { CONSENTS } from "@/lib/terms";
 
-// guide는 게스트에게만 보여 주는 이용 안내이다.
-export function SignupForm({ guest, guide }: { guest: boolean; guide?: ReactNode }) {
+// member: 본인 확인을 마친 사람, guest: 게스트, demo: 기록이 채워진 예시 계정
+export type SignupKind = "member" | "guest" | "demo";
+
+async function startDemo() {
+  const { error, contact } = await api.startAsDemo();
+  if (contact) saveContact(contact);
+  return error;
+}
+const START = { member: api.signUp, guest: api.startAsGuest, demo: startDemo };
+
+// guide는 게스트와 예시 계정에만 보여 주는 이용 안내이다.
+export function SignupForm({ kind, guide }: { kind: SignupKind; guide?: ReactNode }) {
   const [agreed, setAgreed] = useState<boolean[]>(CONSENTS.map(() => false));
   const { busy, error, run } = useSend();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    run(guest ? api.startAsGuest : api.signUp, () => openPage("/upload?welcome"));
+    run(START[kind], () => openPage(kind === "demo" ? "/" : "/upload?welcome"));
   }
 
   return (
@@ -21,8 +32,8 @@ export function SignupForm({ guest, guide }: { guest: boolean; guide?: ReactNode
       <ul className="consents">
         {guide && (
           <li>
-            <span>게스트 이용 안내</span>
-            <Details title="게스트 이용 안내">{guide}</Details>
+            <span>{kind === "demo" ? "예시 계정" : "게스트"} 이용 안내</span>
+            <Details title={`${kind === "demo" ? "예시 계정" : "게스트"} 이용 안내`}>{guide}</Details>
           </li>
         )}
         {CONSENTS.map(({ title, href, lead, rows }, index) => (

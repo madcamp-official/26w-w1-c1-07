@@ -36,6 +36,12 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         <KakaoLogin />
       </Suspense>
       <PhoneLogin />
+      <section className="demo-entrance">
+        <a className="demo-button" href="/signup?demo">
+          예시 계정으로 둘러보기
+        </a>
+        <p className="hints">2026년 한 해의 일기와 완성된 이력서, 포트폴리오가 들어 있는 체험용 계정입니다.</p>
+      </section>
       <p>
         <a href="/signup?guest">로그인하지 않고 게스트로 시작하기</a>
       </p>

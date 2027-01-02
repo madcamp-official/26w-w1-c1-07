@@ -1,12 +1,18 @@
 import { Suspense } from "react";
-import { SignupForm } from "@/app/components/signup-form";
+import { SignupForm, type SignupKind } from "@/app/components/signup-form";
 import { GUEST_LIMITS } from "@/lib/ai/limit";
 
 type Search = PageProps<"/signup">["searchParams"];
 
-function GuestGuide() {
+function GuestGuide({ demo }: { demo: boolean }) {
   return (
     <ul>
+      {demo && (
+        <>
+          <li>일기에 나오는 사람, 학교, 회사는 모두 지어낸 것입니다.</li>
+          <li>누를 때마다 나만의 사본이 생깁니다. 고치거나 지워도 다른 사람의 예시 계정은 그대로입니다.</li>
+        </>
+      )}
       <li>이름, 전화번호, 계정 정보를 받지 않습니다.</li>
       <li>기록은 이 브라우저에서만 열 수 있습니다. 쿠키를 지우거나 30일 동안 쓰지 않으면 되찾을 수 없습니다.</li>
       <li>내 정보에서 언제든 기록을 모두 지우고 나갈 수 있습니다.</li>
@@ -19,17 +25,26 @@ function GuestGuide() {
   );
 }
 
+const INTRO: Record<SignupKind, { title: string; text: string }> = {
+  member: { title: "약관 동의", text: "본인 확인을 마쳤습니다. 아래 항목에 모두 동의하면 가입이 끝납니다." },
+  guest: {
+    title: "게스트로 시작하기",
+    text: "기록은 이 브라우저에서만 열 수 있습니다. 아래 항목에 모두 동의하면 시작합니다.",
+  },
+  demo: {
+    title: "예시 계정으로 둘러보기",
+    text: "2026년의 일기와 활동, 완성된 서류를 미리 채워 둔 계정입니다. 아래 항목에 모두 동의하면 시작합니다.",
+  },
+};
+
 async function Signup({ searchParams }: { searchParams: Search }) {
-  const guest = (await searchParams).guest !== undefined;
+  const asked = await searchParams;
+  const kind: SignupKind = asked.demo !== undefined ? "demo" : asked.guest !== undefined ? "guest" : "member";
   return (
     <>
-      <h1>{guest ? "게스트로 시작하기" : "약관 동의"}</h1>
-      <p>
-        {guest
-          ? "기록은 이 브라우저에서만 열 수 있습니다. 아래 항목에 모두 동의하면 시작합니다."
-          : "본인 확인을 마쳤습니다. 아래 항목에 모두 동의하면 가입이 끝납니다."}
-      </p>
-      <SignupForm guest={guest} guide={guest && <GuestGuide />} />
+      <h1>{INTRO[kind].title}</h1>
+      <p>{INTRO[kind].text}</p>
+      <SignupForm kind={kind} guide={kind !== "member" && <GuestGuide demo={kind === "demo"} />} />
     </>
   );
 }
