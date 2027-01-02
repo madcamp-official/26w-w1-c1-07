@@ -5,6 +5,7 @@ import { isGuestSql } from "@/lib/ai/limit";
 import { findCurrentUserId } from "@/lib/current-user";
 import { getPool, withTransaction } from "@/lib/db";
 import demo from "@/lib/demo/data.json";
+import { DELETE_DEMO_GROUPS, seedNeighbors } from "@/lib/demo/neighbors";
 import { seedDemo } from "@/lib/demo/seed";
 import { hideLoginId } from "@/lib/login-id";
 import type { Provider } from "@/lib/login-rules";
@@ -99,6 +100,7 @@ export async function startAsDemo() {
   await withTransaction(async (client) => {
     const userId = await createUser(client);
     await seedDemo(client, userId);
+    await seedNeighbors(client, userId);
     await startSession(userId, client);
   });
   return demo.contact;
@@ -126,6 +128,7 @@ export async function logOut() {
   const userId = await findCurrentUserId();
   if (userId) {
     await getPool().query(`DELETE FROM users WHERE id = $1 AND ${isGuestSql("users")}`, [userId]);
+    await getPool().query(DELETE_DEMO_GROUPS);
   }
   await endSession();
 }
@@ -133,5 +136,6 @@ export async function logOut() {
 // 탈퇴. 일기, 활동, 문서, 로그인 기록은 사용자와 함께 지워진다(ON DELETE CASCADE).
 export async function deleteAccount(userId: string) {
   await getPool().query("DELETE FROM users WHERE id = $1", [userId]);
+  await getPool().query(DELETE_DEMO_GROUPS);
   await endSession();
 }

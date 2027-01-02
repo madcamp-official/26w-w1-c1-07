@@ -1,6 +1,7 @@
 import "server-only";
 import { isGuestSql } from "@/lib/ai/limit";
 import { getPool } from "@/lib/db";
+import { DELETE_DEMO_GROUPS } from "@/lib/demo/neighbors";
 import { logError } from "@/lib/log";
 
 // 쓰임이 끝난 정보를 지운다. instrumentation.ts가 한 시간마다 부른다.
@@ -11,6 +12,7 @@ const RULES: Record<string, string> = {
   "떠난 게스트": `DELETE FROM users u WHERE ${isGuestSql("u")}
     AND u.created_at < now() - interval '1 hour'
     AND NOT EXISTS (SELECT 1 FROM sessions s WHERE s.user_id = u.id)`,
+  "예시 친구만 남은 그룹": DELETE_DEMO_GROUPS,
   "읽지 못한 파일의 원본": `UPDATE uploads SET data = NULL
     WHERE data IS NOT NULL AND created_at < now() - interval '1 day'`,
   // 파일 이름에는 본명이 들어 있는 일이 많다.
