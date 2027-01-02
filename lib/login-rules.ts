@@ -1,6 +1,21 @@
 // 로그인 화면과 서버가 함께 쓰는 규칙
-export const PROVIDERS = { kakao: "카카오", phone: "전화번호" } as const;
+export const PROVIDERS = { kakao: "카카오", phone: "전화번호", password: "아이디" } as const;
 export type Provider = keyof typeof PROVIDERS;
+
+// 아이디와 비밀번호의 규칙
+export const ID_RULE = "아이디는 영문 소문자와 숫자로 4~20자까지 쓸 수 있습니다.";
+export const MIN_PASSWORD = 8;
+export const MAX_PASSWORD = 100;
+export const PASSWORD_RULE = `비밀번호는 ${MIN_PASSWORD}~${MAX_PASSWORD}자로 정해 주세요.`;
+// 이만큼 틀리면 잠시 로그인하지 못한다.
+export const MAX_FAILURES = 10;
+export const LOCK_MINUTES = 15;
+
+// 대문자는 소문자로 바꾼다. 쓸 수 없는 아이디면 null을 돌려준다.
+export function toLoginId(input: string) {
+  const id = input.trim().toLowerCase();
+  return /^[a-z0-9]{4,20}$/.test(id) ? id : null;
+}
 
 // 주소의 ?message= 뒤에 오는 값과 화면에 보일 문구
 export const LOGIN_MESSAGES = {

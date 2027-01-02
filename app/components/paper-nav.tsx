@@ -25,7 +25,7 @@ export function PaperNav() {
   const path = pathname === "/" && close ? `/?${close}=1` : pathname;
   const list = useRef<HTMLDialogElement>(null);
   // 로그인하지 않고도 여는 화면에는 메뉴를 보이지 않는다.
-  if (["/login", "/signup", "/terms", "/privacy"].includes(path)) return null;
+  if (["/login", "/signup", "/terms", "/privacy", "/tour"].includes(path)) return null;
   function tab({href,label}: {href:string;label:string}) {
     const active = href === path || path.startsWith(href+"/") || (href === "/?tree=1" && path.startsWith("/tree/"));
     return <Link key={href} href={href} aria-current={active ? "page" : undefined}

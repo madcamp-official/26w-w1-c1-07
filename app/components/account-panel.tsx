@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PasswordForm } from "@/app/components/password-login";
 import { PhoneLogin } from "@/app/components/phone-login";
 import { useSend } from "@/app/components/use-send";
 import { api } from "@/lib/api-client";
@@ -19,6 +20,7 @@ type Props = {
 // 로그인 수단 연결, 로그아웃, 탈퇴
 export function AccountPanel({ nickname, guest, providers, message, kakaoReady }: Props) {
   const [addingPhone, setAddingPhone] = useState(false);
+  const [addingId, setAddingId] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const { busy, error, run } = useSend();
   const leave = () => {
@@ -41,6 +43,11 @@ export function AccountPanel({ nickname, guest, providers, message, kakaoReady }
         </p>
       )}
       <div className="actions">
+        {!providers.includes("password") && !addingId && (
+          <button type="button" className="quiet" onClick={() => setAddingId(true)}>
+            아이디 만들기
+          </button>
+        )}
         {!providers.includes("kakao") && kakaoReady && (
           <a href="/api/auth/kakao">카카오 연결하기</a>
         )}
@@ -50,6 +57,7 @@ export function AccountPanel({ nickname, guest, providers, message, kakaoReady }
           </button>
         )}
       </div>
+      {addingId && !providers.includes("password") && <PasswordForm joining submit="아이디 만들기" />}
       {addingPhone && !providers.includes("phone") && <PhoneLogin />}
 
       {error && <p role="alert">{error}</p>}

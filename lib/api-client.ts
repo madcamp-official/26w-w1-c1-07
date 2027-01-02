@@ -168,6 +168,13 @@ export const api = {
     const { error, data } = await request("POST", "/api/auth/phone", { idToken });
     return { error, next: typeof data?.next === "string" ? data.next : "/" };
   },
+  loginWithPassword: (id: string, password: string) =>
+    send("POST", "/api/auth/password", { id, password }),
+  // 아이디와 비밀번호를 정한다. 성공하면 next에 다음 화면의 주소가 있다.
+  registerPassword: async (id: string, password: string): Promise<{ error: string | null; next: string }> => {
+    const { error, data } = await request("POST", "/api/auth/password/signup", { id, password });
+    return { error, next: typeof data?.next === "string" ? data.next : "/" };
+  },
   loginForDev: () => send("POST", "/api/auth/dev"),
   startAsGuest: () => send("POST", "/api/auth/guest", { agreed: true }),
   // 예시 이름과 연락처를 함께 돌려준다.

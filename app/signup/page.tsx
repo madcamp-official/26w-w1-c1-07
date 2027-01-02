@@ -20,13 +20,13 @@ function GuestGuide({ demo }: { demo: boolean }) {
         일기 저장 {GUEST_LIMITS.diary.max}번, 문서 만들기 {GUEST_LIMITS.document.max}번, 파일 읽기와 추천 같은
         그 밖의 AI {GUEST_LIMITS.other.max}번까지 쓸 수 있습니다.
       </li>
-      <li>나중에 내 정보에서 카카오나 전화번호를 연결하면 기록이 그대로 이어집니다.</li>
+      <li>나중에 내 정보에서 아이디를 만들거나 카카오, 전화번호를 연결하면 기록이 그대로 이어집니다.</li>
     </ul>
   );
 }
 
 const INTRO: Record<SignupKind, { title: string; text: string }> = {
-  member: { title: "약관 동의", text: "본인 확인을 마쳤습니다. 아래 항목에 모두 동의하면 가입이 끝납니다." },
+  member: { title: "약관 동의", text: "거의 다 왔어요. 아래 항목에 모두 동의하면 가입이 끝납니다." },
   guest: {
     title: "게스트로 시작하기",
     text: "기록은 이 브라우저에서만 열 수 있습니다. 아래 항목에 모두 동의하면 시작합니다.",
