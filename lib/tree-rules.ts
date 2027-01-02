@@ -6,34 +6,45 @@ const GROWTH = 2; // 일기를 쓴 날
 const SHORT_REST = { days: 3, loss: 1 };
 const LONG_REST = { days: 15, loss: 3 };
 
-// start: 시작 길이이자 줄어들지 않는 최소 길이, days: 필요한 누적 작성 일수
+// start: 시작 길이이자 줄어들지 않는 최소 길이, days: 일기를 쓴 누적 일수, streak: 한 번이라도 이어서 써야 하는 일수
+// test: 테스트 기준(TREE_TEST_MODE=1)에서 쓰는 일기의 수. 하루에 여러 편을 써도 모두 세고, 연속 기록은 보지 않는다.
 export const STAGES = [
-  { name: "씨앗", start: 0, days: 0 },
-  { name: "새싹", start: 5, days: 0 },
-  { name: "묘목", start: 20, days: 0 },
-  { name: "나무", start: 42, days: 0 },
-  // 거목의 조건은 팀에서 아직 정하지 않아 임시로 둔 값이다.
-  { name: "거목", start: 100, days: 100 },
+  { name: "씨앗", start: 0, days: 0, streak: 0, test: 0 },
+  { name: "새싹", start: 5, days: 3, streak: 0, test: 3 },
+  { name: "묘목", start: 20, days: 10, streak: 0, test: 5 },
+  { name: "나무", start: 42, days: 21, streak: 0, test: 7 },
+  { name: "거목", start: 60, days: 30, streak: 7, test: 10 },
 ] as const;
 export const SHAPE_STAGE = 2; // 묘목부터 특성에 따라 모양이 달라진다.
 
-export type Growth = { length: number; stage: number; writtenDays: number; restDays: number };
+export type Growth = {
+  length: number;
+  stage: number;
+  writtenDays: number;
+  restDays: number;
+  bestStreak: number; // 가장 길게 이어서 쓴 일수
+  testCount: number | null; // 테스트 기준일 때만 일기의 수
+};
 
-// 일기를 쓴 날짜들로 지금 길이를 계산한다. 결과를 저장하지 않으므로 규칙을 바꾸면 바로 반영된다.
-export function growTree(days: string[], today: string): Growth {
+// 일기를 쓴 날짜들로 지금 나무를 계산한다. 결과를 저장하지 않으므로 규칙을 바꾸면 바로 반영된다.
+export function growTree(days: string[], today: string, testCount: number | null = null): Growth {
   const written = new Set(days.filter((day) => day <= today));
   const first = [...written].sort()[0];
-  const state: Growth = { length: 0, stage: 0, writtenDays: 0, restDays: 0 };
+  const state: Growth = { length: 0, stage: 0, writtenDays: 0, restDays: 0, bestStreak: 0, testCount };
   if (!first) return state;
 
+  let streak = 0;
   for (let i = 0; i <= daysBetween(first, today); i += 1) {
     const day = addDays(first, i);
     if (written.has(day)) {
       state.length += GROWTH;
       state.writtenDays += 1;
       state.restDays = 0;
+      streak += 1;
+      state.bestStreak = Math.max(state.bestStreak, streak);
     } else if (day !== today) {
       // 오늘은 아직 끝나지 않았으므로 쉰 날로 세지 않는다.
+      streak = 0;
       state.restDays += 1;
       const loss =
         state.restDays >= LONG_REST.days
@@ -44,27 +55,46 @@ export function growTree(days: string[], today: string): Growth {
       state.length = Math.max(STAGES[state.stage].start, state.length - loss);
     }
     let next = STAGES[state.stage + 1];
-    while (next && state.length >= next.start && state.writtenDays >= next.days) {
+    while (next && state.writtenDays >= next.days && state.bestStreak >= next.streak) {
       state.stage += 1;
+      // 쉬어서 짧아졌더라도 단계가 오르면 그 단계의 시작 길이가 된다.
+      state.length = Math.max(state.length, next.start);
       next = STAGES[state.stage + 1];
     }
   }
-  return state;
+  return testCount === null ? state : { ...state, ...growByCount(testCount) };
+}
+
+// 테스트 기준: 일기를 한 편 쓸 때마다 다음 단계의 시작 길이를 향해 고르게 자란다.
+function growByCount(count: number) {
+  const stage = STAGES.findLastIndex(({ test }) => count >= test);
+  const { start, test } = STAGES[stage];
+  const next = STAGES[stage + 1];
+  const step = next ? (next.start - start) / (next.test - test) : GROWTH;
+  return { stage, length: Math.floor(start + (count - test) * step) };
 }
 
 // 다음 단계까지 남은 양. 마지막 단계면 null이다.
-export function getNextStage({ length, stage, writtenDays }: Growth) {
+export function getNextStage({ stage, writtenDays, bestStreak, testCount }: Growth) {
   const next = STAGES[stage + 1];
   if (!next) return null;
-  const leftLength = Math.max(0, next.start - length);
-  const leftDays = Math.max(Math.ceil(leftLength / GROWTH), next.days - writtenDays);
-  const { start } = STAGES[stage];
+  const now = STAGES[stage];
+  if (testCount !== null) {
+    const progress = (testCount - now.test) / (next.test - now.test);
+    return { name: next.name, left: next.test - testCount, streak: 0, progress };
+  }
+  const needsStreak = bestStreak < next.streak;
   const progress = Math.min(
     1,
-    (length - start) / (next.start - start),
-    next.days === 0 ? 1 : writtenDays / next.days,
+    (writtenDays - now.days) / (next.days - now.days),
+    needsStreak ? bestStreak / next.streak : 1,
   );
-  return { name: next.name, leftLength, leftDays, progress };
+  return {
+    name: next.name,
+    left: Math.max(0, next.days - writtenDays),
+    streak: needsStreak ? next.streak : 0,
+    progress,
+  };
 }
 
 // 쉰 날이 길수록 나무가 시든다. 0 싱싱함, 1 조금 시듦, 2 많이 시듦, 3 잎이 거의 떨어짐
