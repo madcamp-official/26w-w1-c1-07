@@ -88,7 +88,7 @@ async function planEssay(target: Target, materials: Material[]): Promise<Plan> {
   const plan = await callAi({
     userId: target.userId,
     step: "document_plan",
-    modelEnv: "AI_WRITE_MODEL",
+    modelEnv: "AI_ANALYZE_MODEL",
     effort: "medium",
     timeoutMs: 150_000,
     instructions: ESSAY_INSTRUCTIONS,
@@ -210,7 +210,7 @@ async function planResume(target: Target, materials: Material[]): Promise<Plan> 
   const plan = await callAi({
     userId: target.userId,
     step: "document_plan",
-    modelEnv: "AI_WRITE_MODEL",
+    modelEnv: "AI_ANALYZE_MODEL",
     effort: "low",
     timeoutMs: 120_000,
     instructions: RESUME_INSTRUCTIONS,
@@ -274,7 +274,7 @@ async function planPortfolio(target: Target, materials: Material[]): Promise<Pla
   const plan = await callAi({
     userId: target.userId,
     step: "document_plan",
-    modelEnv: "AI_WRITE_MODEL",
+    modelEnv: "AI_ANALYZE_MODEL",
     effort: "medium",
     timeoutMs: 150_000,
     instructions: PORTFOLIO_INSTRUCTIONS,

@@ -1,0 +1,22 @@
+[Unit]
+Description=choroc web service
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=choroc
+Group=choroc
+WorkingDirectory=/srv/choroc/current
+Environment=NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+# 서버 안에서만 열고, 바깥에는 터널로 공개한다.
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/choroc
+
+[Install]
+WantedBy=multi-user.target

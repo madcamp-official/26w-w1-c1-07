@@ -524,7 +524,7 @@ async function runRewrite(
       item.refs = [`A${activityId}`];
     }
     const materials = await loadDocMaterials(getPool(), run.target.userId, docId);
-    const [draft] = await writeDrafts(run.target, [item], run.items, materials);
+    const [draft] = await writeDrafts(run.target, [item], run.items, materials, { best: true });
     if (!draft) throw new Error("항목을 다시 쓰지 못했습니다.");
     const translations =
       run.target.language === "en" && activityId
