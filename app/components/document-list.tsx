@@ -20,17 +20,17 @@ export function DocListItem({ id, title, createdAt, status, outdated, needsCheck
   const [confirming, setConfirming] = useState(false);
   const { busy, error, run } = useSend();
   return (
-    <li>
-      <h3>
-        <Link href={`/documents/${id}`}>{title}</Link>
-      </h3>
-      <p className="written-at">
-        {createdAt} · {STATUS[status]}
-      </p>
-      {status === "done" && outdated && (
-        <p className="check">고친 활동이 있습니다. 문서를 열어 동기화해 주세요.</p>
-      )}
-      {status === "done" && needsCheck && <p className="check">확인이 필요한 문장이 있습니다.</p>}
+    <li className="paper-slot">
+      <Link className="paper-sheet" href={`/documents/${id}`}>
+        <h3>{title}</h3>
+        {status === "done" && outdated && <p className="check">고친 활동이 있습니다. 열어서 동기화해 주세요.</p>}
+        {status === "done" && needsCheck && <p className="check">확인이 필요한 문장이 있습니다.</p>}
+        <p className="written-at">
+          {STATUS[status]}
+          <br />
+          {createdAt}
+        </p>
+      </Link>
       {error && <p role="alert">{error}</p>}
       <div className="actions">
         {confirming ? (

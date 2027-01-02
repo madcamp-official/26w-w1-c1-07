@@ -41,7 +41,7 @@ export function CompanyForm({ defaultJob }: { defaultJob: string }) {
             posting: posting.trim() || null,
           })),
         ),
-      () => router.push("/documents"),
+      () => router.push("/documents/papers"),
     );
   }
 

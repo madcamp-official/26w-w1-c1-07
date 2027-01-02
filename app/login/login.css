@@ -8,6 +8,11 @@ body:has(.entrance) > nav {
   max-width: 440px;
 }
 
+/* 카드의 위 여백만큼 화면이 길어져 스크롤이 생기지 않게 한다. */
+body:has(.entrance) {
+  display: flow-root;
+}
+
 .kakao-button {
   padding: 12px 24px;
   border-radius: 12px;
@@ -26,7 +31,6 @@ body:has(.entrance) > nav {
 }
 
 .phone-login,
-.signup-form section,
 .account-panel {
   padding: 20px;
   border-radius: 12px;
@@ -42,9 +46,100 @@ body:has(.entrance) > nav {
   gap: 4px;
 }
 
-.signup-form label.inline {
+/* 동의 항목은 한 줄에 하나씩 */
+.consents {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.consents > li {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 52px;
+  border-bottom: 1px solid rgb(0 0 0 / 15%);
+}
+
+.consents label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.consents button {
+  flex-shrink: 0;
+}
+
+/* 보기를 누르면 뜨는 상세 내용 */
+.consent-details .between {
+  flex-wrap: nowrap;
+}
+
+.consent-details .between button {
+  flex-shrink: 0;
+}
+
+.consent-details dl {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.consent-details dl > div {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: 8px;
+}
+
+.consent-details dt {
+  color: inherit;
+  font-weight: 700;
+}
+
+.consent-details dd {
+  margin: 0;
+}
+
+.consent-details li {
+  margin: 6px 0;
+}
+
+/* 이용약관과 개인정보 처리방침 */
+.collage main.entrance.legal {
+  max-width: 860px;
+}
+
+.legal li {
+  margin: 6px 0;
+}
+
+.legal-table {
+  overflow-x: auto;
+}
+
+.legal table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.legal :is(th, td) {
+  padding: 10px;
+  border-bottom: 1px solid rgb(0 0 0 / 15%);
+  text-align: left;
+  vertical-align: top;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.legal th {
+  min-width: 6em;
+  color: inherit;
   font-weight: 700;
 }

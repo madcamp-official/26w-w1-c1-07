@@ -23,7 +23,7 @@ export default function CompaniesPage() {
         <NewDocs />
       </Suspense>
       <p>
-        <Link href="/documents">문서로 돌아가기</Link>
+        <Link href="/documents/papers">내 서류로 돌아가기</Link>
       </p>
     </main>
   );

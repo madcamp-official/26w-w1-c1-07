@@ -6,6 +6,7 @@ import type { PoolClient } from "pg";
 import { findSimilar, type ActivityProposal, type Proposal } from "@/lib/activity-rules";
 import { getPool, withTransaction } from "@/lib/db";
 import { analyzeDiary, type Analysis } from "@/lib/ai/analyze-diary";
+import { proposalMarks } from "@/lib/proposal-marks";
 
 export type AnalysisState = {
   status: "running" | "done" | "failed" | "stale";
@@ -100,10 +101,6 @@ async function runAnalysis(diaryId: string, runId: string) {
   }
 }
 
-type Handled = {
-  kind: string;
-  data: { title?: string; quote?: string | null; fields?: { quote: string | null }[] };
-};
 
 async function saveAnalysis(
   diaryId: string,
@@ -133,19 +130,14 @@ async function saveAnalysis(
     }
 
     // 2. 이미 수집했거나 넘긴 것과 같은 근거를 쓰는 제안은 다시 보여 주지 않는다.
-    const handled = await client.query<Handled>(
-      "SELECT kind, data FROM proposals WHERE diary_id = $1",
+    const handled = await client.query<{ kind: string; marks: string[] | null }>(
+      "SELECT kind, data -> 'marks' AS marks FROM proposals WHERE diary_id = $1",
       [diaryId],
     );
-    const quotesOf = (item: Handled) =>
-      [item.data.quote, ...(item.data.fields ?? []).map((field) => field.quote)].filter(Boolean);
-    const isNew = (item: Handled) =>
-      !handled.rows.some(
-        (old) =>
-          old.kind === item.kind &&
-          ((old.data.title !== undefined && old.data.title === item.data.title) ||
-            quotesOf(old).some((quote) => quotesOf(item).includes(quote))),
-      );
+    const isNew = ({ kind, data }: { kind: string; data: Parameters<typeof proposalMarks>[0] }) => {
+      const marks = proposalMarks(data);
+      return !handled.rows.some((old) => old.kind === kind && old.marks?.some((mark) => marks.includes(mark)));
+    };
     const activities = analysis.activities
       .map((data) => {
         const index = data.replaces ? Number(data.replaces) : -1;

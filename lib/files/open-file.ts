@@ -1,6 +1,7 @@
 import "server-only";
 import { strFromU8, unzipSync } from "fflate";
 import { FORMATS, MAX_FILE_SIZE, type FileFormat } from "@/lib/files/formats";
+import { stripPhoto } from "@/lib/files/strip-photo";
 
 // 사용자에게 그대로 보여 줘도 되는 파일 오류
 export class FileError extends Error {}
@@ -60,7 +61,11 @@ export async function receiveFile(request: Request): Promise<{ file: ReceivedFil
     throw new FileError("워드(docx), 한글(hwp, hwpx), PDF, 사진(jpg, png, webp) 파일만 올릴 수 있습니다.");
   }
   const name = file.name.replace(/[\p{Cc}/\\]/gu, "").slice(-150) || `파일.${format}`;
-  return { file: { name, format, data }, form };
+  try {
+    return { file: { name, format, data: stripPhoto(format, data) }, form };
+  } catch {
+    throw new FileError("사진이 손상되어 읽을 수 없습니다. 다른 사진을 올려 주세요.");
+  }
 }
 
 // 파일을 내려받게 하는 응답. 브라우저가 내용을 실행하지 않도록 항상 첨부 파일로 보낸다.

@@ -1,4 +1,5 @@
 import { logError } from "@/lib/log";
+import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { AccountPanel } from "@/app/components/account-panel";
@@ -52,6 +53,9 @@ export default function ProfilePage({ searchParams }: PageProps<"/profile">) {
       <Suspense fallback={<p>계정을 불러오는 중...</p>}>
         <AccountContent searchParams={searchParams} />
       </Suspense>
+      <p>
+        <Link href="/terms">이용약관</Link> · <Link href="/privacy">개인정보 처리방침</Link>
+      </p>
     </main>
   );
 }

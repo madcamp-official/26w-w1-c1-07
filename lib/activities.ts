@@ -4,6 +4,7 @@ import { z } from "zod";
 import { getPool, withTransaction } from "@/lib/db";
 import { isId } from "@/lib/http";
 import { ProfileInput, mergeProfile } from "@/lib/profile";
+import { proposalMarks } from "@/lib/proposal-marks";
 import {
   CATEGORIES,
   FIELD_NAMES,
@@ -200,6 +201,9 @@ const OWNED = `proposals p LEFT JOIN diaries d ON d.id = p.diary_id LEFT JOIN up
 
 type Found = Proposal & { diaryId: string | null };
 
+// 처리한 제안에는 내용을 남기지 않는다.
+const handledData = (data: object) => JSON.stringify({ marks: proposalMarks(data) });
+
 // 제안을 승인한다. 여러 표를 함께 바꾸므로 트랜잭션으로 묶는다.
 export async function collectProposal(
   userId: string,
@@ -215,8 +219,8 @@ export async function collectProposal(
     if (!proposal) return "not_found";
     const done = (column: "activity_id" | "story_id" | null, id: string | null) =>
       client.query(
-        `UPDATE proposals SET status = 'collected'${column ? `, ${column} = $2` : ""} WHERE id = $1`,
-        column ? [proposalId, id] : [proposalId],
+        `UPDATE proposals SET status = 'collected', data = $2${column ? `, ${column} = $3` : ""} WHERE id = $1`,
+        [proposalId, handledData(proposal.data), ...(column ? [id] : [])],
       );
 
     if (proposal.kind === "activity") {
@@ -302,16 +306,20 @@ async function collectActivity(
 
 export async function dismissProposal(userId: string, proposalId: string): Promise<boolean> {
   return withTransaction(async (client) => {
-    const found = await client.query<{ replaces: string | null }>(
-      `SELECT p.data ->> 'replaces' AS replaces FROM ${OWNED} FOR UPDATE OF p`,
+    const found = await client.query<{ data: { replaces?: string | null } }>(
+      `SELECT p.data FROM ${OWNED} FOR UPDATE OF p`,
       [proposalId, userId],
     );
-    if (!found.rows[0]) return false;
-    await client.query("UPDATE proposals SET status = 'dismissed' WHERE id = $1", [proposalId]);
+    const data = found.rows[0]?.data;
+    if (!data) return false;
+    await client.query("UPDATE proposals SET status = 'dismissed', data = $2 WHERE id = $1", [
+      proposalId,
+      handledData(data),
+    ]);
     // 다시 수집하지 않기로 했으면, 기다리던 예전 활동도 지운다.
     await client.query(
       "DELETE FROM activities WHERE id = $1 AND user_id = $2 AND withdrawn_at IS NOT NULL",
-      [found.rows[0].replaces, userId],
+      [data.replaces ?? null, userId],
     );
     return true;
   });

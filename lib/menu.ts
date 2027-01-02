@@ -4,7 +4,7 @@ export const MENU = [
   { href: "/diaries", label: "책장" },
   { href: "/upload", label: "파일" },
   { href: "/activities", label: "활동" },
-  { href: "/documents", label: "문서" },
+  { href: "/documents", label: "서가" },
   { href: "/?tree=1", label: "나무" },
   { href: "/forest", label: "둘러보기" },
   { href: "/plans", label: "계획" },
